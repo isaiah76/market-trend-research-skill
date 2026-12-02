@@ -26,10 +26,10 @@ Requires **Python ≥ 3.10**.
 ### Antigravity Plugin
 
 ```bash
-git clone https://github.com/isaiah76/market-trend-research-skill.git ~/.gemini/config/plugins/market-research
+agy plugin install https://github.com/isaiah76/market-trend-research-skill
 ```
 
-Or install into project scope at `.agents/plugins/market-research`, or run `agy plugin install ./market-trend-research-skill` from a local clone.
+Or install from a local directory with `agy plugin install ./market-trend-research-skill`, or copy into workspace scope at `.agents/plugins/market-research`.
 
 ### Via Npx
 
