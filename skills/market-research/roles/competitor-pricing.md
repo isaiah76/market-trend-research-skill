@@ -21,6 +21,7 @@ Research direct competitors, emerging challengers, packaging tiers, list pricing
 4. **Source priority:**
    - Prioritize `source_type: "official"` (`source_tier: 1`): official pricing pages, documentation, changelogs, terms/SLA pages, security/trust centers, and official startup-program announcements.
    - **Never invent or extrapolate "Contact Sales" pricing.** If enterprise or custom pricing is gated behind sales calls, record that fact as an official gap (`category: "pricing"`) and, if corroborated third-party estimates exist (e.g., practitioner posts or reputable press), capture them separately as `source_type: "community"` or `"press"` with their `published_date` (`YYYY-MM-DD`).
+   - **Competitor-authored pricing:** A page about Vendor A's pricing published by a company that sells in the same market (e.g., a compliance vendor's "Drata pricing" or "Vanta alternatives" blog) is marketing, not evidence. Before using one, search the vendor's own pages, public buyer-data pages (e.g., Vendr marketplace), and the vendor's YC company page. If the competitor page is still the only source, record it as `source_type: "blog"`, `source_tier: 3`, and start `claim` with `"Competitor-authored estimate (<publisher>):"`.
 3. **Verbatim excerpts & split dates:**
    - For every claim, fetch the target page and copy a **verbatim 1–3 sentence `excerpt`** directly from the page text (never paraphrase inside `excerpt`).
    - Record `accessed_date` as today's ISO date (`YYYY-MM-DD`).

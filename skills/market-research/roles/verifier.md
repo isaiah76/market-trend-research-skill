@@ -32,6 +32,7 @@ Act as a hostile, skeptical auditor over Wave 1's collected claims. Your job is 
    - **`"disputed"`** if:
      - Credible sources materially disagree (log an entry in `conflicts` explaining *why*—never average numbers)
      - `freshness_status` is `"undated"` or `"historical"` (>90 days old) on time-sensitive pricing, feature, or current sentiment claims without fresher corroboration (flag clearly in `verifier_notes`)
+     - The source is **competitor-authored**: published by a company that sells in the same market, about a rival's pricing or features (check the publisher's own homepage; Wave 1 marks these `"Competitor-authored estimate"`). Keep it `"disputed"` unless an `official` or independent source corroborates it, write `"Competitor-authored"` in `verifier_notes`, and add an `evidence_gaps` entry pointing to the vendor's own pricing page or a buyer-data page for manual checking.
    - **`"verified"`** only if:
      - Source authority matches the claim category, 3-tier recency rules hold (`current` ≤30d or `recent` 31–90d, OR `historical` >90d strictly for durable structural facts such as M&A/funding/major incidents—if so, explicitly write `"Historical background only (YYYY-MM)"` in `verifier_notes`), excerpt is confirmed (or `unconfirmed` solely due to bot-block/offline sandbox while the Wave 1 agent directly fetched and quoted the page), and no stronger counter-evidence invalidates it.
 5. **Recency floor check (`summary.recency_warning`):**
