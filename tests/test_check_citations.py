@@ -366,6 +366,27 @@ class TestCheckCitations(unittest.TestCase):
         self.assertEqual([c.args[0] for c in sleep.call_args_list], [3.0, 10.0])
         self.assertEqual(calls, {"https://a.example/flaky": 2, "https://a.example/limited": 2, "https://a.example/forbidden": 1})
 
+    def test_wayback_snapshots_dated_by_capture_time(self) -> None:
+        snap = "https://web.archive.org/web/{}/https://vendor.example.com/pricing"
+        ledger = {"claims": [
+            _claim_template(id="E01", category="pricing", source_type="official",
+                            source_url=snap.format("20250115083000"), accessed_date="2026-12-01"),
+            _claim_template(id="E02", category="pricing", source_type="official",
+                            source_url=snap.format("20261020"), accessed_date="2026-12-01"),
+            _claim_template(id="E03", category="pricing", source_type="official",
+                            source_url=snap.format("20261399"), accessed_date="2026-12-01"),
+            _claim_template(id="E04", category="pricing", source_type="official",
+                            source_url="https://vendor.example.com/pricing", accessed_date="2026-11-25"),
+        ]}
+        out = check_citations.check_ledger(ledger, self.denylist, offline=True, as_of=date(2026, 12, 1))
+        got = {c["id"]: (c["freshness_basis"], c["freshness_status"]) for c in out["claims"]}
+        self.assertEqual(got, {
+            "E01": ("wayback_capture", "historical"),
+            "E02": ("wayback_capture", "recent"),
+            "E03": ("wayback_capture", "undated"),
+            "E04": ("accessed_date", "current"),
+        })
+
     def test_user_agent_declares_contact_only_when_env_set(self) -> None:
         with mock.patch.dict("os.environ", {}, clear=True):
             self.assertEqual(check_citations._user_agent(), check_citations.DEFAULT_USER_AGENT)

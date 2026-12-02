@@ -54,6 +54,8 @@ MAX_FETCH_BYTES = 512 * 1024
 HN_ITEM_RE = re.compile(r"^https?://news\.ycombinator\.com/item\?(?:[^#]*&)?id=(\d+)")
 HN_API_URL = "https://hn.algolia.com/api/v1/items/{}"
 HN_API_MAX_BYTES = 8 * 1024 * 1024
+# An archived page is only as fresh as its capture time, whatever its source_type says.
+WAYBACK_RE = re.compile(r"^https?://web\.archive\.org/web/(\d{4})(\d{2})(\d{2})\d*")
 DEFAULT_USER_AGENT = "Mozilla/5.0 (compatible; market-research-skill/0.1; +https://github.com/)"
 # SEC EDGAR and BLS return 403 unless the User-Agent declares a contact; the user opts in via this env var.
 CONTACT_ENV = "MARKET_RESEARCH_CONTACT"
@@ -200,6 +202,14 @@ def _evaluate_freshness(
     current_max_days: int,
     recent_max_days: int,
 ) -> tuple[str, str]:
+    wayback = WAYBACK_RE.match(str(claim.get("source_url", "")))
+    if wayback:
+        try:
+            captured = date(*(int(g) for g in wayback.groups()))
+        except ValueError:
+            return "wayback_capture", "undated"
+        return "wayback_capture", _freshness_tier((as_of - captured).days, current_max_days, recent_max_days)
+
     category = str(claim.get("category", ""))
     source_type = str(claim.get("source_type", ""))
     mapping = date_fields.get(category, {"official": "published_date", "other": "published_date"})
@@ -211,12 +221,16 @@ def _evaluate_freshness(
         parsed = date.fromisoformat(raw_date.strip())
     except ValueError:
         return basis_field, "undated"
-    age_days = max(0, (as_of - parsed).days)
+    return basis_field, _freshness_tier((as_of - parsed).days, current_max_days, recent_max_days)
+
+
+def _freshness_tier(age_days: int, current_max_days: int, recent_max_days: int) -> str:
+    age_days = max(0, age_days)
     if age_days <= current_max_days:
-        return basis_field, "current"
+        return "current"
     if age_days <= recent_max_days:
-        return basis_field, "recent"
-    return basis_field, "historical"
+        return "recent"
+    return "historical"
 
 
 def _is_network_blocked(exc: BaseException) -> bool:
