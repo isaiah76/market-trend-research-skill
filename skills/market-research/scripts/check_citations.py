@@ -27,6 +27,11 @@ from typing import Any, Callable
 import urllib.error
 import urllib.request
 
+try:
+    from .merge_evidence import compute_summary, render_verifier_view
+except ImportError:  # executed directly or via scripts/ on sys.path
+    from merge_evidence import compute_summary, render_verifier_view
+
 
 SKIP_TAGS = {"script", "style", "noscript", "svg", "template"}
 BLOCK_TAGS = {
@@ -61,8 +66,16 @@ BINARY_TYPE_PREFIXES = (
     "application/vnd.", "application/zip", "application/pdf", "application/octet-stream",
     "application/x-", "image/", "audio/", "video/", "font/",
 )
-# Data files (e.g. the 7MB Census SUSB .txt) need no HTML parsing, so they get a larger cap than pages.
-PLAIN_TEXT_TYPES = {"text/plain", "text/csv", "text/tab-separated-values"}
+# Data files (e.g. the 7MB Census SUSB .txt) and structured JSON/XML API responses need no HTML parsing,
+# so they get a larger cap than pages.
+PLAIN_TEXT_TYPES = {
+    "text/plain",
+    "text/csv",
+    "text/tab-separated-values",
+    "text/xml",
+    "application/json",
+    "application/xml",
+}
 TEXT_FILE_MAX_BYTES = 32 * 1024 * 1024
 DEFAULT_USER_AGENT = "Mozilla/5.0 (compatible; market-research-skill/0.1; +https://github.com/)"
 # SEC EDGAR and BLS return 403 unless the User-Agent declares a contact; the user opts in via this env var.
@@ -265,9 +278,63 @@ def _is_network_blocked(exc: BaseException) -> bool:
     return any(hint in msg for hint in NETWORK_BLOCKED_HINTS)
 
 
-def _user_agent() -> str:
-    contact = re.sub(r"[\x00-\x1f\x7f]", "", os.environ.get(CONTACT_ENV, "")).strip()
+def _dotenv_candidates() -> list[Path]:
+    script_path = Path(__file__).resolve()
+    candidates = [Path.cwd() / ".env", script_path.parent.parent / ".env"]
+    if len(script_path.parents) > 3:
+        candidates.append(script_path.parents[3] / ".env")
+    seen: set[Path] = set()
+    unique: list[Path] = []
+    for path in candidates:
+        resolved = path.resolve()
+        if resolved not in seen:
+            seen.add(resolved)
+            unique.append(path)
+    return unique
+
+
+def _parse_dotenv_contact(path: Path) -> str | None:
+    if not path.is_file():
+        return None
+    for raw_line in path.read_text(encoding="utf-8").splitlines():
+        line = raw_line.strip()
+        if not line or line.startswith("#"):
+            continue
+        if line.startswith("export "):
+            line = line[len("export ") :].strip()
+        if "=" not in line:
+            continue
+        key, val = line.split("=", 1)
+        if key.strip() != CONTACT_ENV:
+            continue
+        val = val.strip()
+        if len(val) >= 2 and val[0] == val[-1] and val[0] in {'"', "'"}:
+            val = val[1:-1]
+        elif " #" in val:
+            val = val.split(" #", 1)[0].rstrip()
+        val = val.strip()
+        return val or None
+    return None
+
+
+def _user_agent(env_file: Path | None = None) -> str:
+    raw: str | None
+    if CONTACT_ENV in os.environ:
+        raw = os.environ[CONTACT_ENV]
+    elif env_file is not None:
+        raw = _parse_dotenv_contact(env_file)
+    else:
+        raw = None
+        for candidate in _dotenv_candidates():
+            raw = _parse_dotenv_contact(candidate)
+            if raw:
+                break
+    contact = re.sub(r"[\x00-\x1f\x7f]", "", raw or "").strip()
     return f"market-research-skill/0.1 ({contact})" if contact else DEFAULT_USER_AGENT
+
+
+def _is_plain_text_type(content_type: str) -> bool:
+    return content_type in PLAIN_TEXT_TYPES or content_type.endswith(("+json", "+xml"))
 
 
 def _retry_after_secs(err: urllib.error.HTTPError) -> float:
@@ -285,12 +352,13 @@ def _fetch_url_text(
     *,
     max_bytes: int = MAX_FETCH_BYTES,
     extract: Callable[[str], str] = _extract_visible_text,
+    user_agent: str | None = None,
 ) -> tuple[int | None, str | None, bool, bool]:
     """Fetch URL and return (http_status, normalized_visible_text_or_None, network_blocked, truncated)."""
     req = urllib.request.Request(
         url,
         headers={
-            "User-Agent": _user_agent(),
+            "User-Agent": user_agent if user_agent is not None else _user_agent(),
             "Accept": "text/html,application/xhtml+xml,text/plain;q=0.9,*/*;q=0.8",
         },
         method="GET",
@@ -300,14 +368,15 @@ def _fetch_url_text(
             with urllib.request.urlopen(req, timeout=timeout) as resp:
                 status = getattr(resp, "status", 200)
                 content_type = str(resp.headers.get_content_type()).lower()
-                if content_type.startswith(BINARY_TYPE_PREFIXES):
+                plain = _is_plain_text_type(content_type)
+                if not plain and content_type.startswith(BINARY_TYPE_PREFIXES):
                     return int(status), None, False, False
-                plain = content_type in PLAIN_TEXT_TYPES
-                limit = max(max_bytes, TEXT_FILE_MAX_BYTES) if plain else max_bytes
+                use_plain_path = plain and extract is _extract_visible_text
+                limit = max(max_bytes, TEXT_FILE_MAX_BYTES) if use_plain_path else max_bytes
                 raw_bytes = resp.read(limit)
                 charset = resp.headers.get_content_charset() or "utf-8"
                 decoded = raw_bytes.decode(charset, errors="replace")
-                text = _normalize_text(decoded) if plain else extract(decoded)
+                text = _normalize_text(decoded) if use_plain_path else extract(decoded)
                 return int(status), text, False, len(raw_bytes) >= limit
         except urllib.error.HTTPError as err:
             code = int(err.code)
@@ -324,33 +393,6 @@ def _fetch_url_text(
     raise AssertionError("unreachable")
 
 
-def compute_summary(claims: list[dict[str, Any]], recency_floor_ratio: float = 0.5) -> dict[str, Any]:
-    fresh_current = sum(1 for c in claims if c.get("freshness_status") == "current")
-    fresh_recent = sum(1 for c in claims if c.get("freshness_status") == "recent")
-    fresh_historical = sum(1 for c in claims if c.get("freshness_status") == "historical")
-    fresh_undated = sum(1 for c in claims if c.get("freshness_status") == "undated")
-    dated_count = fresh_current + fresh_recent + fresh_historical
-    recency_warning = (fresh_current == 0) or (
-        dated_count > 0 and ((fresh_current + fresh_recent) / dated_count) < recency_floor_ratio
-    )
-    return {
-        "total_claims": len(claims),
-        "verified": sum(1 for c in claims if c.get("verification_status") == "verified"),
-        "disputed": sum(1 for c in claims if c.get("verification_status") == "disputed"),
-        "rejected": sum(1 for c in claims if c.get("verification_status") == "rejected"),
-        "excerpt_matched": sum(1 for c in claims if c.get("excerpt_match") == "matched"),
-        "excerpt_unconfirmed": sum(1 for c in claims if c.get("excerpt_match") == "unconfirmed"),
-        "excerpt_not_found": sum(1 for c in claims if c.get("excerpt_match") == "not_found"),
-        "freshness_current": fresh_current,
-        "freshness_recent": fresh_recent,
-        "freshness_historical": fresh_historical,
-        "freshness_undated": fresh_undated,
-        "denylist_hits": sum(1 for c in claims if c.get("denylist_hit")),
-        "laundered_hits": sum(1 for c in claims if c.get("laundered_source_hit")),
-        "recency_warning": recency_warning,
-    }
-
-
 def check_ledger(
     ledger: dict[str, Any],
     denylist: dict[str, Any],
@@ -358,6 +400,7 @@ def check_ledger(
     offline: bool = False,
     as_of: date | None = None,
     timeout: int = 8,
+    env_file: Path | None = None,
 ) -> dict[str, Any]:
     claims = ledger.get("claims")
     if not isinstance(claims, list):
@@ -379,27 +422,26 @@ def check_ledger(
     date_fields = denylist.get("freshness_date_fields", {})
 
     network_mode = "offline" if offline else "online"
+    resolved_ua = _user_agent(env_file=env_file) if network_mode == "online" else DEFAULT_USER_AGENT
     url_cache: dict[str, tuple[int | None, str | None, bool]] = {}
     blocked_streak = 0
     got_response = False
 
     for claim in claims:
         domain = str(claim.get("source_domain", ""))
-        category = str(claim.get("category", ""))
 
         # 1. Domain denylist check
         denylist_hit = _is_blocked_domain(domain, blocked_domains)
         claim["denylist_hit"] = denylist_hit
         if denylist_hit:
             claim["source_tier"] = "blocked"
-            if category in {"market_size", "pricing"}:
-                claim["verification_status"] = "rejected"
+            claim["verification_status"] = "rejected"
 
         # 2. Citation-laundering check on claim + excerpt
         combined_text = f"{claim.get('claim', '')} {claim.get('excerpt', '')}"
         laundered_hit = _matches_laundered_firm(combined_text, firm_patterns)
         claim["laundered_source_hit"] = laundered_hit
-        if laundered_hit and category == "market_size":
+        if laundered_hit:
             claim["verification_status"] = "rejected"
 
         # 3. Split-date 3-tier freshness check
@@ -417,7 +459,9 @@ def check_ledger(
 
         url = str(claim.get("source_url", ""))
         if url not in url_cache:
-            http_status, page_text, net_blocked, truncated = _fetch_url_text(url, timeout=timeout)
+            http_status, page_text, net_blocked, truncated = _fetch_url_text(
+                url, timeout=timeout, user_agent=resolved_ua
+            )
             hn_item = HN_ITEM_RE.match(url)
             page_ok = http_status is not None and 200 <= http_status < 300 and bool(page_text)
             if hn_item and not net_blocked and not page_ok:
@@ -426,6 +470,7 @@ def check_ledger(
                     timeout=timeout,
                     max_bytes=HN_API_MAX_BYTES,
                     extract=_hn_thread_text,
+                    user_agent=resolved_ua,
                 )
                 # Keep the page result unless the API answered; an API 404 must not become not_found.
                 if api[0] is not None and 200 <= api[0] < 300:
@@ -475,6 +520,18 @@ def build_parser() -> argparse.ArgumentParser:
         help="Reference ISO date YYYY-MM-DD for freshness checks (default: today UTC)",
     )
     parser.add_argument("--timeout", type=int, default=8, help="HTTP timeout in seconds (default: 8)")
+    parser.add_argument(
+        "--env-file",
+        type=Path,
+        default=None,
+        help="Optional .env file for MARKET_RESEARCH_CONTACT when not set in environment",
+    )
+    parser.add_argument(
+        "--verifier-view",
+        type=Path,
+        default=None,
+        help="Optional output path for compact Wave 2 verifier_view.md",
+    )
     return parser
 
 
@@ -487,6 +544,8 @@ def main(argv: list[str] | None = None) -> int:
             raise FileNotFoundError(f"Input file not found: {args.input}")
         if not args.denylist.is_file():
             raise FileNotFoundError(f"Denylist file not found: {args.denylist}")
+        if args.env_file is not None and not args.env_file.is_file():
+            raise FileNotFoundError(f"Env file not found: {args.env_file}")
         as_of_date = date.fromisoformat(args.as_of) if args.as_of else None
         ledger = json.loads(args.input.read_text(encoding="utf-8"))
         denylist = json.loads(args.denylist.read_text(encoding="utf-8"))
@@ -496,6 +555,7 @@ def main(argv: list[str] | None = None) -> int:
             offline=args.offline,
             as_of=as_of_date,
             timeout=args.timeout,
+            env_file=args.env_file,
         )
     except (FileNotFoundError, ValueError, json.JSONDecodeError) as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
@@ -503,6 +563,9 @@ def main(argv: list[str] | None = None) -> int:
 
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(updated, indent=2) + "\n", encoding="utf-8")
+    if args.verifier_view is not None:
+        args.verifier_view.parent.mkdir(parents=True, exist_ok=True)
+        args.verifier_view.write_text(render_verifier_view(updated), encoding="utf-8")
 
     s = updated["summary"]
     print(

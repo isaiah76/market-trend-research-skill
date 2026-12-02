@@ -107,7 +107,15 @@ If your harness already has MCP servers configured, specialist roles automatical
 
 ## Optional Contact for Government Sources
 
-SEC EDGAR and BLS reject automated requests unless the User-Agent names a contact. To let `check_citations.py` confirm excerpts from those sites, set:
+SEC EDGAR and BLS reject automated requests unless the User-Agent names a contact. To let `check_citations.py` confirm excerpts from those sites, copy [.env.example](./.env.example) to `.env` and set `MARKET_RESEARCH_CONTACT`, or export it in your shell:
+
+```bash
+cp .env.example .env
+# Edit .env:
+# MARKET_RESEARCH_CONTACT="Your Name you@example.com"
+```
+
+Or via shell environment variable (takes precedence over `.env`):
 
 ```bash
 export MARKET_RESEARCH_CONTACT="Your Name you@example.com"
