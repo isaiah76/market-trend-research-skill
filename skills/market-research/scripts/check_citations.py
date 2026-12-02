@@ -138,8 +138,15 @@ def _is_blocked_domain(domain: str, blocked_domains: list[str]) -> bool:
 
 
 def _excerpt_in_page(excerpt: str, page_text: str) -> bool:
-    """True if every ellipsis-separated fragment of the normalized excerpt appears in order."""
-    fragments = [f for f in (p.strip() for p in ELLIPSIS_RE.split(_normalize_text(excerpt))) if f]
+    """True if every ellipsis-separated fragment of the normalized excerpt appears in order.
+
+    Whitespace is ignored: text extraction adds spaces at inline tags (`$5,800</a>.` -> `$5,800 .`)
+    and copied excerpts drop them (`pays<b>$45,000</b>per` -> `pays$45,000per`).
+    """
+    page_text = re.sub(r"\s+", "", page_text)
+    fragments = [
+        f for f in (re.sub(r"\s+", "", p) for p in ELLIPSIS_RE.split(_normalize_text(excerpt))) if f
+    ]
     pos = 0
     for frag in fragments:
         found = page_text.find(frag, pos)

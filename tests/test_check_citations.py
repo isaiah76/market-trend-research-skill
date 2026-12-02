@@ -275,6 +275,18 @@ class TestCheckCitations(unittest.TestCase):
             server.shutdown()
             server.server_close()
 
+    def test_excerpt_match_ignores_whitespace_at_inline_tags(self) -> None:
+        page = check_citations._extract_visible_text(
+            "<p>Median buyer pays<strong>$45,000</strong>per year.</p>"
+            "<p>Audit at <a href='#'>$5,800</a>. Bought together that is $14,500.</p>"
+        )
+        match = check_citations._excerpt_in_page
+        self.assertTrue(match("Median buyer pays $45,000 per year.", page))
+        self.assertTrue(match("median buyer pays$45,000per year.", page))
+        self.assertTrue(match("Audit at $5,800. Bought together ... $14,500.", page))
+        self.assertFalse(match("Median buyer pays $54,000 per year.", page))
+        self.assertFalse(match("Bought together ... Median buyer", page))
+
     def test_sandbox_network_blocked_triggers_offline_fallback(self) -> None:
         ledger = {
             "run_id": "sandbox-test",
