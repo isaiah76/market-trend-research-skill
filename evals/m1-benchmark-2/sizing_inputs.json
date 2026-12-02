@@ -1,0 +1,58 @@
+{
+  "currency": "USD",
+  "scope": "US + EU27 <50-employee software, data-processing/hosting and computer-programming/systems-design firms buying SOC 2 / ISO 27001 compliance automation",
+  "bottom_up": {
+    "population": {
+      "label": "US + EU27 employer firms with <50 employees in software publishing, data processing/hosting, and computer programming/systems design (US NAICS 511210, 518210, 541511, 541512; EU NACE J582, J62, J631)",
+      "low": 59297,
+      "base": 73331,
+      "high": 171548,
+      "unit": "firms",
+      "source_ref": "E72",
+      "rationale": "Sum of official counts, no adjustment. EU component (claims_sizing:4, Eurostat sbs_sc_ovw, 2024) = 42,741 enterprises with 10-49 persons employed in J582+J62+J631, used in all three scenarios (the EU 2-9 band is excluded: 187,833 J62+J631 micro-enterprises, mostly freelance consultancies; J582 2-9 for 2024 is confidential). US component from Census SUSB 2022 (claims_sizing:0 511210, claims_sizing:1 518210, claims_sizing:2 541511, claims_sizing:3 541512): low = 10-49 employees (16,556 firms), base = 5-49 employees (30,590 firms), high = all employer firms <50 employees incl. 1-4 (128,807 firms). Band sums computed by script from published FIRM columns. US data year 2022 is historical; firm formation since 2022 (notably AI startups) is not captured, and AI startups coded to NAICS 5417 (R&D) are excluded."
+    },
+    "sam_share": {
+      "label": "Share of these small software/IT firms that need SOC 2 or ISO 27001 attestation to sell to enterprise buyers",
+      "low": 0.1,
+      "base": 0.2,
+      "high": 0.35,
+      "unit": "share",
+      "source_ref": "assumption",
+      "rationale": "No official statistic counts SOC 2 reports or small-firm ISO 27001 certificates (AICPA does not publish SOC 2 report counts; the ISO Survey page returned 403). Assumption cross-checked against vendor customer counts: Vanta 16,000 customers (claims_sizing:10) and Drata 7,000+ (claims_sizing:11), both global and across all company sizes, which bound plausible paid-platform penetration of a ~59k-172k firm population. US Census BTOS puts Information-sector AI use at 39.7% (claims_sizing:12), an upper sensitivity for the AI-native sub-segment rather than for compliance need."
+    },
+    "som_share_of_sam": {
+      "label": "Realistic 3-year obtainable share for a new AI-native entrant",
+      "low": 0.01,
+      "base": 0.03,
+      "high": 0.06,
+      "unit": "share",
+      "source_ref": "assumption",
+      "rationale": "Sensitivity band for a challenger competing against Vanta, Drata, Sprinto, Secureframe and Thoropass, which all list sub-100-employee packages on AWS Marketplace (claims_sizing:5-9)."
+    },
+    "annual_arpu": {
+      "label": "Annual compliance-automation platform list price for a <50-employee company (excludes auditor and pentest fees)",
+      "low": 7500,
+      "base": 14000,
+      "high": 23000,
+      "unit": "USD/firm/year",
+      "source_ref": "E73",
+      "rationale": "Base = Vanta Essentials Package, starting cost for 1-20 employees, $14,000 per 12 months; high = Vanta Professional Package, 1-20 employees, $23,000 per 12 months (claims_sizing:5, AWS Marketplace). Low = Sprinto Starter Platform $7,500 per 12 months up to 100 employees, before its $2,000 first-framework add-on (claims_sizing:7); Secureframe platform is also $7,500 (claims_sizing:8). Drata Foundation Package for 1-50 FTE at $15,000 (claims_sizing:6) corroborates the base. List prices, not negotiated or discounted startup-program prices."
+    }
+  },
+  "top_down_comparables": [
+    {
+      "label": "Vanta ARR (April 2026)",
+      "value_usd": 300000000,
+      "year": 2026,
+      "source_ref": "E78",
+      "scope_notes": "Single-vendor global ARR across all company sizes and products (incl. AI and Risk offerings); much broader than US+EU <50-employee SOC 2/ISO 27001 automation."
+    },
+    {
+      "label": "Drata ARR (fiscal year ending early 2025)",
+      "value_usd": 100000000,
+      "year": 2025,
+      "source_ref": "E79",
+      "scope_notes": "Single-vendor global ARR across all company sizes; historical (>90 days)."
+    }
+  ]
+}

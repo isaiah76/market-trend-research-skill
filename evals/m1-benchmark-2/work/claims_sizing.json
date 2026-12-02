@@ -1,0 +1,375 @@
+{
+  "role": "market-sizing",
+  "claims": [
+    {
+      "role": "market-sizing",
+      "category": "market_size",
+      "claim": "US Census SUSB 2022 (data year 2022, 2017 NAICS 511210 Software Publishers, United States, employer firms by enterprise employment size): 12103 firms with <50 employees, 4246 with 5-49 employees, 2428 with 10-49 employees (band sums computed by script from the published FIRM column; counts unadjusted).",
+      "numeric_values": [
+        {
+          "label": "US NAICS 511210 employer firms, <50 employees (2022)",
+          "value": 12103,
+          "unit": "firms"
+        },
+        {
+          "label": "US NAICS 511210 employer firms, 5-49 employees (2022)",
+          "value": 4246,
+          "unit": "firms"
+        },
+        {
+          "label": "US NAICS 511210 employer firms, 10-49 employees (2022)",
+          "value": 2428,
+          "unit": "firms"
+        }
+      ],
+      "source_url": "https://www2.census.gov/programs-surveys/susb/tables/2022/us_state_naics_detailedsizes_2022.txt",
+      "source_title": "SUSB 2022: U.S. and states, NAICS, detailed employment sizes (text file)",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": "2025-04-10",
+      "accessed_date": "2026-12-02",
+      "excerpt": "00,511210,02,7857,7878,11086,G,1716428,G,5300931,G,United States,Software Publishers,02: <5\n00,511210,03,1818,1841,11818,G,1275481,G,3575816,G,United States,Software Publishers,03: 5-9\n00,511210,04,867,887,10067,G,1150372,G,3554658,G,United States,Software Publishers,04:10-14\n00,511210,05,480,491,7952,G,898252,G,2302624,G,United States,Software Publishers,05: 15-19\n00,511210,33,11022,11097,40923,G,5040533,G,14734029,G,United States,Software Publishers,06: <20\n00,511210,06,337,349,7211,G,906323,G,2239680,G,United States,Software Publishers,07: 20-24\n00,511210,07,224,236,5846,G,674261,G,1761412,G,United States,Software Publishers,08: 25-29\n00,511210,08,177,184,5401,G,678435,G,1606927,G,United States,Software Publishers,09: 30-34\n00,511210,09,124,127,4398,G,564486,G,1635778,G,United States,Software Publishers,10: 35-39\n00,511210,10,219,241,9428,G,1194018,G,3087683,G,United States,Software Publishers,11: 40-49"
+    },
+    {
+      "role": "market-sizing",
+      "category": "market_size",
+      "claim": "US Census SUSB 2022 (data year 2022, 2017 NAICS 518210 Data Processing, Hosting, and Related Services, United States, employer firms by enterprise employment size): 9812 firms with <50 employees, 3314 with 5-49 employees, 1968 with 10-49 employees (band sums computed by script from the published FIRM column; counts unadjusted).",
+      "numeric_values": [
+        {
+          "label": "US NAICS 518210 employer firms, <50 employees (2022)",
+          "value": 9812,
+          "unit": "firms"
+        },
+        {
+          "label": "US NAICS 518210 employer firms, 5-49 employees (2022)",
+          "value": 3314,
+          "unit": "firms"
+        },
+        {
+          "label": "US NAICS 518210 employer firms, 10-49 employees (2022)",
+          "value": 1968,
+          "unit": "firms"
+        }
+      ],
+      "source_url": "https://www2.census.gov/programs-surveys/susb/tables/2022/us_state_naics_detailedsizes_2022.txt",
+      "source_title": "SUSB 2022: U.S. and states, NAICS, detailed employment sizes (text file)",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": "2025-04-10",
+      "accessed_date": "2026-12-02",
+      "excerpt": "00,518210,02,6498,6505,9346,G,1118835,G,4259808,G,United States,\"Data Processing, Hosting, and Related Services\",02: <5\n00,518210,03,1346,1363,8826,G,787936,G,2514947,G,United States,\"Data Processing, Hosting, and Related Services\",03: 5-9\n00,518210,04,672,694,7784,G,688264,G,2188155,G,United States,\"Data Processing, Hosting, and Related Services\",04:10-14\n00,518210,05,395,415,6471,G,589440,G,1699769,G,United States,\"Data Processing, Hosting, and Related Services\",05: 15-19\n00,518210,33,8911,8977,32427,G,3184475,G,10662679,G,United States,\"Data Processing, Hosting, and Related Services\",06: <20\n00,518210,06,242,255,5101,G,475116,G,1322529,G,United States,\"Data Processing, Hosting, and Related Services\",07: 20-24\n00,518210,07,200,213,5203,G,514550,G,1512349,G,United States,\"Data Processing, Hosting, and Related Services\",08: 25-29\n00,518210,08,135,142,4098,G,393593,G,1191348,G,United States,\"Data Processing, Hosting, and Related Services\",09: 30-34\n00,518210,09,131,148,4588,G,475633,G,1434361,G,United States,\"Data Processing, Hosting, and Related Services\",10: 35-39\n00,518210,10,193,224,7850,G,806023,G,2555284,G,United States,\"Data Processing, Hosting, and Related Services\",11: 40-49"
+    },
+    {
+      "role": "market-sizing",
+      "category": "market_size",
+      "claim": "US Census SUSB 2022 (data year 2022, 2017 NAICS 541511 Custom Computer Programming Services, United States, employer firms by enterprise employment size): 59603 firms with <50 employees, 13628 with 5-49 employees, 7390 with 10-49 employees (band sums computed by script from the published FIRM column; counts unadjusted).",
+      "numeric_values": [
+        {
+          "label": "US NAICS 541511 employer firms, <50 employees (2022)",
+          "value": 59603,
+          "unit": "firms"
+        },
+        {
+          "label": "US NAICS 541511 employer firms, 5-49 employees (2022)",
+          "value": 13628,
+          "unit": "firms"
+        },
+        {
+          "label": "US NAICS 541511 employer firms, 10-49 employees (2022)",
+          "value": 7390,
+          "unit": "firms"
+        }
+      ],
+      "source_url": "https://www2.census.gov/programs-surveys/susb/tables/2022/us_state_naics_detailedsizes_2022.txt",
+      "source_title": "SUSB 2022: U.S. and states, NAICS, detailed employment sizes (text file)",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": "2025-04-10",
+      "accessed_date": "2026-12-02",
+      "excerpt": "00,541511,02,45975,46003,61875,H,5825844,G,19029648,G,United States,Custom Computer Programming Services,02: <5\n00,541511,03,6238,6296,41285,G,3975741,G,11340607,G,United States,Custom Computer Programming Services,03: 5-9\n00,541511,04,2620,2672,30782,G,3074818,G,8381911,G,United States,Custom Computer Programming Services,04:10-14\n00,541511,05,1533,1587,25684,G,2746339,G,7189590,G,United States,Custom Computer Programming Services,05: 15-19\n00,541511,33,56366,56558,159626,G,15622742,G,45941756,G,United States,Custom Computer Programming Services,06: <20\n00,541511,06,997,1055,21720,G,2433876,G,6182145,G,United States,Custom Computer Programming Services,07: 20-24\n00,541511,07,685,728,18108,G,2036710,G,4920464,G,United States,Custom Computer Programming Services,08: 25-29\n00,541511,08,511,543,16177,G,1866281,G,4442087,G,United States,Custom Computer Programming Services,09: 30-34\n00,541511,09,414,444,14778,G,1647233,G,3927919,G,United States,Custom Computer Programming Services,10: 35-39\n00,541511,10,630,708,27120,G,3071835,G,7144132,G,United States,Custom Computer Programming Services,11: 40-49"
+    },
+    {
+      "role": "market-sizing",
+      "category": "market_size",
+      "claim": "US Census SUSB 2022 (data year 2022, 2017 NAICS 541512 Computer Systems Design Services, United States, employer firms by enterprise employment size): 47289 firms with <50 employees, 9402 with 5-49 employees, 4770 with 10-49 employees (band sums computed by script from the published FIRM column; counts unadjusted).",
+      "numeric_values": [
+        {
+          "label": "US NAICS 541512 employer firms, <50 employees (2022)",
+          "value": 47289,
+          "unit": "firms"
+        },
+        {
+          "label": "US NAICS 541512 employer firms, 5-49 employees (2022)",
+          "value": 9402,
+          "unit": "firms"
+        },
+        {
+          "label": "US NAICS 541512 employer firms, 10-49 employees (2022)",
+          "value": 4770,
+          "unit": "firms"
+        }
+      ],
+      "source_url": "https://www2.census.gov/programs-surveys/susb/tables/2022/us_state_naics_detailedsizes_2022.txt",
+      "source_title": "SUSB 2022: U.S. and states, NAICS, detailed employment sizes (text file)",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": "2025-04-10",
+      "accessed_date": "2026-12-02",
+      "excerpt": "00,541512,02,37887,37904,48524,H,4149586,G,14946708,G,United States,Computer Systems Design Services,02: <5\n00,541512,03,4632,4652,30438,G,2572958,G,8557110,G,United States,Computer Systems Design Services,03: 5-9\n00,541512,04,1812,1878,21023,G,1963444,G,6152214,G,United States,Computer Systems Design Services,04:10-14\n00,541512,05,968,1007,16252,G,1559515,G,4636587,G,United States,Computer Systems Design Services,05: 15-19\n00,541512,33,45299,45441,116237,G,10245503,G,34292619,G,United States,Computer Systems Design Services,06: <20\n00,541512,06,643,659,13964,G,1356383,G,3829443,G,United States,Computer Systems Design Services,07: 20-24\n00,541512,07,439,464,11668,G,1206593,G,3715349,G,United States,Computer Systems Design Services,08: 25-29\n00,541512,08,295,326,9272,G,956645,G,2743590,G,United States,Computer Systems Design Services,09: 30-34\n00,541512,09,240,259,8658,G,897720,G,2472166,G,United States,Computer Systems Design Services,10: 35-39\n00,541512,10,373,424,16137,G,1749111,G,4785928,G,United States,Computer Systems Design Services,11: 40-49"
+    },
+    {
+      "role": "market-sizing",
+      "category": "market_size",
+      "claim": "Eurostat SBS (dataset sbs_sc_ovw, data year 2024, EU27_2020, enterprises - number): NACE Rev. 2 J582 Software publishing 1,370 (10-19, estimated) and 1,161 (20-49); J62 Computer programming, consultancy and related activities 20,789 (10-19) and 14,989 (20-49); J631 Data processing, hosting and related activities; web portals 2,821 (10-19) and 1,611 (20-49). Total EU 10-49 persons employed across the three activities = 42,741 (script sum).",
+      "numeric_values": [
+        {
+          "label": "EU27 J582 enterprises 10-19 persons employed (2024, estimated)",
+          "value": 1370,
+          "unit": "enterprises"
+        },
+        {
+          "label": "EU27 J582 enterprises 20-49 persons employed (2024)",
+          "value": 1161,
+          "unit": "enterprises"
+        },
+        {
+          "label": "EU27 J62 enterprises 10-19 persons employed (2024)",
+          "value": 20789,
+          "unit": "enterprises"
+        },
+        {
+          "label": "EU27 J62 enterprises 20-49 persons employed (2024)",
+          "value": 14989,
+          "unit": "enterprises"
+        },
+        {
+          "label": "EU27 J631 enterprises 10-19 persons employed (2024)",
+          "value": 2821,
+          "unit": "enterprises"
+        },
+        {
+          "label": "EU27 J631 enterprises 20-49 persons employed (2024)",
+          "value": 1611,
+          "unit": "enterprises"
+        },
+        {
+          "label": "EU27 J582+J62+J631 enterprises 10-49 persons employed (2024)",
+          "value": 42741,
+          "unit": "enterprises"
+        }
+      ],
+      "source_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sbs_sc_ovw?geo=EU27_2020&nace_r2=J582&nace_r2=J62&nace_r2=J631&size_emp=10-19&size_emp=20-49&indic_sbs=ENT_NR&time=2024&lang=EN",
+      "source_title": "Eurostat: Enterprise statistics by size class and NACE Rev. 2 activity (from 2021 onwards) (sbs_sc_ovw)",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": "2026-09-30",
+      "accessed_date": "2026-12-02",
+      "excerpt": "\"label\":\"Enterprise statistics by size class and NACE Rev. 2 activity (from 2021 onwards)\",\"source\":\"ESTAT\",\"updated\":\"2026-09-30T11:00:00+0200\",\"value\":{\"0\":1370,\"1\":1161,\"2\":20789,\"3\":14989,\"4\":2821,\"5\":1611}"
+    },
+    {
+      "role": "market-sizing",
+      "category": "pricing",
+      "claim": "Vanta AWS Marketplace listing (seller: Vanta) prices 12-month contracts by employee count: Essentials Package $14,000 and Professional Package $23,000 per 12 months as starting cost for 1-20 employees; Plus Package $21,500; Trust Center module $6,000; AWS FTR Module $7,500.",
+      "numeric_values": [
+        {
+          "label": "Vanta Essentials Package, 1-20 employees",
+          "value": 14000,
+          "unit": "USD/12 months"
+        },
+        {
+          "label": "Vanta Professional Package, 1-20 employees",
+          "value": 23000,
+          "unit": "USD/12 months"
+        },
+        {
+          "label": "Vanta Plus Package, 1-20 employees",
+          "value": 21500,
+          "unit": "USD/12 months"
+        }
+      ],
+      "source_url": "https://aws.amazon.com/marketplace/pp/prodview-5ophamrbfxt44",
+      "source_title": "AWS Marketplace: Vanta",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": null,
+      "accessed_date": "2026-12-02",
+      "excerpt": "Pricing is tiered based on company size and program complexity. Essentials Package Starting cost for 1-20 employees $14,000.00"
+    },
+    {
+      "role": "market-sizing",
+      "category": "pricing",
+      "claim": "Drata AWS Marketplace listing (seller: Drata) lists a Foundation Package for 1-50 FTE companies at $15,000 per 12 months list price.",
+      "numeric_values": [
+        {
+          "label": "Drata Foundation Package, 1-50 FTE",
+          "value": 15000,
+          "unit": "USD/12 months"
+        }
+      ],
+      "source_url": "https://aws.amazon.com/marketplace/pp/prodview-3xw4sjqv2pb22",
+      "source_title": "AWS Marketplace: Drata Security & Compliance Automation Platform",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": null,
+      "accessed_date": "2026-12-02",
+      "excerpt": "Foundation Package for 1-50 FTE Companies List price for 1-50 FTE Company $15,000.00"
+    },
+    {
+      "role": "market-sizing",
+      "category": "pricing",
+      "claim": "Sprinto AWS Marketplace listing (seller: Sprinto GRC) prices the Sprinto Starter Platform (up to 100 employees, with built-in evidence-collection automation) at $7,500 per 12 months, plus a First Compliance Framework add-on (SOC2, ISO27001, HIPAA, CPRA or GDPR) at $2,000 per 12 months.",
+      "numeric_values": [
+        {
+          "label": "Sprinto Starter Platform, up to 100 employees",
+          "value": 7500,
+          "unit": "USD/12 months"
+        },
+        {
+          "label": "Sprinto First Compliance Framework add-on",
+          "value": 2000,
+          "unit": "USD/12 months"
+        }
+      ],
+      "source_url": "https://aws.amazon.com/marketplace/pp/prodview-ixyb464cbjkam",
+      "source_title": "AWS Marketplace: Sprinto - Governance, Risk and Compliance Automation Platform",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": null,
+      "accessed_date": "2026-12-02",
+      "excerpt": "Includes all core platform features up to 100 employees, with in built automation for evidence collection."
+    },
+    {
+      "role": "market-sizing",
+      "category": "pricing",
+      "claim": "Secureframe AWS Marketplace listing (seller: Secureframe) prices Platform access up to 100 employees at $7,500 per 12 months plus a First Framework at $7,500 per 12 months.",
+      "numeric_values": [
+        {
+          "label": "Secureframe Platform, up to 100 employees",
+          "value": 7500,
+          "unit": "USD/12 months"
+        },
+        {
+          "label": "Secureframe First Framework",
+          "value": 7500,
+          "unit": "USD/12 months"
+        }
+      ],
+      "source_url": "https://aws.amazon.com/marketplace/pp/prodview-7cpg4l6nufwgq",
+      "source_title": "AWS Marketplace: Secureframe Automated Security, Privacy & Compliance Platform",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": null,
+      "accessed_date": "2026-12-02",
+      "excerpt": "Access the Secureframe Platform up to 100 Employees"
+    },
+    {
+      "role": "market-sizing",
+      "category": "pricing",
+      "claim": "Thoropass AWS Marketplace listing (seller: Thoropass) prices the Compliance Platform (including first framework) starting at $8,700 per 12 months and a SOC 2 Audit subscription starting at $5,800 per 12 months; final cost depends on scope and company size.",
+      "numeric_values": [
+        {
+          "label": "Thoropass Compliance Platform incl. first framework, starting",
+          "value": 8700,
+          "unit": "USD/12 months"
+        },
+        {
+          "label": "Thoropass SOC 2 Audit subscription, starting",
+          "value": 5800,
+          "unit": "USD/12 months"
+        }
+      ],
+      "source_url": "https://aws.amazon.com/marketplace/pp/prodview-3fqzxq4nazmgu",
+      "source_title": "AWS Marketplace: Thoropass",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": null,
+      "accessed_date": "2026-12-02",
+      "excerpt": "Your final cost depends on scope, company size, the systems included, the Trust Services Criteria chosen, the audit type, and the review period length."
+    },
+    {
+      "role": "market-sizing",
+      "category": "market_size",
+      "claim": "Vanta stated on April 29, 2026 that it crossed $300M in ARR and has 16,000 customers (global, all company sizes, all products).",
+      "numeric_values": [
+        {
+          "label": "Vanta ARR (April 2026)",
+          "value": 300000000,
+          "unit": "USD"
+        },
+        {
+          "label": "Vanta customers (April 2026)",
+          "value": 16000,
+          "unit": "customers"
+        }
+      ],
+      "source_url": "https://vanta.com/resources/vanta-crosses-300m-in-arr-as-growth-accelerates",
+      "source_title": "Vanta crosses $300M in ARR as growth accelerates",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": "2026-04-29",
+      "accessed_date": "2026-12-02",
+      "excerpt": "Just nine months later, we\u2019ve crossed $300M. ... To our 16,000 customers"
+    },
+    {
+      "role": "market-sizing",
+      "category": "market_size",
+      "claim": "Drata stated on February 19, 2025 that it reached $100 million ARR over its past fiscal year and more than 7,000 customers worldwide (global, all company sizes).",
+      "numeric_values": [
+        {
+          "label": "Drata ARR (FY ending early 2025)",
+          "value": 100000000,
+          "unit": "USD"
+        },
+        {
+          "label": "Drata customers (Feb 2025)",
+          "value": 7000,
+          "unit": "customers"
+        }
+      ],
+      "source_url": "https://drata.com/about/news/drata-celebrates-four-years-of-transforming-governance-risk-and-compliance-crossing-100-million-in-annual-recurring-revenue",
+      "source_title": "Drata Celebrates Four Years of Transforming Governance, Risk and Compliance, Crossing $100 Million in Annual Recurring Revenue",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": "2025-02-19",
+      "accessed_date": "2026-12-02",
+      "excerpt": "Over the past fiscal year, the company has achieved rapid growth with $100 million annual recurring revenue (ARR)"
+    },
+    {
+      "role": "market-sizing",
+      "category": "adoption",
+      "claim": "US Census Bureau BTOS (data as of May 3, 2026): AI use rate in the Information sector was 39.7% vs. 19.8% nationally; AI use increased among firms with at least 20 employees but not significantly among firms with fewer than 20 employees.",
+      "numeric_values": [
+        {
+          "label": "US Information sector business AI use rate (May 3, 2026)",
+          "value": 39.7,
+          "unit": "percent"
+        },
+        {
+          "label": "US national business AI use rate (May 3, 2026)",
+          "value": 19.8,
+          "unit": "percent"
+        }
+      ],
+      "source_url": "https://www.census.gov/library/stories/2026/05/ai-use-businesses.html",
+      "source_title": "Large Firms With at Least 20 Employees Biggest AI Users (U.S. Census Bureau)",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": "2026-05-26",
+      "accessed_date": "2026-12-02",
+      "excerpt": "Between December 2025 and May 2026, AI use increased among firms with at least 20 employees but didn\u2019t change significantly among firms with fewer than 20 employees. ... As of May 3, 2026, the AI use rates in the Information (39.7%) and Finance and Insurance (33.9%) sectors were both higher than the national rate (19.8%)"
+    },
+    {
+      "role": "market-sizing",
+      "category": "procurement",
+      "claim": "AICPA published exposure drafts of proposed 2027 SOC 2 Trust Services Criteria and Description Criteria on Nov 16, 2026, signalling a criteria refresh that SOC 2 evidence-collection tools will need to map.",
+      "numeric_values": [],
+      "source_url": "https://www.aicpa-cima.com/topic/audit-assurance/audit-and-assurance-greater-than-soc-2",
+      "source_title": "System and Organization Controls: SOC Suite of Services | Resources | AICPA & CIMA",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": "2026-11-16",
+      "accessed_date": "2026-12-02",
+      "excerpt": "AICPA Exposure Drafts: Proposed 2027 SOC 2\u00ae Trust Services Criteria and Description Criteria"
+    }
+  ]
+}

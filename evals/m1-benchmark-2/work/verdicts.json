@@ -1,0 +1,587 @@
+{
+  "verdicts": [
+    {
+      "id": "E01",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Re-fetched vanta.com/pricing (HTTP 200): no dollar figures; 'get personalized pricing' present."
+    },
+    {
+      "id": "E02",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Re-fetched: Essentials lists 'One compliance framework', 'Access to Vanta's auditor network', 'Ability to bring your own auditor'. Audit not bundled."
+    },
+    {
+      "id": "E03",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Re-fetched AWS listing (HTTP 200): 'Essentials Package Starting cost for 1-20 employees $14,000.00'. Official vendor-sold listing; list price, not negotiated."
+    },
+    {
+      "id": "E04",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Re-fetched AWS listing: Professional $23,000 and Plus $21,500 for 1-20 employees confirmed."
+    },
+    {
+      "id": "E05",
+      "verification_status": "verified",
+      "confidence": "medium",
+      "verifier_notes": "AWS listing confirms Trust Center module $6,000. Note vanta.com Essentials also lists a 'Trust Center' feature; the scope difference between the bundled feature and the paid module is unclear (see conflicts)."
+    },
+    {
+      "id": "E06",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Re-fetched YC page: 'YC companies get exclusive, discounted first-year pricing based on ARR or headcount'; $7,200 / $9,000 present. YC-only, first-year only."
+    },
+    {
+      "id": "E07",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Official YC company page, excerpt matched live; YC-only add-on price."
+    },
+    {
+      "id": "E08",
+      "verification_status": "verified",
+      "confidence": "medium",
+      "verifier_notes": "Vendor self-reported customer count on live YC page (undated). Consistent with Vanta's own 2026-04-29 ARR post (16,000 customers; verifier confirmed text on page). Not independent."
+    },
+    {
+      "id": "E09",
+      "verification_status": "verified",
+      "confidence": "medium",
+      "verifier_notes": "Historical background only (2025-02). Dated Wayback snapshot of the past YC offer; used only as pricing history, not current price."
+    },
+    {
+      "id": "E10",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Official Vanta post dated 2026-11-12 (current); excerpt matched. Acquisition is a definitive agreement, not yet closed per the claim wording."
+    },
+    {
+      "id": "E11",
+      "verification_status": "verified",
+      "confidence": "medium",
+      "verifier_notes": "Official 2026-11-12 post states AI Governance becomes a paid offering in January. Counter-evidence: Vanta opened AI Governance early access on 2026-07-30 (E83), so 'not GA' holds but 'gap in shipped product' should read 'early access only'."
+    },
+    {
+      "id": "E12",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Official integration page; excerpt matched; scope is account/access sync only."
+    },
+    {
+      "id": "E13",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Official vendor-sold AWS listing, excerpt matched live. List price."
+    },
+    {
+      "id": "E14",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Official vendor-sold AWS listing, excerpt matched live."
+    },
+    {
+      "id": "E15",
+      "verification_status": "disputed",
+      "confidence": "medium",
+      "verifier_notes": "Undated partner-perk page (tier 2, not competitor-authored). Undated on a time-sensitive pricing offer with no fresher corroboration; the 'not valid for renewals' term is matched but offer currency cannot be dated."
+    },
+    {
+      "id": "E16",
+      "verification_status": "disputed",
+      "confidence": "medium",
+      "verifier_notes": "Historical (archived 2026-07-04) third-party buyer data on time-sensitive pricing. The <50-employee $12k-$25k range is consistent with Drata's current $15,000 AWS list price (E13), but the $24,869 all-size median has no fresher corroboration. Vendr is a procurement marketplace, not a compliance competitor."
+    },
+    {
+      "id": "E17",
+      "verification_status": "disputed",
+      "confidence": "medium",
+      "verifier_notes": "Historical (archived 2026-08-12) buyer data. The 1-50 employee $12k-$25k range is consistent with Vanta's current $14k-$23k AWS list prices (E03/E04); the $20,000 median is uncorroborated by fresher data."
+    },
+    {
+      "id": "E18",
+      "verification_status": "disputed",
+      "confidence": "medium",
+      "verifier_notes": "Historical (archived 2026-08-12) audit-fee range, third-party estimate. Partly consistent with Thoropass's current $5,800 SOC 2 audit subscription floor (E28) being below this range; no fresher independent audit-fee benchmark found."
+    },
+    {
+      "id": "E19",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Wayback 2026-11-04 (current). Verifier re-fetched the capture (HTTP 200): 'Foundation For startups on their first certification Contact sales' present. 'unconfirmed' was a matcher artefact."
+    },
+    {
+      "id": "E20",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Verifier re-fetched the capture: 'AI Governance Al Systems Inventory AI system reviews AI risk assessments' and ISO 42001 in the frameworks list present."
+    },
+    {
+      "id": "E21",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Re-fetched AWS listing: Starter Platform $7,500 up to 100 employees and First Compliance Framework add-on $2,000 confirmed."
+    },
+    {
+      "id": "E22",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Official pricing page; excerpt matched live."
+    },
+    {
+      "id": "E23",
+      "verification_status": "verified",
+      "confidence": "medium",
+      "verifier_notes": "Historical background only (2025-01). Dated Wayback snapshot used only to show the public floor appeared later."
+    },
+    {
+      "id": "E24",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Re-fetched AWS listing: Platform $7,500 and First Framework $7,500 confirmed."
+    },
+    {
+      "id": "E25",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Re-fetched AWS listing: 'Customers with less than 10 employees are eligible for additional discounts' confirmed. Discount size undisclosed."
+    },
+    {
+      "id": "E26",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Official newsroom post 2026-08-05; feature still live per accessed date; excerpt matched."
+    },
+    {
+      "id": "E27",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Official homepage FAQ; excerpt matched."
+    },
+    {
+      "id": "E28",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Official vendor-sold AWS listing; excerpt matched."
+    },
+    {
+      "id": "E29",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Official homepage statement; excerpt matched. Self-description, not a licensing-register check."
+    },
+    {
+      "id": "E30",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Official pricing page; excerpt matched."
+    },
+    {
+      "id": "E31",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Official YC company page; excerpt matched."
+    },
+    {
+      "id": "E32",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Official homepage; excerpt matched. Pricing 404 is a Wave 1 observation."
+    },
+    {
+      "id": "E33",
+      "verification_status": "verified",
+      "confidence": "medium",
+      "verifier_notes": "Historical background only (2026-03). Major credibility incident; Delve's own response post, excerpt matched. Allegations themselves are not independently verified."
+    },
+    {
+      "id": "E34",
+      "verification_status": "verified",
+      "confidence": "medium",
+      "verifier_notes": "Historical background only (2026-03). Delve's own remediation post; excerpt matched."
+    },
+    {
+      "id": "E35",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Verifier re-fetched trycomp.ai/pricing (redirects to www, HTTP 200): FAQ text 'Pricing is tailored to your scope...' present. 'unconfirmed' was a redirect artefact."
+    },
+    {
+      "id": "E36",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "TechCrunch 2026-09-17 (recent); excerpt matched. Consistent with the SEC SPV 'Roo Capital Comp AI Holdings, LLC' noted by Wave 1."
+    },
+    {
+      "id": "E37",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Official GitHub repo; excerpt matched."
+    },
+    {
+      "id": "E38",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Official pricing page; excerpt matched."
+    },
+    {
+      "id": "E39",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Official pricing page; excerpt matched."
+    },
+    {
+      "id": "E40",
+      "verification_status": "disputed",
+      "confidence": "low",
+      "verifier_notes": "Vendor self-reported adoption from an undated YC launch post (Probo is YC Spring 2025, so the launch is likely >90 days old). Not a current adoption signal; no independent corroboration."
+    },
+    {
+      "id": "E41",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Verifier re-fetched YC page: W22 batch, forward-deployed engineers, and '(Auditsuisse does not audit Agency Comply customers)' present."
+    },
+    {
+      "id": "E42",
+      "verification_status": "disputed",
+      "confidence": "medium",
+      "verifier_notes": "Competitor-authored: launch post by a vendor selling in the same market, characterising Drata/Vanta cost. Directionally consistent with official list prices (E03, E13) but the framing is self-interested. See evidence_gaps."
+    },
+    {
+      "id": "E43",
+      "verification_status": "disputed",
+      "confidence": "medium",
+      "verifier_notes": "Competitor-authored: launch post by a vendor selling in the same market, characterising Vanta cost. Directionally consistent with official list prices (E03, E13) but the framing is self-interested. See evidence_gaps."
+    },
+    {
+      "id": "E44",
+      "verification_status": "verified",
+      "confidence": "low",
+      "verifier_notes": "Community post (Nov 2026, current) by a founder building for this buyer; procurement trigger description, not a rival price/feature claim. Single anecdote."
+    },
+    {
+      "id": "E45",
+      "verification_status": "verified",
+      "confidence": "low",
+      "verifier_notes": "Community opinion (Oct 2026, recent); speculative ('I'd be surprised'), signals perception only."
+    },
+    {
+      "id": "E46",
+      "verification_status": "verified",
+      "confidence": "medium",
+      "verifier_notes": "Community post (Nov 2026, current); excerpt matched. Founder researching the problem, describes buyer process not rivals."
+    },
+    {
+      "id": "E47",
+      "verification_status": "verified",
+      "confidence": "medium",
+      "verifier_notes": "First-hand community comment (Nov 2026, current); excerpt matched."
+    },
+    {
+      "id": "E48",
+      "verification_status": "verified",
+      "confidence": "medium",
+      "verifier_notes": "First-hand engineer comment (Nov 2026, current); excerpt matched. Single anecdote."
+    },
+    {
+      "id": "E49",
+      "verification_status": "verified",
+      "confidence": "medium",
+      "verifier_notes": "First-hand comment (Oct 2026, recent); excerpt matched."
+    },
+    {
+      "id": "E50",
+      "verification_status": "verified",
+      "confidence": "medium",
+      "verifier_notes": "Comment (Nov 2026, current); excerpt matched. Verified as evidence of practitioner disagreement (see conflicts with E51)."
+    },
+    {
+      "id": "E51",
+      "verification_status": "verified",
+      "confidence": "medium",
+      "verifier_notes": "Verified only as a perception signal. As a statement of the SOC 2 standard it is contested by E50 (see conflicts); not authoritative on what the TSC require."
+    },
+    {
+      "id": "E52",
+      "verification_status": "verified",
+      "confidence": "low",
+      "verifier_notes": "Single practitioner anecdote (Nov 2026, current); excerpt matched."
+    },
+    {
+      "id": "E53",
+      "verification_status": "verified",
+      "confidence": "medium",
+      "verifier_notes": "First-hand founder comment (Oct 2026, recent); excerpt matched."
+    },
+    {
+      "id": "E54",
+      "verification_status": "verified",
+      "confidence": "low",
+      "verifier_notes": "Commenter opinion (Nov 2026, current); excerpt matched. Sceptical sentiment, not evidence of audit failure."
+    },
+    {
+      "id": "E55",
+      "verification_status": "verified",
+      "confidence": "medium",
+      "verifier_notes": "Buyer-side comment (Oct 2026, recent); excerpt matched. Contradicts the older 'in-process is enough' signal in E65/E66 (see conflicts)."
+    },
+    {
+      "id": "E56",
+      "verification_status": "disputed",
+      "confidence": "medium",
+      "verifier_notes": "Historical (2026-03) first-hand renewal anecdote; no fresher independent corroboration. Counter-search found renewal-hike claims only on competitor-authored pages (Drata win stories, Cyber Sierra, SSOJet), which cannot corroborate."
+    },
+    {
+      "id": "E57",
+      "verification_status": "disputed",
+      "confidence": "low",
+      "verifier_notes": "Historical (2026-03) feature complaint about Vanta integrations; product may have changed; no fresher corroboration."
+    },
+    {
+      "id": "E58",
+      "verification_status": "verified",
+      "confidence": "low",
+      "verifier_notes": "Historical (2026-03) first-hand cost anecdote. Cost-burden theme corroborated by current/recent E42, E43 and by official list prices (audit excluded, E02/E18)."
+    },
+    {
+      "id": "E59",
+      "verification_status": "verified",
+      "confidence": "low",
+      "verifier_notes": "Historical (2026-03) sentiment; corroborated by fresher E53 (Oct 2026, procedures 'boring and unbearable')."
+    },
+    {
+      "id": "E60",
+      "verification_status": "verified",
+      "confidence": "low",
+      "verifier_notes": "Historical (2026-03) sentiment; corroborated by fresher E53 and E42."
+    },
+    {
+      "id": "E61",
+      "verification_status": "verified",
+      "confidence": "low",
+      "verifier_notes": "Historical (2026-03) first-hand anecdote; cost-burden theme corroborated by fresher E42/E43."
+    },
+    {
+      "id": "E62",
+      "verification_status": "disputed",
+      "confidence": "low",
+      "verifier_notes": "Historical (2026-04) list of hard-to-automate evidence; partly a feature claim that may have changed; no fresher corroboration beyond E42's general 'screenshots once a year' pitch."
+    },
+    {
+      "id": "E63",
+      "verification_status": "disputed",
+      "confidence": "low",
+      "verifier_notes": "Historical (2026-03) counter-signal (Vanta integrations sufficient for small startups); no fresher corroboration. Keep visible in the bear case: it was not contradicted, only aged."
+    },
+    {
+      "id": "E64",
+      "verification_status": "disputed",
+      "confidence": "low",
+      "verifier_notes": "Historical (2026-03) 'do less' sentiment; no fresher direct corroboration (E54 is about audit efficacy, not over-scoping)."
+    },
+    {
+      "id": "E65",
+      "verification_status": "disputed",
+      "confidence": "medium",
+      "verifier_notes": "Historical (2026-03); conflicts with fresher E55 (Oct 2026) that in-progress/Type I status is a weak trust signal (see conflicts)."
+    },
+    {
+      "id": "E66",
+      "verification_status": "disputed",
+      "confidence": "medium",
+      "verifier_notes": "Historical (2026-03) single anecdote; same conflict with E55."
+    },
+    {
+      "id": "E67",
+      "verification_status": "disputed",
+      "confidence": "low",
+      "verifier_notes": "Historical (2026-03) practitioner advice; no fresher corroboration."
+    },
+    {
+      "id": "E72",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Official Eurostat API, updated 2026-09-30 (recent); excerpt matched. Verifier re-summed the six values: 42,741."
+    },
+    {
+      "id": "E73",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "'unconfirmed' because the excerpt joins two non-adjacent sentences. Verifier re-fetched the AWS listing: $14,000, $23,000, $21,500, Trust Center $6,000 and 'AWS FTR Module $7,500.00' all present."
+    },
+    {
+      "id": "E74",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Duplicate of E13; official AWS listing, matched."
+    },
+    {
+      "id": "E75",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Duplicate of E21; verifier confirmed $7,500 and $2,000 add-on on the live listing."
+    },
+    {
+      "id": "E76",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Duplicate of E24; verifier confirmed both $7,500 SKUs on the live listing."
+    },
+    {
+      "id": "E77",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Official AWS listing matched; prices corroborated by E28 on the same page."
+    },
+    {
+      "id": "E78",
+      "verification_status": "verified",
+      "confidence": "medium",
+      "verifier_notes": "Historical background only (2026-04). Retry refresh: re-cited with a marked-ellipsis excerpt, now matched. Verifier had also confirmed both sentences on the live page. Vendor self-reported global ARR across all sizes and products; top-down comparable only."
+    },
+    {
+      "id": "E79",
+      "verification_status": "verified",
+      "confidence": "medium",
+      "verifier_notes": "Historical background only (2025-02). Official Drata press release; dated ARR disclosure, vendor self-reported, global and all sizes."
+    },
+    {
+      "id": "E80",
+      "verification_status": "verified",
+      "confidence": "medium",
+      "verifier_notes": "Retry refresh: re-cited with a marked-ellipsis excerpt, now matched; verifier had confirmed both sentences on the live page. Official Census BTOS snapshot as of 2026-05-03 (historical, >90 days): use only as a dated sensitivity input, not as current adoption."
+    },
+    {
+      "id": "E81",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Official AICPA page; excerpt matched; current (2026-11-16)."
+    },
+    {
+      "id": "E82",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Official Drata release 2026-08-04; matched. Verifier fetched it independently in counter-search 4. Limited Availability, Anthropic-only, 'qualified enterprises'; pricing and small-company eligibility undisclosed."
+    },
+    {
+      "id": "E83",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Official Vanta post 2026-07-30; matched. Verifier fetched it independently: early access only, no named OpenAI/Anthropic/Bedrock integrations."
+    },
+    {
+      "id": "E84",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Historical background only (2022 data year, released 2025-04). Retry refresh: direct .txt URL; 'unconfirmed' only because the 7MB file exceeds the 512KB fetch cap. Verifier downloaded the full file: excerpt is verbatim and band sums 12,103 / 4,246 / 2,428 match. Latest SUSB year; misses 2023-2026 firm formation."
+    },
+    {
+      "id": "E85",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Historical background only (2022 data year, released 2025-04). Same re-check as E84: excerpt verbatim in full file; 9,812 / 3,314 / 1,968 match."
+    },
+    {
+      "id": "E86",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Historical background only (2022 data year, released 2025-04). Same re-check as E84: excerpt verbatim in full file; 59,603 / 13,628 / 7,390 match."
+    },
+    {
+      "id": "E87",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Historical background only (2022 data year, released 2025-04). Same re-check as E84: excerpt verbatim in full file; 47,289 / 9,402 / 4,770 match."
+    }
+  ],
+  "conflicts": [
+    {
+      "topic": "Does SOC 2 require human review of every code change under agentic coding?",
+      "claim_ids": [
+        "E50",
+        "E51",
+        "E48",
+        "E49"
+      ],
+      "explanation": "E51 asserts SOC 2 requires human review of all lines; E50 replies SOC 2 lets the entity define its own change-management process. Both are anonymous practitioner opinions. The disagreement is about control design under the Trust Services Criteria, which leave the specific control to the entity and its auditor. It is unresolved, and that is itself the signal: E48/E49 show teams unsure how to evidence AI-reviewed changes."
+    },
+    {
+      "topic": "Is 'in-process' status enough to unlock enterprise deals?",
+      "claim_ids": [
+        "E65",
+        "E66",
+        "E55"
+      ],
+      "explanation": "Historical (2026-03) comments say a platform sign-up or auditor engagement letter often unlocks deals. A fresher buyer-side comment (2026-10) calls a Type I of limited value and points to long regulated-industry evaluations. The difference is likely buyer type (general enterprise vs regulated) and time. Do not average; report both."
+    },
+    {
+      "topic": "Vanta Trust Center: bundled feature or $6,000 add-on?",
+      "claim_ids": [
+        "E05",
+        "E02"
+      ],
+      "explanation": "vanta.com lists 'Trust Center' inside Essentials, while Vanta's AWS listing sells a 'Trust Center module for 1-20 employees' at $6,000. Likely a basic vs full module split, but neither page defines the difference."
+    },
+    {
+      "topic": "Small-company price: list vs observed buyer price",
+      "claim_ids": [
+        "E03",
+        "E13",
+        "E17",
+        "E16",
+        "E06"
+      ],
+      "explanation": "Official AWS list prices ($14k Vanta Essentials, $15k Drata Foundation) sit inside Vendr's archived $12k-$25k buyer range for <50 employees, but YC-only first-year prices ($7.2k-$9k) sit well below. List, transaction and program prices measure different things; the sizing base ARPU uses list prices and may overstate realised first-year spend."
+    }
+  ],
+  "evidence_gaps": [
+    {
+      "topic": "Competitor-authored cost framing (Keen, $799 pre-Vanta challenger)",
+      "queries_attempted": [
+        "Vanta Drata renewal price increase startup complaint switched compliance platform 2026"
+      ],
+      "recommended_manual_check": "Check https://www.vanta.com/pricing and https://drata.com/pricing via a sales quote for a <20-person company, or a buyer-data page (Vendr live page, currently 403 to automated fetch) to confirm the cost burden without vendor framing."
+    },
+    {
+      "topic": "Year-2 renewal escalation for <50-person customers",
+      "queries_attempted": [
+        "Vanta Drata renewal price increase startup complaint switched compliance platform 2026"
+      ],
+      "recommended_manual_check": "Only competitor-authored pages (Drata win stories, Cyber Sierra, SSOJet, ComplyJet) quantify renewal hikes. Ask 3-5 recent Vanta/Drata customers for year-1 vs year-2 invoices, or read recent r/soc2 threads manually (Reddit returned 403 to automation)."
+    },
+    {
+      "topic": "Incumbent startup programs (counter-move check)",
+      "queries_attempted": [
+        "Vanta startup program free tier discount 2026 Drata Sprinto new startup pricing"
+      ],
+      "recommended_manual_check": "vanta.com/startups (fetched 2026-12-02) says 'Startup-specific pricing is available; request a demo' with no figures. Request a non-YC startup quote from Vanta, Drata and Sprinto."
+    },
+    {
+      "topic": "Incumbent AI-agent governance: price and small-company eligibility",
+      "queries_attempted": [
+        "Drata OR Vanta OR Secureframe AI agent governance launch November 2026 OpenAI Anthropic Bedrock integration evidence"
+      ],
+      "recommended_manual_check": "E82 (Drata, LA for qualified enterprises on Anthropic) and E83 (Vanta, early access; paid from January per E11) publish no price and no eligibility for <50-person firms. Ask Drata and Vanta sales whether a 10-30 person AI startup qualifies and what the add-on costs."
+    },
+    {
+      "topic": "Share of small software firms needing SOC 2 / ISO 27001 (sam_share)",
+      "queries_attempted": [
+        "number of SOC 2 reports issued per year estimate companies with SOC 2 attestation count"
+      ],
+      "recommended_manual_check": "No independent count exists; only firm-level volumes (EY >3,000 SOC reports/yr, KPMG +23% SOC 2 reports in 2023). Validate the 10-35% assumption with a short survey of 20-30 seed/Series A AI startups or with auditor-firm interviews."
+    },
+    {
+      "topic": "Undated or stale offers (Mercury/Drata perk, Probo adoption)",
+      "queries_attempted": [
+        "Drata startup program discount official site drata.com startups SOC 2 price"
+      ],
+      "recommended_manual_check": "Confirm the Mercury Drata perk is still live by logging into Mercury perks, and check Probo's current customer count with the vendor."
+    }
+  ],
+  "retry_requests": []
+}

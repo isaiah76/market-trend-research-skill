@@ -13,7 +13,7 @@ This file is the single source of truth for contributors and coding agents worki
 - [`.antigravity-plugin/`](./.antigravity-plugin/plugin.json) — Antigravity plugin manifest (`plugin.json`).
 - [`tests/`](./tests/test_skill_integrity.py) — Offline `unittest` suite covering scripts, JSON assets, skill portability, guides, and plugin manifests.
 - [`examples/`](./examples/02-dev-observability-pricing/report.md) — End-to-end audited benchmark outputs (`02-dev-observability-pricing/`, `03-enterprise-ai-coding-sizing/`).
-- [`evals/`](./evals/m0-benchmark-1/summary.md) — M0 baseline blind evaluation artifacts (`m0-benchmark-1/`).
+- [`evals/`](./evals/m0-benchmark-1/summary.md) — M0 baseline blind evaluation artifacts (`m0-benchmark-1/`) and the M1 live run (`m1-benchmark-2/`).
 - [`.github/workflows/ci.yml`](./.github/workflows/ci.yml) — GitHub Actions CI running `unittest` across Python `3.10` and `3.12`.
 
 ---

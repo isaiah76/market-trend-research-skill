@@ -1,0 +1,360 @@
+{
+  "role": "voice-of-customer",
+  "claims": [
+    {
+      "role": "voice-of-customer",
+      "category": "customer_pain",
+      "claim": "An open-source ISMS builder (launch post, Nov 2026) positions a self-hosted 'evidence first' tool for organisations needing ISO 27001/SOC 2 that cannot justify the cost of Drata/Vanta and object to screenshot-driven annual evidence and vendor lock-in of evidence.",
+      "numeric_values": [],
+      "source_url": "https://news.ycombinator.com/item?id=50695999",
+      "source_title": "Show HN: Keen, the Key Evidence Engine (Open Source ISMS/GRC Tool)",
+      "source_type": "community",
+      "source_tier": 2,
+      "published_date": "2026-11-30",
+      "accessed_date": "2026-12-02",
+      "excerpt": "Keen (the Key Evidence ENgine) is for organisations that need ISO 27001, SOC 2, Cyber Essentials or similar but can't justify the cost of the commercial platforms (Drata, Vanta etc), don't want their compliance evidence kept in someone else's walled garden, and want a deeper integration with the raw day-to-day data that 'lives and breathes' the goals of their ISMS. ... Instead of ticking boxes and uploading screenshots once a year, Keen collects what actually happened in your infrastructure or 3rd party services"
+    },
+    {
+      "role": "voice-of-customer",
+      "category": "customer_pain",
+      "claim": "A challenger launching a $799 'starting point before Vanta' (Oct 2026) frames Vanta as very costly for companies just starting out and positions itself as a pre-Vanta on-ramp rather than a replacement.",
+      "numeric_values": [
+        { "label": "Sparta advertised starting price (title)", "value": 799, "unit": "USD" }
+      ],
+      "source_url": "https://news.ycombinator.com/item?id=50254151",
+      "source_title": "Show HN: Sparta – A $799 starting point before Vanta",
+      "source_type": "community",
+      "source_tier": 2,
+      "published_date": "2026-10-27",
+      "accessed_date": "2026-12-02",
+      "excerpt": "It's continuous compliance monitoring for your company. It's just very costly if you are starting out. Once you have your systems in sparta and everything is connected, you can then move to vanta!"
+    },
+    {
+      "role": "voice-of-customer",
+      "category": "procurement",
+      "claim": "A founder building for pre-SOC 2 startups (Nov 2026) describes the trigger: a 3-person SaaS startup's first enterprise prospect asks for SOC 2, architecture diagrams and AWS control proof before the startup has a report.",
+      "numeric_values": [
+        { "label": "example startup headcount", "value": 3, "unit": "people" }
+      ],
+      "source_url": "https://news.ycombinator.com/item?id=50520324",
+      "source_title": "Show HN: Live security walkthrough for pre-SOC2 startups in protected cloud room",
+      "source_type": "community",
+      "source_tier": 2,
+      "published_date": "2026-11-16",
+      "accessed_date": "2026-12-02",
+      "excerpt": "Imagine you're a 3 person SaaS startup. You get your first potential enterprise customer. But then their security team wants to see SOC 2."
+    },
+    {
+      "role": "voice-of-customer",
+      "category": "procurement",
+      "claim": "A commenter on a large AI-startup funding round (Oct 2026) argues that lacking SOC 2 blocks enterprise procurement approval even for heavily funded AI startups.",
+      "numeric_values": [],
+      "source_url": "https://news.ycombinator.com/item?id=50032307",
+      "source_title": "Typesafe AI raises $870M at $7.5B",
+      "source_type": "community",
+      "source_tier": 2,
+      "published_date": "2026-10-10",
+      "accessed_date": "2026-12-02",
+      "excerpt": "It's not to be unexpected for a new product and startup, but they lack SOC 2 certification, and the other things enterprises look for on information security. I'd be surprised if many procurement divisions are approving typesafe AI, and I fear by the time they achieve it, existing vendors would've catched up."
+    },
+    {
+      "role": "voice-of-customer",
+      "category": "procurement",
+      "claim": "A founder researching small-company security reviews (Nov 2026) reports questionnaires of 100-300 questions arriving late in deals, often as Excel files, with SOC 2, pen test, MFA and AI usage as hard-to-answer items.",
+      "numeric_values": [
+        { "label": "questionnaire length low", "value": 100, "unit": "questions" },
+        { "label": "questionnaire length high", "value": 300, "unit": "questions" }
+      ],
+      "source_url": "https://news.ycombinator.com/item?id=50439770",
+      "source_title": "Ask HN: How does your small company handle customer security questionnaires?",
+      "source_type": "community",
+      "source_tier": 2,
+      "published_date": "2026-11-10",
+      "accessed_date": "2026-12-02",
+      "excerpt": "When a company with no security team sells to a bigger customer, a security questionnaire usually shows up late in the deal: 100 to 300 questions, often an Excel file, sometimes a portal."
+    },
+    {
+      "role": "voice-of-customer",
+      "category": "procurement",
+      "claim": "A practitioner who has worked at companies sending vendor questionnaires (Nov 2026) says buyers ask for ISO/SOC reports and then still ask redundant questions covered by those certifications.",
+      "numeric_values": [],
+      "source_url": "https://news.ycombinator.com/item?id=50439861",
+      "source_title": "Ask HN: How does your small company handle customer security questionnaires?",
+      "source_type": "community",
+      "source_tier": 1,
+      "published_date": "2026-11-10",
+      "accessed_date": "2026-12-02",
+      "excerpt": "Its a bit silly in the sense they will ask for example for ISO and SOC accreditations and then subsequently go ask about lots of stuff that is covered by those same certifications."
+    },
+    {
+      "role": "voice-of-customer",
+      "category": "customer_pain",
+      "claim": "An engineer using AI coding agents (Nov 2026) reports PR volume overwhelming review and uncertainty about meeting their SOC 2 human-review-on-all-code control.",
+      "numeric_values": [],
+      "source_url": "https://news.ycombinator.com/item?id=50409667",
+      "source_title": "GitHub New pull request overview page in public preview",
+      "source_type": "community",
+      "source_tier": 1,
+      "published_date": "2026-11-08",
+      "accessed_date": "2026-12-02",
+      "excerpt": "What isn't working is the sheer volume of PRs. Even with CODEOWNERS directing attention to only high impact changes, it is a constant distraction. I'm not sure how to handle SOC2 where we need a human reviewer on all code."
+    },
+    {
+      "role": "voice-of-customer",
+      "category": "customer_pain",
+      "claim": "A developer (Oct 2026) reports peers want to drop human code review in favor of AI writing and reviewing code, while leadership is concerned about SOC 2 compliance.",
+      "numeric_values": [],
+      "source_url": "https://news.ycombinator.com/item?id=50292559",
+      "source_title": "Ask HN: Is your leadership pushing you to skip dev review?",
+      "source_type": "community",
+      "source_tier": 1,
+      "published_date": "2026-10-29",
+      "accessed_date": "2026-12-02",
+      "excerpt": "Leadership is open but concerned about SOC 2 compliance. ... now my head is spinning because we're about to abandon it in favor of AI writing the code and AI reviewing it."
+    },
+    {
+      "role": "voice-of-customer",
+      "category": "customer_pain",
+      "claim": "Practitioners disagree on whether SOC 2 requires human review of all code under agentic coding: one claims it is required, another replies that SOC 2 lets companies define their own process, showing confusion over AI-era change-management controls.",
+      "numeric_values": [],
+      "source_url": "https://news.ycombinator.com/item?id=50651083",
+      "source_title": "Multiagent coding is the future",
+      "source_type": "community",
+      "source_tier": 2,
+      "published_date": "2026-11-26",
+      "accessed_date": "2026-12-02",
+      "excerpt": "That's not how SOC2 works. SOC2 is a framework, not a set of policies. You can pretty much define your own process and follow it."
+    },
+    {
+      "role": "voice-of-customer",
+      "category": "customer_pain",
+      "claim": "A commenter (Nov 2026) asserts SOC 2 requires human review of every line of code before deployment, illustrating perceived friction between SOC 2 change-management and multi-agent coding.",
+      "numeric_values": [],
+      "source_url": "https://news.ycombinator.com/item?id=50650343",
+      "source_title": "Multiagent coding is the future",
+      "source_type": "community",
+      "source_tier": 2,
+      "published_date": "2026-11-26",
+      "accessed_date": "2026-12-02",
+      "excerpt": "SOC2 compliance requires all lines of code be reviewed by a human prior to being deployed."
+    },
+    {
+      "role": "voice-of-customer",
+      "category": "adoption",
+      "claim": "A practitioner (Nov 2026) reports using a frontier LLM with access to policies, repo and SOC 2 control standards to self-audit SOC 2 evidence, finding it more thorough than human auditors but prone to inventing work.",
+      "numeric_values": [],
+      "source_url": "https://news.ycombinator.com/item?id=50550867",
+      "source_title": "AI agents ask better questions than KPMG accountants in audit trial",
+      "source_type": "community",
+      "source_tier": 2,
+      "published_date": "2026-11-18",
+      "accessed_date": "2026-12-02",
+      "excerpt": "Opus, with access to all of our policies, repo, and the SOC2 control standards is more thorough and exacting about evidence than any auditor I've ever dealt with for any kind of security/compliance review."
+    },
+    {
+      "role": "voice-of-customer",
+      "category": "customer_pain",
+      "claim": "A founder pursuing ISO 27001 (Oct 2026) describes policy/procedure/evidence maintenance as consuming a large share of workforce effort and making work 'boring and unbearable'.",
+      "numeric_values": [],
+      "source_url": "https://news.ycombinator.com/item?id=50255208",
+      "source_title": "Microsoft offers mass buyouts for roughly a quarter of its workforce",
+      "source_type": "community",
+      "source_tier": 1,
+      "published_date": "2026-10-27",
+      "accessed_date": "2026-12-02",
+      "excerpt": "I'm ISO27001'ing my company and I wonder if some day, we'll find a better way than written policies, procedures, forms, evidence and audits. To me, it seems like our current world's biggest flaw: We're losing 2/3rd of our workforce to maintaining procedures, they make the work boring and unbearable, and they're not even efficient, even if they do provide upside in systematically organizing things."
+    },
+    {
+      "role": "voice-of-customer",
+      "category": "customer_pain",
+      "claim": "After a CI/GitHub App over-permissioning breach at a startup (Nov 2026), a commenter doubts ISO 27001 or SOC 2 audits as typically performed would catch such fine-grained permission issues ('compliance theater' signal).",
+      "numeric_values": [],
+      "source_url": "https://news.ycombinator.com/item?id=50649490",
+      "source_title": "Defang Security Incident",
+      "source_type": "community",
+      "source_tier": 2,
+      "published_date": "2026-11-26",
+      "accessed_date": "2026-12-02",
+      "excerpt": "I wonder which audits would have uncovered this over-permissioning. Certainly not ISO 27001 or SOC 2 as I've seen them done."
+    },
+    {
+      "role": "voice-of-customer",
+      "category": "procurement",
+      "claim": "On a YC S25 AI-agent startup launch (Oct 2026), a commenter says a SOC 2 Type I alone is of limited value and regulated buyers have long evaluations, so 'in progress' status is a weak trust signal.",
+      "numeric_values": [],
+      "source_url": "https://news.ycombinator.com/item?id=50191132",
+      "source_title": "Launch HN: Alter (YC S25) – Access control for multi-user agents",
+      "source_type": "community",
+      "source_tier": 2,
+      "published_date": "2026-10-22",
+      "accessed_date": "2026-12-02",
+      "excerpt": "You're getting a Type I attestation first, I presume? That is of limited value in itself, and is mostly about getting to Type II."
+    },
+    {
+      "role": "voice-of-customer",
+      "category": "customer_pain",
+      "claim": "An early-stage startup reports Vanta refused a non-renewal request after 10 months of zero usage and pursued a further $10K platform fee via collections, concluding Vanta is a poor fit for startups.",
+      "numeric_values": [
+        { "label": "Vanta renewal platform fee demanded", "value": 10000, "unit": "USD/year" },
+        { "label": "months without login before renewal", "value": 10, "unit": "months" }
+      ],
+      "source_url": "https://news.ycombinator.com/item?id=47462896",
+      "source_title": "Delve – Fake Compliance as a Service",
+      "source_type": "community",
+      "source_tier": 1,
+      "published_date": "2026-03-21",
+      "accessed_date": "2026-12-02",
+      "excerpt": "Nevertheless, they said it was: too late to opt out, that it can't be canceled or postponed, and then kept emailing us endlessly and sending to collections to pay them another $10K platform fee for the next year (more than we had in the company bank account). I understand this with large corporations, but I don't think they're a good fit for startups."
+    },
+    {
+      "role": "voice-of-customer",
+      "category": "customer_pain",
+      "claim": "A Vanta user reports gaps for ISO 27001: integrations flag only 'admin' status and cannot check RBAC roles, and policy edits break automations, forcing duplicate systems.",
+      "numeric_values": [],
+      "source_url": "https://news.ycombinator.com/item?id=47474244",
+      "source_title": "Delve – Fake Compliance as a Service",
+      "source_type": "community",
+      "source_tier": 1,
+      "published_date": "2026-03-22",
+      "accessed_date": "2026-12-02",
+      "excerpt": "So let's say you are using rbac access policies, then all vanta integrations are meaningless because you cannot check roles, and you have to build /buy another tool... Their policy builder is a bad joke, slow, incomplete, and you lose all automations when you need to change even one word."
+    },
+    {
+      "role": "voice-of-customer",
+      "category": "customer_pain",
+      "claim": "A small-company practitioner reports paying over $8k for ISO 27001 alone and receiving higher quotes for SOC 2, disputing a $6,000 bundled SOC 2 + ISO 27001 + pen test price as unrealistic.",
+      "numeric_values": [
+        { "label": "ISO 27001 cost paid (small company)", "value": 8000, "unit": "USD" },
+        { "label": "bundled price being disputed", "value": 6000, "unit": "USD" }
+      ],
+      "source_url": "https://news.ycombinator.com/item?id=47459712",
+      "source_title": "Delve – Fake Compliance as a Service",
+      "source_type": "community",
+      "source_tier": 1,
+      "published_date": "2026-03-20",
+      "accessed_date": "2026-12-02",
+      "excerpt": "$6000 for both SOC 2 and ISO 27001 with Pen tests ? lol. I paid over $8k just for ISO 27001 for our small company and have been quoted a lot more for SOC 2."
+    },
+    {
+      "role": "voice-of-customer",
+      "category": "customer_pain",
+      "claim": "A startup practitioner describes SOC 2/ISO controls as 'paperwork theater' designed for large enterprises and asks for a proportionate variant for small teams (7-person example).",
+      "numeric_values": [
+        { "label": "example company headcount", "value": 7, "unit": "people" }
+      ],
+      "source_url": "https://news.ycombinator.com/item?id=47459360",
+      "source_title": "Delve – Fake Compliance as a Service",
+      "source_type": "community",
+      "source_tier": 1,
+      "published_date": "2026-03-20",
+      "accessed_date": "2026-12-02",
+      "excerpt": "Now instead of doing what your team does best, you are doing paperwork theater for frameworks designed for a 100,000 employee enterprise. ... What's needed is a variant of these standards for small teams, which is proportionate and pragmatic."
+    },
+    {
+      "role": "voice-of-customer",
+      "category": "customer_pain",
+      "claim": "A practitioner who has run SOC 2, ISO 27001 and PCI L1 at three startups says the paperwork burden overwhelms ~10-person startups and costs are very high for early-stage companies.",
+      "numeric_values": [
+        { "label": "startups certified by commenter", "value": 3, "unit": "companies" }
+      ],
+      "source_url": "https://news.ycombinator.com/item?id=47459972",
+      "source_title": "Delve – Fake Compliance as a Service",
+      "source_type": "community",
+      "source_tier": 1,
+      "published_date": "2026-03-20",
+      "accessed_date": "2026-12-02",
+      "excerpt": "Particularly most of those frameworks REQUIRE maintaining so much paper red tape that make a 10 person startup want to kill themselves. And in addition the costs are stupid high for startups that are just \"starting up\"."
+    },
+    {
+      "role": "voice-of-customer",
+      "category": "procurement",
+      "claim": "A solo vendor declined to pursue SOC 2 for a client questionnaire because it would cost 1-2x the contract value, answered truthfully, and still won the deal.",
+      "numeric_values": [],
+      "source_url": "https://news.ycombinator.com/item?id=47465915",
+      "source_title": "Delve – Fake Compliance as a Service",
+      "source_type": "community",
+      "source_tier": 1,
+      "published_date": "2026-03-21",
+      "accessed_date": "2026-12-02",
+      "excerpt": "Though it scared the hell out of me when I got it because SOC2 (and some other things they asked about) is not cheap. Literally 1-2x the cost of the service I was selling."
+    },
+    {
+      "role": "voice-of-customer",
+      "category": "customer_pain",
+      "claim": "A practitioner lists SOC 2 evidence areas where startups often lack automation: proving data deletion for churned customers, branch-protection audit logs, DR tests, MDM disk encryption, credential rotation and quarterly access reviews.",
+      "numeric_values": [],
+      "source_url": "https://news.ycombinator.com/item?id=47642266",
+      "source_title": "Delve removed from Y Combinator",
+      "source_type": "community",
+      "source_tier": 1,
+      "published_date": "2026-04-04",
+      "accessed_date": "2026-12-02",
+      "excerpt": "some auditors might ask you for an audit log to prove no unexpected branch rule changes occurred —- depending on the observation period, you might have to build your own audit log capture to prove this"
+    },
+    {
+      "role": "voice-of-customer",
+      "category": "customer_pain",
+      "claim": "Counter-signal: a user of both Vanta and Oneleet recommends them, saying Vanta has the integrations a small startup needs, and names Secureframe and Drata as legitimate peers.",
+      "numeric_values": [],
+      "source_url": "https://news.ycombinator.com/item?id=47461576",
+      "source_title": "Delve – Fake Compliance as a Service",
+      "source_type": "community",
+      "source_tier": 1,
+      "published_date": "2026-03-20",
+      "accessed_date": "2026-12-02",
+      "excerpt": "I would recommend both Vanta and OneLeet as good quality tools to work with, having used both. The founders of OneLeet are very accessible, and Vanta has all the integrations you would need as both a small startup and an enterprise-grade player."
+    },
+    {
+      "role": "voice-of-customer",
+      "category": "customer_pain",
+      "claim": "A security practitioner says Vanta is a fine product but not recommended for startups seeking SOC 2, because automation platforms push startups to do far more than an attestation requires.",
+      "numeric_values": [],
+      "source_url": "https://news.ycombinator.com/item?id=47461687",
+      "source_title": "Delve – Fake Compliance as a Service",
+      "source_type": "community",
+      "source_tier": 1,
+      "published_date": "2026-03-20",
+      "accessed_date": "2026-12-02",
+      "excerpt": "Most startups should be doing way, way less than automation platforms like these tell them they need to do to get a SOC2 attestation."
+    },
+    {
+      "role": "voice-of-customer",
+      "category": "procurement",
+      "claim": "Practitioners report enterprises often accept proof that a startup is 'in process' (signed up with a compliance platform, or a signed auditor engagement letter) instead of a finished SOC 2 report.",
+      "numeric_values": [],
+      "source_url": "https://news.ycombinator.com/item?id=47482479",
+      "source_title": "We indexed the Delve audit leak: 533 reports, 455 companies, 99.8% identical",
+      "source_type": "community",
+      "source_tier": 1,
+      "published_date": "2026-03-22",
+      "accessed_date": "2026-12-02",
+      "excerpt": "Typically, most enterprises are okay if you show them proof that you are \"in the process\" of getting the certification by showing them that you have signed up with one of those platforms (Delve, Vanta, etc.), so you would be okay to start only when you are about to close one of those enterprise deals."
+    },
+    {
+      "role": "voice-of-customer",
+      "category": "procurement",
+      "claim": "A startup reports a signed auditor letter of engagement was enough to unlock a customer before the SOC 2 report existed.",
+      "numeric_values": [],
+      "source_url": "https://news.ycombinator.com/item?id=47482643",
+      "source_title": "We indexed the Delve audit leak: 533 reports, 455 companies, 99.8% identical",
+      "source_type": "community",
+      "source_tier": 1,
+      "published_date": "2026-03-22",
+      "accessed_date": "2026-12-02",
+      "excerpt": "Yeah, we got a signed letter of engagement from our auditor, which was enough to unlock a customer without having to go through any sidestepping process."
+    },
+    {
+      "role": "voice-of-customer",
+      "category": "customer_pain",
+      "claim": "A long-time security practitioner advises deferring SOC 2 until sales friction exceeds its cost and warns evidence-gathering platforms (Drata, Delve, Vanta) risk forcing unnecessary engineering decisions.",
+      "numeric_values": [],
+      "source_url": "https://news.ycombinator.com/item?id=47482097",
+      "source_title": "We indexed the Delve audit leak: 533 reports, 455 companies, 99.8% identical",
+      "source_type": "community",
+      "source_tier": 2,
+      "published_date": "2026-03-22",
+      "accessed_date": "2026-12-02",
+      "excerpt": "Do not allow SOC2 to force any engineering decisions that you would not have intuitively made yourself (this is a big risk with the evidence-gathering platforms like Drata, Delve, and Vanta)."
+    }
+  ]
+}
