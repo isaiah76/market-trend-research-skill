@@ -190,6 +190,25 @@ def _compute_summary(claims: list[dict[str, Any]], recency_floor_ratio: float = 
     }
 
 
+def _dedupe_key(claim: dict[str, Any]) -> tuple[str, str]:
+    return (re.sub(r"\s+", " ", str(claim.get("claim", "")).strip().lower()), str(claim.get("source_url", "")).strip())
+
+
+def _prior_ids(output_path: Path) -> dict[tuple[str, str], str]:
+    """Map dedupe key -> ID from an earlier ledger at output_path, so a retry re-ingest keeps IDs stable."""
+    if not output_path.is_file():
+        return {}
+    prior = json.loads(output_path.read_text(encoding="utf-8"))
+    if not isinstance(prior, dict) or not isinstance(prior.get("claims"), list):
+        return {}
+    ids: dict[tuple[str, str], str] = {}
+    for claim in prior["claims"]:
+        cid = claim.get("id") if isinstance(claim, dict) else None
+        if isinstance(cid, str) and re.fullmatch(r"E\d+", cid):
+            ids.setdefault(_dedupe_key(claim), cid)
+    return ids
+
+
 def ingest_claims(work_dir: Path, output_path: Path, run_id: str | None, mode: str) -> dict[str, Any]:
     if mode not in VALID_MODES:
         raise ValueError(f"Invalid mode {mode!r}; expected one of {sorted(VALID_MODES)}")
@@ -210,10 +229,7 @@ def ingest_claims(work_dir: Path, output_path: Path, run_id: str | None, mode: s
         for idx, raw_claim in enumerate(payload["claims"]):
             ctx = f"{file_path.name}[{idx}]"
             normalized = _validate_and_normalize_claim(raw_claim, ctx)
-            dedupe_key = (
-                re.sub(r"\s+", " ", normalized["claim"].lower()),
-                normalized["source_url"],
-            )
+            dedupe_key = _dedupe_key(normalized)
             if dedupe_key in seen_keys:
                 continue
             seen_keys.add(dedupe_key)
@@ -222,9 +238,17 @@ def ingest_claims(work_dir: Path, output_path: Path, run_id: str | None, mode: s
     if not deduped:
         raise ValueError(f"Zero claims loaded from {work_dir}")
 
-    width = 3 if len(deduped) >= 100 else 2
-    for idx, claim in enumerate(deduped, start=1):
-        claim["id"] = f"E{idx:0{width}d}"
+    prior_ids = _prior_ids(output_path)
+    # New claims never reuse an ID from the prior ledger, even one whose claim was dropped.
+    next_num = max((int(cid[1:]) for cid in prior_ids.values()), default=0) + 1
+    width = 3 if not prior_ids and len(deduped) >= 100 else 2
+    for claim in deduped:
+        cid = prior_ids.get(_dedupe_key(claim))
+        if cid is None:
+            cid = f"E{next_num:0{width}d}"
+            next_num += 1
+        claim["id"] = cid
+    deduped.sort(key=lambda c: int(c["id"][1:]))
 
     resolved_run_id = run_id or work_dir.parent.name or "run"
     ledger = {

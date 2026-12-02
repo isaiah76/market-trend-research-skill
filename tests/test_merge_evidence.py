@@ -79,6 +79,30 @@ class TestMergeEvidence(unittest.TestCase):
             self.assertEqual(ledger["claims"][0]["verification_status"], "pending")
             self.assertIn("recency_warning", ledger["summary"])
 
+    def test_reingest_keeps_ids_stable_and_never_reuses_dropped_ids(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            work_dir = Path(tmp) / "run" / "work"
+            work_dir.mkdir(parents=True)
+            out_path = work_dir / "checked_claims.json"
+            a1 = _make_claim(claim="A1 claim.", source_url="https://a.example/1")
+            a2 = _make_claim(claim="A2 claim.", source_url="https://a.example/2")
+            b1 = _make_claim(claim="B1 claim.", source_url="https://b.example/1")
+            a_file = work_dir / "claims_a.json"
+            a_file.write_text(json.dumps({"claims": [a1, a2]}), encoding="utf-8")
+            (work_dir / "claims_b.json").write_text(json.dumps({"claims": [b1]}), encoding="utf-8")
+
+            first = merge_evidence.ingest_claims(work_dir, out_path, "r1", "deep")
+            ids1 = {c["claim"]: c["id"] for c in first["claims"]}
+            self.assertEqual(ids1, {"A1 claim.": "E01", "A2 claim.": "E02", "B1 claim.": "E03"})
+
+            # Retry: drop A2, add A3 to the first file.
+            a3 = _make_claim(claim="A3 claim.", source_url="https://a.example/3")
+            a_file.write_text(json.dumps({"claims": [a1, a3]}), encoding="utf-8")
+            second = merge_evidence.ingest_claims(work_dir, out_path, "r1", "deep")
+            ids2 = {c["claim"]: c["id"] for c in second["claims"]}
+            self.assertEqual(ids2, {"A1 claim.": "E01", "B1 claim.": "E03", "A3 claim.": "E04"})
+            self.assertEqual([c["id"] for c in second["claims"]], ["E01", "E03", "E04"])
+
     def test_ingest_rejects_invalid_source_type_and_missing_excerpt(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             work_dir = Path(tmp) / "work"
