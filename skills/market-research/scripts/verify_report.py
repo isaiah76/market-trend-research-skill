@@ -174,7 +174,6 @@ def validate_and_compile(
                 has_verdict_section = True
             if _is_gaps_heading(heading_text):
                 has_gaps_section = True
-            continue
 
         # Check hand-typed [E#](url) links and draft hygiene leaks
         for match in HAND_TYPED_LINK_RE.finditer(line):
@@ -217,12 +216,24 @@ def validate_and_compile(
             if status == "pending":
                 errors.append(f"Line {line_num}: Citation [{cid}] is still 'pending' verifier adjudication.")
                 continue
-            if status == "disputed" and not (in_gaps or len(distinct_line_ids) >= 2):
+            has_verified_partner = any(
+                other != cid and claims_by_id.get(other, {}).get("verification_status") == "verified"
+                for other in distinct_line_ids
+            )
+            if status == "disputed" and not (in_gaps or has_verified_partner):
                 errors.append(
-                    f"Line {line_num}: Disputed citation [{cid}] may only appear in Evidence Gaps or paired with >=2 distinct [E#] IDs."
+                    f"Line {line_num}: Disputed citation [{cid}] may only appear in Evidence Gaps or paired with a verified [E#] on the same line."
                 )
                 continue
             cited_ids.append(cid)
+
+        if heading_match:
+            if NUMERIC_MARKER_RE.search(stripped) and not ATTRIBUTION_RE.search(stripped):
+                snippet = stripped if len(stripped) <= 90 else stripped[:87] + "..."
+                errors.append(
+                    f"Line {line_num}: Heading with $, €, or % lacks [E#], [sizing.json], or [Assumption]: {snippet!r}"
+                )
+            continue
 
         # Numeric honesty scoping
         if not stripped:
@@ -291,6 +302,8 @@ def validate_and_compile(
     # Deterministic compilation outside fenced code blocks
     compiled_lines: list[str] = []
     in_fence = False
+    # Only gate-validated IDs get links; IDs in HTML comments stay plain text.
+    linkable_ids = set(cited_ids)
     for raw_line in raw_lines:
         if FENCE_RE.match(raw_line):
             in_fence = not in_fence
@@ -302,6 +315,8 @@ def validate_and_compile(
 
         def _replace_cite(match: re.Match[str]) -> str:
             cid = f"E{match.group(1)}"
+            if cid not in linkable_ids:
+                return match.group(0)
             url = claims_by_id[cid]["source_url"]
             return f"[{cid}]({url})"
 
