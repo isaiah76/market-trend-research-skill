@@ -9,6 +9,7 @@
   "homepage": "https://github.com/isaiah76/market-trend-research-skill",
   "repository": "https://github.com/isaiah76/market-trend-research-skill",
   "license": "MIT",
+  "icon": "./assets/icon.png",
   "keywords": [
     "market-research",
     "competitor-analysis",
