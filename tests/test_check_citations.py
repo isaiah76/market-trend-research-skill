@@ -300,6 +300,46 @@ class TestCheckCitations(unittest.TestCase):
         self.assertTrue(out["claims"][1]["denylist_hit"])
         self.assertEqual(out["claims"][1]["verification_status"], "rejected")
 
+    def test_one_dead_domain_does_not_disable_online_checks(self) -> None:
+        dead = urllib.error.URLError(socket.gaierror(-2, "Name or service not known"))
+        page = (
+            '<p>Pro - Starting at "$15 per host", per month billed annually.</p>'
+            + "<p>Plans include dashboards, alerts and integrations for every team.</p>" * 10
+        ).encode("utf-8")
+
+        class _Resp:
+            status = 200
+            headers = mock.Mock(get_content_charset=lambda: "utf-8")
+
+            def read(self, n: int) -> bytes:
+                return page[:n]
+
+            def __enter__(self) -> "_Resp":
+                return self
+
+            def __exit__(self, *exc: object) -> None:
+                return None
+
+        def fake_urlopen(req, timeout):  # noqa: ANN001
+            if "dead" in req.full_url:
+                raise dead
+            return _Resp()
+
+        urls = ["https://dead.example/a", "https://ok.example/b"]
+        ledger = {"claims": [_claim_template(id=f"E0{i}", source_url=u) for i, u in enumerate(urls, 1)]}
+        with mock.patch("check_citations.urllib.request.urlopen", side_effect=fake_urlopen):
+            out = check_citations.check_ledger(ledger, self.denylist, offline=False, as_of=date(2026, 12, 1))
+        self.assertEqual(out["network_check_mode"], "online")
+        self.assertEqual([c["excerpt_match"] for c in out["claims"]], ["unconfirmed", "matched"])
+
+        urls = [f"https://dead{i}.example/x" for i in range(3)] + ["https://ok.example/b"]
+        ledger = {"claims": [_claim_template(id=f"E0{i}", source_url=u) for i, u in enumerate(urls, 1)]}
+        with mock.patch("check_citations.urllib.request.urlopen", side_effect=fake_urlopen) as m:
+            out = check_citations.check_ledger(ledger, self.denylist, offline=False, as_of=date(2026, 12, 1))
+        self.assertEqual(out["network_check_mode"], "offline_fallback")
+        self.assertEqual(m.call_count, 3)
+        self.assertEqual(out["claims"][3]["excerpt_match"], "unconfirmed")
+
 
 if __name__ == "__main__":
     unittest.main()

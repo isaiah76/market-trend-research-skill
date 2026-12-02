@@ -48,6 +48,8 @@ BLOCK_TAGS = {
     "dt",
 }
 MAX_FETCH_BYTES = 512 * 1024
+# One dead host also raises DNS/refused errors, so only a streak means the sandbox blocks the network.
+BLOCKED_STREAK_FOR_OFFLINE = 3
 # shortcut: length heuristic for JS-rendered shells, upgrade if real pages under 500 chars get unconfirmed
 MIN_READABLE_TEXT_CHARS = 500
 ELLIPSIS_RE = re.compile(r"\s*[\[(]?\s*(?:\.\.\.|\u2026)\s*[\])]?\s*")
@@ -272,6 +274,8 @@ def check_ledger(
 
     network_mode = "offline" if offline else "online"
     url_cache: dict[str, tuple[int | None, str | None, bool]] = {}
+    blocked_streak = 0
+    got_response = False
 
     for claim in claims:
         domain = str(claim.get("source_domain", ""))
@@ -308,11 +312,10 @@ def check_ledger(
         url = str(claim.get("source_url", ""))
         if url not in url_cache:
             http_status, page_text, net_blocked, truncated = _fetch_url_text(url, timeout=timeout)
-            if net_blocked:
+            blocked_streak = blocked_streak + 1 if net_blocked else 0
+            got_response = got_response or http_status is not None
+            if blocked_streak >= BLOCKED_STREAK_FOR_OFFLINE:
                 network_mode = "offline_fallback"
-                claim["http_status"] = None
-                claim["excerpt_match"] = "unconfirmed"
-                continue
             url_cache[url] = (http_status, page_text, truncated)
 
         http_status, page_text, truncated = url_cache[url]
@@ -329,6 +332,9 @@ def check_ledger(
             claim["excerpt_match"] = "unconfirmed"
         else:
             claim["excerpt_match"] = "not_found"
+
+    if network_mode == "online" and blocked_streak and not got_response:
+        network_mode = "offline_fallback"
 
     updated = dict(ledger)
     updated["network_check_mode"] = network_mode
