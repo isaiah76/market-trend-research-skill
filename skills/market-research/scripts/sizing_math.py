@@ -68,18 +68,29 @@ def _validate_param(
         if vals["low"] <= 0:
             raise ValueError(f"bottom_up.{name} values must be > 0, got low={vals['low']}")
 
-    source_ref = str(param["source_ref"]).strip()
-    if source_ref.lower() != "assumption":
-        if source_ref not in claims_by_id:
-            raise ValueError(f"bottom_up.{name}.source_ref {source_ref!r} not found in evidence.json")
-        claim = claims_by_id[source_ref]
+    raw_ref = param["source_ref"]
+    # A list cites every claim an input was built from (e.g. US + EU firm counts summed).
+    if isinstance(raw_ref, list):
+        refs = [str(r).strip() for r in raw_ref]
+        if not refs or any(r.lower() == "assumption" for r in refs):
+            raise ValueError(f"bottom_up.{name}.source_ref list must hold one or more claim IDs, not 'assumption'")
+        if len(set(refs)) != len(refs):
+            raise ValueError(f"bottom_up.{name}.source_ref list has duplicate IDs")
+        source_ref: str | list[str] = refs
+    else:
+        source_ref = str(raw_ref).strip()
+        refs = [] if source_ref.lower() == "assumption" else [source_ref]
+    for ref in refs:
+        if ref not in claims_by_id:
+            raise ValueError(f"bottom_up.{name}.source_ref {ref!r} not found in evidence.json")
+        claim = claims_by_id[ref]
         if claim.get("denylist_hit") or claim.get("laundered_source_hit"):
-            raise ValueError(f"bottom_up.{name}.source_ref {source_ref} is denylisted/laundered")
+            raise ValueError(f"bottom_up.{name}.source_ref {ref} is denylisted/laundered")
         if claim.get("excerpt_match") == "not_found":
-            raise ValueError(f"bottom_up.{name}.source_ref {source_ref} has excerpt_match='not_found'")
+            raise ValueError(f"bottom_up.{name}.source_ref {ref} has excerpt_match='not_found'")
         if claim.get("verification_status") != "verified":
             raise ValueError(
-                f"bottom_up.{name}.source_ref {source_ref} must be 'verified', got {claim.get('verification_status')!r}"
+                f"bottom_up.{name}.source_ref {ref} must be 'verified', got {claim.get('verification_status')!r}"
             )
 
     return {
@@ -88,7 +99,7 @@ def _validate_param(
         "base": vals["base"],
         "high": vals["high"],
         "unit": str(param.get("unit", "share" if is_share else "")).strip(),
-        "source_ref": "assumption" if source_ref.lower() == "assumption" else source_ref,
+        "source_ref": source_ref if refs else "assumption",
         "rationale": str(param.get("rationale", "")).strip(),
     }
 
@@ -125,7 +136,8 @@ def compute_sizing(inputs: dict[str, Any], evidence: dict[str, Any]) -> dict[str
         if validated["source_ref"] == "assumption":
             assumptions_used.append({"parameter": name, **validated})
         else:
-            evidence_refs_used.append(validated["source_ref"])
+            ref = validated["source_ref"]
+            evidence_refs_used.extend(ref if isinstance(ref, list) else [ref])
 
     scenarios: dict[str, dict[str, float]] = {}
     for tier in ("low", "base", "high"):

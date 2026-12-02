@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from datetime import date
 from http.server import BaseHTTPRequestHandler, HTTPServer
+import io
 import json
 from pathlib import Path
 import socket
@@ -111,7 +112,7 @@ class TestCheckCitations(unittest.TestCase):
                     id="E01",
                     category="pricing",
                     source_type="official",
-                    published_date="2024-01-01",
+                    published_date=None,  # undated evergreen pricing page
                     accessed_date="2026-11-25",  # 6 days -> current
                 ),
                 _claim_template(
@@ -286,6 +287,195 @@ class TestCheckCitations(unittest.TestCase):
         self.assertTrue(match("Audit at $5,800. Bought together ... $14,500.", page))
         self.assertFalse(match("Median buyer pays $54,000 per year.", page))
         self.assertFalse(match("Bought together ... Median buyer", page))
+
+    def test_hn_rate_limit_falls_back_to_algolia_api(self) -> None:
+        thread = {
+            "id": 1,
+            "title": "Ask HN: SOC 2 tooling?",
+            "text": None,
+            "children": [
+                {"id": 2, "text": "<p>We use Vanta.</p>", "children": [
+                    {"id": 3, "text": "Vanta was sold as doing the heavy lifting, but really it&#x27;s a checklist.",
+                     "children": []},
+                ]},
+                {"id": 4, "text": "Filler comment about audits and evidence collection. " * 12, "children": []},
+            ],
+        }
+
+        def fake_urlopen(req, timeout):  # noqa: ANN001
+            url = req.full_url
+            if "news.ycombinator.com" in url:
+                raise urllib.error.HTTPError(url, 503, "Service Unavailable", {}, io.BytesIO(b""))
+            if url.endswith("/items/1"):
+                body = json.dumps(thread).encode("utf-8")
+                resp = mock.MagicMock()
+                resp.__enter__.return_value = resp
+                resp.status = 200
+                resp.headers.get_content_charset.return_value = "utf-8"
+                resp.read.side_effect = lambda n: body[:n]
+                return resp
+            raise urllib.error.HTTPError(url, 404, "Not Found", {}, io.BytesIO(b""))
+
+        ledger = {
+            "claims": [
+                _claim_template(id="E01", source_url="https://news.ycombinator.com/item?id=1",
+                                excerpt="Vanta was sold as doing the heavy lifting, but really it's a checklist."),
+                _claim_template(id="E02", source_url="https://news.ycombinator.com/item?id=1",
+                                excerpt="Drata was cheaper for us."),
+                _claim_template(id="E03", source_url="https://news.ycombinator.com/item?id=999",
+                                excerpt="Anything"),
+            ]
+        }
+        with mock.patch("check_citations.urllib.request.urlopen", side_effect=fake_urlopen), \
+                mock.patch("check_citations.time.sleep"):
+            out = check_citations.check_ledger(ledger, self.denylist, offline=False, as_of=date(2026, 12, 1))
+        got = {c["id"]: (c["http_status"], c["excerpt_match"]) for c in out["claims"]}
+        self.assertEqual(got, {"E01": (200, "matched"), "E02": (200, "not_found"), "E03": (503, "unconfirmed")})
+
+    def test_large_plain_text_files_read_past_page_cap(self) -> None:
+        row = "00,511210,02,7857,7878,11086,G,1716428,G,5300931,G,United States,Software Publishers,02: <5"
+        filler = ("00,999999,01,1,1,1,G,1,G,1,G,United States,Filler Industry,01: Total\n" * 20000).encode("utf-8")
+
+        def fake_urlopen(req, timeout):  # noqa: ANN001
+            is_txt = req.full_url.endswith(".txt")
+            body = filler + (row.encode("utf-8") if is_txt else f"<p>{row}</p>".encode("utf-8"))
+            resp = mock.MagicMock()
+            resp.__enter__.return_value = resp
+            resp.status = 200
+            resp.headers.get_content_type.return_value = "text/plain" if is_txt else "text/html"
+            resp.headers.get_content_charset.return_value = "utf-8"
+            resp.read.side_effect = lambda n: body[:n]
+            return resp
+
+        self.assertGreater(len(filler), check_citations.MAX_FETCH_BYTES)
+        ledger = {"claims": [
+            _claim_template(id="E01", source_url="https://www2.census.gov/x/susb.txt", excerpt=row),
+            _claim_template(id="E02", source_url="https://www2.census.gov/x/susb.txt", excerpt="00,511210,02,99999"),
+            _claim_template(id="E03", source_url="https://www.census.gov/x/table.html", excerpt=row),
+        ]}
+        with mock.patch("check_citations.urllib.request.urlopen", side_effect=fake_urlopen):
+            out = check_citations.check_ledger(ledger, self.denylist, offline=False, as_of=date(2026, 12, 1))
+        got = {c["id"]: c["excerpt_match"] for c in out["claims"]}
+        self.assertEqual(got, {"E01": "matched", "E02": "not_found", "E03": "unconfirmed"})
+
+    def test_binary_downloads_stay_unconfirmed(self) -> None:
+        def fake_urlopen(req, timeout):  # noqa: ANN001
+            xlsx = req.full_url.endswith(".xlsx")
+            body = (b"PK\x03\x04" + bytes(range(256)) * 40) if xlsx else (b"<p>Plain page text about pricing.</p>" * 30)
+            resp = mock.MagicMock()
+            resp.__enter__.return_value = resp
+            resp.status = 200
+            resp.headers.get_content_type.return_value = (
+                "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" if xlsx else "text/html"
+            )
+            resp.headers.get_content_charset.return_value = "utf-8"
+            resp.read.side_effect = lambda n: body[:n]
+            return resp
+
+        ledger = {"claims": [
+            _claim_template(id="E01", source_url="https://www2.census.gov/x/table.xlsx", excerpt="00,511210,02,7857"),
+            _claim_template(id="E02", source_url="https://vendor.example.com/pricing", excerpt="Missing quote"),
+        ]}
+        with mock.patch("check_citations.urllib.request.urlopen", side_effect=fake_urlopen):
+            out = check_citations.check_ledger(ledger, self.denylist, offline=False, as_of=date(2026, 12, 1))
+        got = {c["id"]: (c["http_status"], c["excerpt_match"]) for c in out["claims"]}
+        self.assertEqual(got, {"E01": (200, "unconfirmed"), "E02": (200, "not_found")})
+
+    def test_rate_limit_retries_once_with_capped_retry_after(self) -> None:
+        page = ("<p>Pro - Starting at \"$15 per host\", per month billed annually.</p>"
+                + "<p>Plans include dashboards, alerts and integrations.</p>" * 12).encode("utf-8")
+        calls: dict[str, int] = {}
+
+        def fake_urlopen(req, timeout):  # noqa: ANN001
+            url = req.full_url
+            calls[url] = calls.get(url, 0) + 1
+            if url.endswith("/flaky") and calls[url] == 1:
+                raise urllib.error.HTTPError(url, 429, "Too Many", {"Retry-After": "3"}, io.BytesIO(b""))
+            if url.endswith("/limited"):
+                raise urllib.error.HTTPError(url, 429, "Too Many", {"Retry-After": "9999"}, io.BytesIO(b""))
+            if url.endswith("/forbidden"):
+                raise urllib.error.HTTPError(url, 403, "Forbidden", {}, io.BytesIO(b""))
+            resp = mock.MagicMock()
+            resp.__enter__.return_value = resp
+            resp.status = 200
+            resp.headers.get_content_charset.return_value = "utf-8"
+            resp.read.side_effect = lambda n: page[:n]
+            return resp
+
+        ledger = {"claims": [
+            _claim_template(id="E01", source_url="https://a.example/flaky"),
+            _claim_template(id="E02", source_url="https://a.example/limited"),
+            _claim_template(id="E03", source_url="https://a.example/forbidden"),
+        ]}
+        with mock.patch("check_citations.urllib.request.urlopen", side_effect=fake_urlopen), \
+                mock.patch("check_citations.time.sleep") as sleep:
+            out = check_citations.check_ledger(ledger, self.denylist, offline=False, as_of=date(2026, 12, 1))
+        got = {c["id"]: (c["http_status"], c["excerpt_match"]) for c in out["claims"]}
+        self.assertEqual(got, {"E01": (200, "matched"), "E02": (429, "unconfirmed"), "E03": (403, "unconfirmed")})
+        self.assertEqual([c.args[0] for c in sleep.call_args_list], [3.0, 10.0])
+        self.assertEqual(calls, {"https://a.example/flaky": 2, "https://a.example/limited": 2, "https://a.example/forbidden": 1})
+
+    def test_dated_official_announcements_age_from_published_date(self) -> None:
+        ledger = {"claims": [
+            _claim_template(id="E01", category="feature", source_type="official",
+                            published_date="2026-08-04", accessed_date="2026-12-01"),
+            _claim_template(id="E02", category="pricing", source_type="official",
+                            published_date="2026-11-20", accessed_date="2026-12-01"),
+            _claim_template(id="E03", category="feature", source_type="official",
+                            published_date=None, accessed_date="2026-12-01"),
+            _claim_template(id="E04", category="pricing", source_type="official",
+                            published_date="not-a-date", accessed_date="2026-12-01"),
+        ]}
+        out = check_citations.check_ledger(ledger, self.denylist, offline=True, as_of=date(2026, 12, 1))
+        got = {c["id"]: (c["freshness_basis"], c["freshness_status"]) for c in out["claims"]}
+        self.assertEqual(got, {
+            "E01": ("published_date", "historical"),
+            "E02": ("published_date", "current"),
+            "E03": ("accessed_date", "current"),
+            "E04": ("accessed_date", "current"),
+        })
+
+    def test_wayback_snapshots_dated_by_capture_time(self) -> None:
+        snap = "https://web.archive.org/web/{}/https://vendor.example.com/pricing"
+        ledger = {"claims": [
+            _claim_template(id="E01", category="pricing", source_type="official",
+                            source_url=snap.format("20250115083000"), accessed_date="2026-12-01"),
+            _claim_template(id="E02", category="pricing", source_type="official",
+                            source_url=snap.format("20261020"), accessed_date="2026-12-01"),
+            _claim_template(id="E03", category="pricing", source_type="official",
+                            source_url=snap.format("20261399"), accessed_date="2026-12-01"),
+            _claim_template(id="E04", category="pricing", source_type="official",
+                            source_url="https://vendor.example.com/pricing", accessed_date="2026-11-25"),
+        ]}
+        out = check_citations.check_ledger(ledger, self.denylist, offline=True, as_of=date(2026, 12, 1))
+        got = {c["id"]: (c["freshness_basis"], c["freshness_status"]) for c in out["claims"]}
+        self.assertEqual(got, {
+            "E01": ("wayback_capture", "historical"),
+            "E02": ("wayback_capture", "recent"),
+            "E03": ("wayback_capture", "undated"),
+            "E04": ("accessed_date", "current"),
+        })
+
+    def test_user_agent_declares_contact_only_when_env_set(self) -> None:
+        with mock.patch.dict("os.environ", {}, clear=True):
+            self.assertEqual(check_citations._user_agent(), check_citations.DEFAULT_USER_AGENT)
+        with mock.patch.dict("os.environ", {"MARKET_RESEARCH_CONTACT": "  "}):
+            self.assertEqual(check_citations._user_agent(), check_citations.DEFAULT_USER_AGENT)
+        with mock.patch.dict("os.environ", {"MARKET_RESEARCH_CONTACT": "Acme research@acme.test\r\nX-Evil: 1"}):
+            ua = check_citations._user_agent()
+        self.assertEqual(ua, "market-research-skill/0.1 (Acme research@acme.testX-Evil: 1)")
+        self.assertNotIn("\n", ua)
+
+        seen: list[str] = []
+
+        def fake_urlopen(req, timeout):  # noqa: ANN001
+            seen.append(req.get_header("User-agent"))
+            raise urllib.error.HTTPError(req.full_url, 404, "Not Found", {}, io.BytesIO(b""))
+
+        with mock.patch.dict("os.environ", {"MARKET_RESEARCH_CONTACT": "research@acme.test"}), \
+                mock.patch("check_citations.urllib.request.urlopen", side_effect=fake_urlopen):
+            check_citations._fetch_url_text("https://www.sec.gov/x", 5)
+        self.assertEqual(seen, ["market-research-skill/0.1 (research@acme.test)"])
 
     def test_sandbox_network_blocked_triggers_offline_fallback(self) -> None:
         ledger = {

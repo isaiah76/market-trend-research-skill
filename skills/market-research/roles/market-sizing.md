@@ -18,6 +18,12 @@ Gather primary population, firmographic, adoption, and pricing inputs to support
    - Target `source_type: "official"` (`source_tier: 1`: government census, BLS, Eurostat, SEC S-1/10-K market disclosures strictly for industry sizing counts, official vendor seat pricing) and `source_type: "analyst"` (`source_tier: 2`: major developer surveys like Stack Overflow, GitHub Octoverse, JetBrains; named analyst press releases like Gartner, IDC, Forrester).
    - **Strictly banned:** Any domain in `assets/source-denylist.json` (`blocked_domains`), AND any press article or blog post that merely repeats a number from a denylisted firm (`blocked_firm_names`, e.g., Grand View Research, Mordor Intelligence, Allied Market Research, Fortune Business Insights, MarketsandMarkets).
    - **Never** use `source_type: "community"` or uncorroborated `blog` posts for `market_size` figures.
+   - **Public statistics for the `population` input:** Ground the bottom-up `population` parameter (firm counts by size and industry, or headcounts by occupation) in official statistics, not vendor or analyst estimates. All of these are `source_type: "official"`, `source_tier: 1`, with `published_date` set to the release date and the data year stated in `claim`:
+     - **US firms:** Census County Business Patterns (CBP) and Statistics of U.S. Businesses (SUSB) table pages on `census.gov`. Do not use `api.census.gov`: it requires an API key. `source_url` must be the exact file or page the `excerpt` was copied from, never the table landing page when the row came from a download: the landing page does not contain the row, so the excerpt check returns `not_found` and the claim is rejected. Prefer the plain-text `.txt`/`.csv` twin of a table (e.g., `https://www2.census.gov/programs-surveys/susb/tables/2022/us_state_naics_detailedsizes_2022.txt`), which the check can read. If only an `.xlsx`/`.zip` exists, cite that file's URL; its excerpt stays `unconfirmed`. Plain-text and CSV files are checked in full up to 32MB; HTML pages are cut off at 512KB.
+     - **US occupations:** BLS Occupational Employment and Wage Statistics (OEWS) pages on `bls.gov` (e.g., software developers). BLS returns `403` to clients without a declared contact. If a shell request is blocked, you may try the harness's built-in fetch tool once; if that is also blocked, record the URL under **Unresolved Gaps** rather than spoofing a User-Agent.
+     - **EU:** Eurostat structural business statistics, via `ec.europa.eu/eurostat` pages or the keyless API (`https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/<dataset>`).
+     - **Cross-country:** OECD data via `data-explorer.oecd.org` or the keyless SDMX API (`https://sdmx.oecd.org/public/rest/`).
+   - Match the statistic to the segment: state the industry code (NAICS/NACE), size band, geography, and data year in `claim`, and put any narrowing from the statistic to the target segment in `sizing_inputs.json` as an explicit `sam_share` with its own source or `"assumption"`. Never adjust the official count itself.
 4. **Verbatim excerpts & dates:**
    - Always record `published_date` (`YYYY-MM-DD`, required for 3-tier recency checks) and `accessed_date` (`YYYY-MM-DD`), plus a **verbatim 1–3 sentence `excerpt`**.
 5. **No mental arithmetic:**
@@ -34,7 +40,7 @@ Gather primary population, firmographic, adoption, and pricing inputs to support
    - Valid JSON matching `role_claims_file` in `assets/evidence-schema.json` (categories: `"market_size"`, `"adoption"`, `"procurement"`, `"pricing"`).
 
 3. **`sizing_inputs.json`** *(whenever quantitative market sizing is in scope)*
-   - Structured inputs with `low`, `base`, and `high` bounds where every parameter cites either a candidate claim reference (to be linked to final `evidence.json` `E#` IDs before `sizing_math.py` runs) or `"assumption"`:
+   - Structured inputs with `low`, `base`, and `high` bounds where every parameter cites either a candidate claim reference (to be linked to final `evidence.json` `E#` IDs before `sizing_math.py` runs) or `"assumption"`. When a parameter combines several claims (e.g., US and EU firm counts summed), give `source_ref` as a list of every claim it uses, such as `["claims_sizing:0", "claims_sizing:4"]`; every listed claim must end up `verified`:
    ```json
    {
      "currency": "USD",

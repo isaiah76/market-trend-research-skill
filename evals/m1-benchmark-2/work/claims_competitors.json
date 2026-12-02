@@ -1,0 +1,706 @@
+{
+  "role": "competitor-pricing",
+  "claims": [
+    {
+      "role": "competitor-pricing",
+      "category": "pricing",
+      "claim": "Vanta's official pricing page publishes no dollar list prices; all four plans (Essentials, Plus, Professional, Enterprise) are sold through a demo and personalized quote.",
+      "source_url": "https://www.vanta.com/pricing",
+      "source_title": "Pricing | Vanta",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": null,
+      "accessed_date": "2026-12-02",
+      "excerpt": "Request a free demo today to discuss your business needs and get personalized pricing."
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "feature",
+      "claim": "Vanta's entry Essentials plan covers one compliance framework and automated evidence collection; the audit itself is not bundled (the plan lists access to Vanta's auditor network or bringing your own auditor).",
+      "source_url": "https://www.vanta.com/pricing",
+      "source_title": "Pricing | Vanta",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": null,
+      "accessed_date": "2026-12-02",
+      "excerpt": "One compliance framework with agentic policy generator"
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "pricing",
+      "claim": "Vanta's own AWS Marketplace listing (sold by Vanta) prices the Essentials package at $14,000 per 12-month contract as a starting cost for 1-20 employees. No listing last-updated date is shown.",
+      "numeric_values": [
+        {
+          "label": "vanta_essentials_1_20_employees_12mo",
+          "value": 14000,
+          "unit": "USD/year"
+        }
+      ],
+      "source_url": "https://aws.amazon.com/marketplace/pp/prodview-5ophamrbfxt44",
+      "source_title": "Vanta by Vanta | AWS Marketplace",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": null,
+      "accessed_date": "2026-12-02",
+      "excerpt": "Essentials Package Starting cost for 1-20 employees $14,000.00"
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "pricing",
+      "claim": "On Vanta's AWS Marketplace listing (12-month contract, 1-20 employees), the Professional package starts at $23,000 and the Plus package at $21,500.",
+      "numeric_values": [
+        {
+          "label": "vanta_professional_1_20_employees_12mo",
+          "value": 23000,
+          "unit": "USD/year"
+        },
+        {
+          "label": "vanta_plus_1_20_employees_12mo",
+          "value": 21500,
+          "unit": "USD/year"
+        }
+      ],
+      "source_url": "https://aws.amazon.com/marketplace/pp/prodview-5ophamrbfxt44",
+      "source_title": "Vanta by Vanta | AWS Marketplace",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": null,
+      "accessed_date": "2026-12-02",
+      "excerpt": "Professional Package Starting cost for 1-20 employees $23,000.00 Plus Package Starting cost for 1-20 employees $21,500.00"
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "pricing",
+      "claim": "Vanta's AWS Marketplace listing sells the Trust Center as a separate $6,000/12-month module for 1-20 employees, on top of the core package.",
+      "numeric_values": [
+        {
+          "label": "vanta_trust_center_addon_1_20_employees_12mo",
+          "value": 6000,
+          "unit": "USD/year"
+        }
+      ],
+      "source_url": "https://aws.amazon.com/marketplace/pp/prodview-5ophamrbfxt44",
+      "source_title": "Vanta by Vanta | AWS Marketplace",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": null,
+      "accessed_date": "2026-12-02",
+      "excerpt": "Trust Center Trust Center module for 1-20 employees $6,000.00"
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "pricing",
+      "claim": "YC-only offer: Vanta's YC company page lists discounted first-year Essentials pricing of $7,200 for companies under $1M ARR (or under 20 headcount) and $9,000 above that. Eligibility is limited to YC companies and applies to the first year only.",
+      "numeric_values": [
+        {
+          "label": "vanta_yc_essentials_first_year_under_1m_arr",
+          "value": 7200,
+          "unit": "USD/year"
+        },
+        {
+          "label": "vanta_yc_essentials_first_year_over_1m_arr",
+          "value": 9000,
+          "unit": "USD/year"
+        }
+      ],
+      "source_url": "https://www.ycombinator.com/companies/vanta",
+      "source_title": "Vanta: Automated security and compliance | Y Combinator",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": null,
+      "accessed_date": "2026-12-02",
+      "excerpt": "Core Pricing: <$1M ARR (or <20 headcount): $7,200 $1M ARR (or >20 headcount): $9,000"
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "pricing",
+      "claim": "YC-only offer: Vanta's YC company page prices each additional framework at $5,000 as an optional add-on.",
+      "numeric_values": [
+        {
+          "label": "vanta_yc_additional_framework",
+          "value": 5000,
+          "unit": "USD/framework"
+        }
+      ],
+      "source_url": "https://www.ycombinator.com/companies/vanta",
+      "source_title": "Vanta: Automated security and compliance | Y Combinator",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": null,
+      "accessed_date": "2026-12-02",
+      "excerpt": "Optional add-ons include: Additional frameworks: $5,000 each"
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "adoption",
+      "claim": "Vanta's YC company page claims 16,000+ customers and 26,000+ completed audits (vendor self-reported).",
+      "numeric_values": [
+        {
+          "label": "vanta_customers_claimed",
+          "value": 16000,
+          "unit": "customers"
+        },
+        {
+          "label": "vanta_completed_audits_claimed",
+          "value": 26000,
+          "unit": "audits"
+        }
+      ],
+      "source_url": "https://www.ycombinator.com/companies/vanta",
+      "source_title": "Vanta: Automated security and compliance | Y Combinator",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": null,
+      "accessed_date": "2026-12-02",
+      "excerpt": "Backed by 16,000+ customers, 26,000+ completed audits, AICPA peer-reviewed auditors, and in-house security and compliance experts, Vanta turns your first audit into your strongest sales asset."
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "pricing",
+      "claim": "As of 2025-02-16 (archived): Vanta's YC company page offered YC companies a 25% discount rather than the fixed first-year price list shown on the current page.",
+      "numeric_values": [
+        {
+          "label": "vanta_yc_discount_2025",
+          "value": 25,
+          "unit": "percent"
+        }
+      ],
+      "source_url": "https://web.archive.org/web/20250216031822/https://www.ycombinator.com/companies/vanta",
+      "source_title": "Vanta | Y Combinator (archived 2025-02-16)",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": "2025-02-16",
+      "accessed_date": "2026-12-02",
+      "excerpt": "YC companies receive a 25% discount on the Vanta platform."
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "feature",
+      "claim": "On 2026-11-12 Vanta announced a definitive agreement to acquire runtime AI security platform Pillar Security to build AI governance (AI agent/model/MCP inventory, guardrails, red teaming) tied to ISO 42001 and NIST AI RMF evidence.",
+      "source_url": "https://www.vanta.com/resources/govern-ai-at-machine-speed",
+      "source_title": "Govern AI at machine speed | Vanta",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": "2026-11-12",
+      "accessed_date": "2026-12-02",
+      "excerpt": "That's why Vanta has signed a definitive agreement to acquire Pillar Security, a leading runtime security platform."
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "feature",
+      "claim": "Vanta's AI governance is not yet generally available: it becomes a separately paid offering in January 2027 (inventory in January; guardrails and red teaming in 2027), so AI-agent runtime evidence is currently a gap in Vanta's shipped product.",
+      "source_url": "https://www.vanta.com/resources/govern-ai-at-machine-speed",
+      "source_title": "Govern AI at machine speed | Vanta",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": "2026-11-12",
+      "accessed_date": "2026-12-02",
+      "excerpt": "AI Governance by Vanta will be available as a paid offering starting in January."
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "feature",
+      "claim": "Vanta's OpenAI integration is scoped to account/access monitoring (employee accounts, deprovisioning, access reviews), not model, prompt, or inference-log evidence.",
+      "source_url": "https://www.vanta.com/integrations/openai",
+      "source_title": "OpenAI + Vanta Integration",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": null,
+      "accessed_date": "2026-12-02",
+      "excerpt": "Vanta integrates with OpenAI to help you monitor and manage access to AI tools used across your organization. By syncing account data, Vanta ensures that only active employees retain access\u2014supporting secure, responsible use of generative AI systems within your compliance workflows."
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "pricing",
+      "claim": "Drata's own AWS Marketplace listing (sold by Drata) offers a single Foundation Package for 1-50 FTE companies at a $15,000 list price per 12-month contract. No listing last-updated date is shown.",
+      "numeric_values": [
+        {
+          "label": "drata_foundation_1_50_fte_12mo",
+          "value": 15000,
+          "unit": "USD/year"
+        }
+      ],
+      "source_url": "https://aws.amazon.com/marketplace/pp/prodview-3xw4sjqv2pb22",
+      "source_title": "Drata Security & Compliance Automation Platform | AWS Marketplace",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": null,
+      "accessed_date": "2026-12-02",
+      "excerpt": "Foundation Package for 1-50 FTE Companies List price for 1-50 FTE Company $15,000.00"
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "pricing",
+      "claim": "Drata's 'SOC 2 Jumpstart' AWS Marketplace listing (sold by Drata) is a $10,000 1-year package covering one SOC 2 framework with partner-led onboarding from Riveron; the audit fee is not listed as included.",
+      "numeric_values": [
+        {
+          "label": "drata_soc2_jumpstart_1yr",
+          "value": 10000,
+          "unit": "USD/year"
+        }
+      ],
+      "source_url": "https://aws.amazon.com/marketplace/pp/prodview-z6no2ngqtg2uy",
+      "source_title": "Drata SOC 2 Jumpstart | AWS Marketplace",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": null,
+      "accessed_date": "2026-12-02",
+      "excerpt": "1-year package Drata platform with one SOC 2 framework, automated evidence collection, continuous control monitoring, and guided onboarding from Riveron. $10,000.00"
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "pricing",
+      "claim": "Mercury's partner perks page offers 30% off a first Drata contract, explicitly not valid for renewals, so the startup discount lapses at year-2 renewal.",
+      "numeric_values": [
+        {
+          "label": "drata_mercury_first_contract_discount",
+          "value": 30,
+          "unit": "percent"
+        }
+      ],
+      "source_url": "https://mercury.com/perks/drata",
+      "source_title": "Drata: 30% off | Security & Privacy | Mercury Perks",
+      "source_type": "blog",
+      "source_tier": 2,
+      "published_date": null,
+      "accessed_date": "2026-12-02",
+      "excerpt": "Offer available exclusively to organizations that are not current Drata customers. Not valid for renewals, amendments, or existing Drata agreements."
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "pricing",
+      "claim": "As of 2026-07-04 (archived): Vendr's buyer-data page put the median Drata purchase at $24,869/year (225 purchases) and estimated $12,000-$25,000 for startups under 50 employees, platform only and excluding auditor fees.",
+      "numeric_values": [
+        {
+          "label": "drata_under50_low",
+          "value": 12000,
+          "unit": "USD/year"
+        },
+        {
+          "label": "drata_under50_high",
+          "value": 25000,
+          "unit": "USD/year"
+        }
+      ],
+      "source_url": "https://web.archive.org/web/20260704163548/https://www.vendr.com/marketplace/drata",
+      "source_title": "Drata Software Pricing | Vendr (archived 2026-07-04)",
+      "source_type": "analyst",
+      "source_tier": 2,
+      "published_date": "2026-07-04",
+      "accessed_date": "2026-12-02",
+      "excerpt": "Smaller startups (under 50 employees) with simpler infrastructure may see pricing in the $12,000\u2013$25,000 range, while enterprise organizations with multiple frameworks and extensive integrations can exceed $60,000 annually. These ranges reflect platform subscription only and exclude third-party auditor fees, which are separate and required to complete certification."
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "pricing",
+      "claim": "As of 2026-08-12 (archived): Vendr reported a $20,000 median Vanta purchase across 372 purchases, with 1-50 employee companies typically paying $12,000-$25,000/year for a single framework.",
+      "numeric_values": [
+        {
+          "label": "vanta_1_50_single_framework_low",
+          "value": 12000,
+          "unit": "USD/year"
+        },
+        {
+          "label": "vanta_1_50_single_framework_high",
+          "value": 25000,
+          "unit": "USD/year"
+        }
+      ],
+      "source_url": "https://web.archive.org/web/20260812211109/https://www.vendr.com/marketplace/vanta",
+      "source_title": "Vanta Software Pricing | Vendr (archived 2026-08-12)",
+      "source_type": "analyst",
+      "source_tier": 2,
+      "published_date": "2026-08-12",
+      "accessed_date": "2026-12-02",
+      "excerpt": "Based on Vendr transaction data, companies with 1-50 employees typically see annual pricing in the $12,000\u2013$25,000 range for a single framework."
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "pricing",
+      "claim": "As of 2026-08-12 (archived): Vendr notes the SOC 2 audit is a separate cost outside Vanta's platform fee, typically $8,000-$25,000+ (ISO 27001 certification audits $15,000-$40,000+).",
+      "numeric_values": [
+        {
+          "label": "soc2_audit_fee_low",
+          "value": 8000,
+          "unit": "USD"
+        },
+        {
+          "label": "soc2_audit_fee_high",
+          "value": 25000,
+          "unit": "USD"
+        }
+      ],
+      "source_url": "https://web.archive.org/web/20260812211109/https://www.vendr.com/marketplace/vanta",
+      "source_title": "Vanta Software Pricing | Vendr (archived 2026-08-12)",
+      "source_type": "analyst",
+      "source_tier": 2,
+      "published_date": "2026-08-12",
+      "accessed_date": "2026-12-02",
+      "excerpt": "SOC 2 audits typically range from $8,000\u2013$25,000+ depending on scope and auditor. ISO 27001 certification audits often cost $15,000\u2013$40,000+. These costs are not included in Vanta's platform fee."
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "pricing",
+      "claim": "As of 2026-11-04 (archived): Sprinto's pricing page positioned its Foundation plan for startups on their first certification with no public price ('Contact sales'). Live page returned HTTP 403 to automated fetch.",
+      "source_url": "https://web.archive.org/web/20261104143427/https://sprinto.com/pricing/",
+      "source_title": "Sprinto Pricing & Plans 2026 (archived 2026-11-04)",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": "2026-11-04",
+      "accessed_date": "2026-12-02",
+      "excerpt": "Foundation For startups on their first certification Contact sales"
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "feature",
+      "claim": "As of 2026-11-04 (archived): Sprinto's Foundation plan listed AI Governance features (AI systems inventory, AI system reviews, AI risk assessments) and ISO 42001 among supported frameworks.",
+      "source_url": "https://web.archive.org/web/20261104143427/https://sprinto.com/pricing/",
+      "source_title": "Sprinto Pricing & Plans 2026 (archived 2026-11-04)",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": "2026-11-04",
+      "accessed_date": "2026-12-02",
+      "excerpt": "AI Governance Al Systems Inventory AI system reviews AI risk assessments"
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "pricing",
+      "claim": "Sprinto's AWS Marketplace listing (sold by Sprinto GRC) prices the Starter Platform at $7,500 per 12-month contract for up to 100 employees, plus a required first-framework add-on at $2,000. No listing last-updated date is shown.",
+      "numeric_values": [
+        {
+          "label": "sprinto_starter_platform_12mo",
+          "value": 7500,
+          "unit": "USD/year"
+        },
+        {
+          "label": "sprinto_first_framework_addon_12mo",
+          "value": 2000,
+          "unit": "USD/year"
+        }
+      ],
+      "source_url": "https://aws.amazon.com/marketplace/pp/prodview-ixyb464cbjkam",
+      "source_title": "Sprinto - Governance, Risk and Compliance Automation Platform | AWS Marketplace",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": null,
+      "accessed_date": "2026-12-02",
+      "excerpt": "Sprinto Starter Platform Includes all core platform features up to 100 employees, with in built automation for evidence collection. $7,500.00"
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "pricing",
+      "claim": "Secureframe's official pricing page lists its Fundamentals package as starting at $7,500/year.",
+      "numeric_values": [
+        {
+          "label": "secureframe_fundamentals_starting",
+          "value": 7500,
+          "unit": "USD/year"
+        }
+      ],
+      "source_url": "https://secureframe.com/pricing",
+      "source_title": "Secureframe packages",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": null,
+      "accessed_date": "2026-12-02",
+      "excerpt": "Fundamentals Starting at $7,500/year Get compliant fast"
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "pricing",
+      "claim": "As of 2025-01-23 (archived): Secureframe's Fundamentals package showed no public starting price, only 'Get a quote' (the current page lists $7,500/year).",
+      "source_url": "https://web.archive.org/web/20250123013333/https://secureframe.com/pricing",
+      "source_title": "Secureframe packages (archived 2025-01-23)",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": "2025-01-23",
+      "accessed_date": "2026-12-02",
+      "excerpt": "Fundamentals Get compliant fast Get a quote"
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "pricing",
+      "claim": "Secureframe's AWS Marketplace listing (sold by Secureframe) requires a $7,500 Platform SKU (up to 100 employees) plus a $7,500 First Framework SKU per 12-month contract, i.e. $15,000 for one framework. No listing last-updated date is shown.",
+      "numeric_values": [
+        {
+          "label": "secureframe_platform_12mo",
+          "value": 7500,
+          "unit": "USD/year"
+        },
+        {
+          "label": "secureframe_first_framework_12mo",
+          "value": 7500,
+          "unit": "USD/year"
+        }
+      ],
+      "source_url": "https://aws.amazon.com/marketplace/pp/prodview-7cpg4l6nufwgq",
+      "source_title": "Secureframe Automated Security, Privacy & Compliance Platform | AWS Marketplace",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": null,
+      "accessed_date": "2026-12-02",
+      "excerpt": "Platform Access the Secureframe Platform up to 100 Employees $7,500.00 First Framework Choice of any Framework $7,500.00"
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "pricing",
+      "claim": "Secureframe's AWS Marketplace listing offers additional discounts to customers with fewer than 10 employees.",
+      "source_url": "https://aws.amazon.com/marketplace/pp/prodview-7cpg4l6nufwgq",
+      "source_title": "Secureframe Automated Security, Privacy & Compliance Platform | AWS Marketplace",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": null,
+      "accessed_date": "2026-12-02",
+      "excerpt": "Secureframe Platform SKU must be purchased in order to purchase First Framework. Customers with less than 10 employees are eligible for additional discounts."
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "feature",
+      "claim": "Secureframe launched a fully hosted MCP server (published 2026-08-05) available to all Secureframe users via Claude Desktop, Claude Code, Cursor and other MCP clients.",
+      "source_url": "https://secureframe.com/newsroom/secureframe-mcp-server",
+      "source_title": "Secureframe Leads the Way in AI-Driven Cybersecurity with Hosted MCP Server Launch",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": "2026-08-05",
+      "accessed_date": "2026-12-02",
+      "excerpt": "Available today for all Secureframe users leveraging Claude Desktop, Claude Code, Cursor, and other MCP-compatible assistants."
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "pricing",
+      "claim": "Thoropass publishes no list price on its site (thoropass.com/pricing redirects to the homepage); pricing is a tailored quote bundling software and audit delivery.",
+      "source_url": "https://www.thoropass.com/",
+      "source_title": "Thoropass",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": null,
+      "accessed_date": "2026-12-02",
+      "excerpt": "Thoropass pricing varies based on factors such as the frameworks pursued, audit scope, company size, and required services. Because the platform combines software and audit delivery, pricing typically reflects both components."
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "pricing",
+      "claim": "Thoropass's AWS Marketplace listing (sold by Thoropass) shows a platform subscription including the first framework starting at $8,700 and a SOC 2 audit subscription starting at $5,800, per 12-month contract. No listing last-updated date is shown.",
+      "numeric_values": [
+        {
+          "label": "thoropass_platform_first_framework_12mo",
+          "value": 8700,
+          "unit": "USD/year"
+        },
+        {
+          "label": "thoropass_soc2_audit_subscription_12mo",
+          "value": 5800,
+          "unit": "USD/year"
+        }
+      ],
+      "source_url": "https://aws.amazon.com/marketplace/pp/prodview-3fqzxq4nazmgu",
+      "source_title": "Thoropass by Thoropass | AWS Marketplace",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": null,
+      "accessed_date": "2026-12-02",
+      "excerpt": "Platform Subscription, including your first framework, starting at $8,700.00 Audit Subscription, starting at SOC2 Audit subscription, starting at $5,800.00"
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "feature",
+      "claim": "Thoropass states it is itself a licensed audit firm that delivers audits, not only audit-prep software.",
+      "source_url": "https://www.thoropass.com/",
+      "source_title": "Thoropass",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": null,
+      "accessed_date": "2026-12-02",
+      "excerpt": "Thoropass is a licensed auditor that delivers audits, supported by purpose built software to streamline the process."
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "pricing",
+      "claim": "Oneleet publishes no list price; its pricing page routes buyers to a scoped custom quote.",
+      "source_url": "https://www.oneleet.com/pricing",
+      "source_title": "Pricing & Custom Quotes | Oneleet",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": null,
+      "accessed_date": "2026-12-02",
+      "excerpt": "Get a custom quote tailored to your needs"
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "feature",
+      "claim": "Oneleet (YC Summer 2022, team size 75 per its YC page) bundles SOC 2/ISO 27001/HIPAA/GDPR/PCI automation with in-house penetration testing and audit support.",
+      "source_url": "https://www.ycombinator.com/companies/oneleet",
+      "source_title": "Oneleet | Y Combinator",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": null,
+      "accessed_date": "2026-12-02",
+      "excerpt": "We provide a comprehensive all-in-one solution for SOC 2, ISO 27001, HIPAA, GDPR, & PCI compliance, including automation, penetration testing, audit support, and continuous monitoring."
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "feature",
+      "claim": "Delve markets AI agents for evidence collection and lists ISO 42001 among its supported frameworks; it publishes no pricing page (delve.co/pricing returned 404).",
+      "source_url": "https://delve.co/",
+      "source_title": "Delve | Automated Compliance for AI, Startups",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": null,
+      "accessed_date": "2026-12-02",
+      "excerpt": "Delve AI agents eliminate compliance busywork by automating evidence collection, continuous monitoring, and security workflows, so you can close deals faster."
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "procurement",
+      "claim": "After an anonymous March 2026 Substack alleged misconduct, Delve denied faking evidence and offered customers a complimentary re-audit by an independent AICPA-accredited auditor plus a free penetration test (posted 2026-03-24) - a trust/credibility risk for AI-native challengers.",
+      "source_url": "https://delve.co/blog/delve-announces-changes-and-new-customer-support-measures",
+      "source_title": "Delve Announces Changes and New Customer Support Measures",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": "2026-03-24",
+      "accessed_date": "2026-12-02",
+      "excerpt": "Delve does not fake evidence nor do we sign audit reports or certifications. Our platform helps customers collect and organize evidence and prepare for audits using structured workflows and templates aligned to industry standards."
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "procurement",
+      "claim": "Delve's 2026-03-24 remediation measures include a no-cost re-audit by an independent, peer-reviewed, AICPA-accredited SOC 2 auditor.",
+      "source_url": "https://delve.co/blog/delve-announces-changes-and-new-customer-support-measures",
+      "source_title": "Delve Announces Changes and New Customer Support Measures",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": "2026-03-24",
+      "accessed_date": "2026-12-02",
+      "excerpt": "If customers would like, we will connect them directly via Slack or email to an independent, peer-reviewed, AICPA-accredited SOC 2 auditor to conduct a re-audit at no cost to them."
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "pricing",
+      "claim": "Comp AI publishes no price list; pricing is quoted on a call based on frameworks, company size, timeline, and whether audit/pentest are included.",
+      "source_url": "https://trycomp.ai/pricing",
+      "source_title": "Comp AI Pricing | Tailored to Your Compliance Scope | Comp AI",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": null,
+      "accessed_date": "2026-12-02",
+      "excerpt": "Pricing is tailored to your scope: which frameworks you need, your company size, your timeline, and whether you need audits or penetration testing included."
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "funding",
+      "claim": "Comp AI raised a $34M Series A led by Roo Capital and Grand Ventures (reported 2026-09-17), bringing total funding to $37.5M.",
+      "numeric_values": [
+        {
+          "label": "compai_series_a",
+          "value": 34000000,
+          "unit": "USD"
+        },
+        {
+          "label": "compai_total_raised",
+          "value": 37500000,
+          "unit": "USD"
+        }
+      ],
+      "source_url": "https://techcrunch.com/2026/09/17/comp-ai-sets-eyes-on-a-continiously-agentic-future-for-security-and-complaince/",
+      "source_title": "Comp AI sets eyes on a continuously agentic future for security and compliance | TechCrunch",
+      "source_type": "press",
+      "source_tier": 2,
+      "published_date": "2026-09-17",
+      "accessed_date": "2026-12-02",
+      "excerpt": "Comp AI , a cybersecurity and compliance startup, announced that it has raised a $34 million Series A round. The round was led by Roo Capital and Grand Ventures."
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "pricing",
+      "claim": "Comp AI's Community Edition is free, open source (AGPLv3), and self-hostable; the managed Comp AI Cloud is a separate proprietary paid product.",
+      "source_url": "https://github.com/trycompai/comp",
+      "source_title": "GitHub - trycompai/comp: AI Native platform to get companies compliant - Vanta & Drata Alternative",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": null,
+      "accessed_date": "2026-12-02",
+      "excerpt": "It's licensed under AGPLv3 and maintained by the Comp AI team together with the community."
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "pricing",
+      "claim": "Probo's open-source tier is free to self-host under the MIT license and includes an API, webhooks, CLI and MCP; Probo Cloud and the 'Done for you' tier are quote-only ('Talk to us').",
+      "source_url": "https://www.getprobo.com/pricing",
+      "source_title": "Probo Pricing",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": null,
+      "accessed_date": "2026-12-02",
+      "excerpt": "Free to self-host under the MIT license Community support Frameworks, controls and evidence API, webhooks, CLI and MCP"
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "feature",
+      "claim": "Probo includes ISO 42001 alongside SOC 2 and ISO 27001 on all three plans, including the free open-source tier.",
+      "source_url": "https://www.getprobo.com/pricing",
+      "source_title": "Probo Pricing",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": null,
+      "accessed_date": "2026-12-02",
+      "excerpt": "SOC 2, ISO 27001, ISO 27701, ISO 42001, GDPR, HIPAA, CCPA, NIS2, DORA and more."
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "adoption",
+      "claim": "Probo (YC Spring 2025, team size 6) reported in its YC launch that it had worked with 39 companies to get SOC 2, HIPAA or ISO 27001 in its first two months.",
+      "numeric_values": [
+        {
+          "label": "probo_companies_first_2_months",
+          "value": 39,
+          "unit": "companies"
+        }
+      ],
+      "source_url": "https://www.ycombinator.com/companies/probo",
+      "source_title": "Probo | Y Combinator",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": null,
+      "accessed_date": "2026-12-02",
+      "excerpt": "Over the last 2 months, we've already worked with 39 companies to get SOC2, HIPAA or ISO27001 without the hassle."
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "feature",
+      "claim": "Agency (YC Winter 2022) sells AI-plus-forward-deployed-engineer compliance operations that sit on top of Vanta/Drata rather than replacing them, and runs a separate licensed CPA firm (Auditsuisse) that does not audit its own Comply customers.",
+      "source_url": "https://www.ycombinator.com/companies/agency",
+      "source_title": "Agency | Y Combinator",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": null,
+      "accessed_date": "2026-12-02",
+      "excerpt": "We integrate with leading GRC platforms like Vanta and Drata and security tools like CrowdStrike."
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "feature",
+      "claim": "Drata AI Governance entered Limited Availability on 2026-08-04, covering AI-agent actions end-to-end for Anthropic only; native OpenAI, Google Vertex AI and AWS Bedrock coverage is still in active development.",
+      "numeric_values": [],
+      "source_url": "https://drata.com/about/news/drata-extends-trust-management-platform-to-continuously-monitor-and-govern-ai-agents",
+      "source_title": "Drata Extends Trust Management Platform to Continuously Monitor and Govern AI Agents",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": "2026-08-04",
+      "accessed_date": "2026-12-02",
+      "excerpt": "Now in Limited Availability, AI Governance provides continuous control monitoring and evidence collection for all actions taken by AI agents. ... The full lifecycle ships end-to-end for Anthropic today, with native coverage for OpenAI, Google Vertex AI, and AWS Bedrock in active development."
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "feature",
+      "claim": "Vanta opened early access to AI Governance on 2026-07-30, starting with AI inventory and impact assessments aligned to ISO 42001 and the EU AI Act.",
+      "numeric_values": [],
+      "source_url": "https://www.vanta.com/resources/introducing-ai-governance-from-vanta",
+      "source_title": "Introducing AI Governance from Vanta",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": "2026-07-30",
+      "accessed_date": "2026-12-02",
+      "excerpt": "starting with AI inventory and the impact assessments that align to frameworks like ISO 42001 and the EU AI Act. We're opening early access so your team can help shape where it goes."
+    }
+  ]
+}

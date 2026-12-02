@@ -17,11 +17,13 @@ import html
 from html.parser import HTMLParser
 import http.client
 import json
+import os
 from pathlib import Path
 import re
 import socket
 import sys
-from typing import Any
+import time
+from typing import Any, Callable
 import urllib.error
 import urllib.request
 
@@ -48,6 +50,27 @@ BLOCK_TAGS = {
     "dt",
 }
 MAX_FETCH_BYTES = 512 * 1024
+# HN rate-limits thread pages (503); its public Algolia API serves the whole thread in one keyless request.
+HN_ITEM_RE = re.compile(r"^https?://news\.ycombinator\.com/item\?(?:[^#]*&)?id=(\d+)")
+HN_API_URL = "https://hn.algolia.com/api/v1/items/{}"
+HN_API_MAX_BYTES = 8 * 1024 * 1024
+# An archived page is only as fresh as its capture time, whatever its source_type says.
+WAYBACK_RE = re.compile(r"^https?://web\.archive\.org/web/(\d{4})(\d{2})(\d{2})\d*")
+# Spreadsheets, archives and PDFs can't be read as text with the stdlib, so their excerpts stay unconfirmed.
+BINARY_TYPE_PREFIXES = (
+    "application/vnd.", "application/zip", "application/pdf", "application/octet-stream",
+    "application/x-", "image/", "audio/", "video/", "font/",
+)
+# Data files (e.g. the 7MB Census SUSB .txt) need no HTML parsing, so they get a larger cap than pages.
+PLAIN_TEXT_TYPES = {"text/plain", "text/csv", "text/tab-separated-values"}
+TEXT_FILE_MAX_BYTES = 32 * 1024 * 1024
+DEFAULT_USER_AGENT = "Mozilla/5.0 (compatible; market-research-skill/0.1; +https://github.com/)"
+# SEC EDGAR and BLS return 403 unless the User-Agent declares a contact; the user opts in via this env var.
+CONTACT_ENV = "MARKET_RESEARCH_CONTACT"
+# 429/503 get one retry after Retry-After (capped so a long cooldown can't stall the run).
+RATE_LIMIT_CODES = {429, 503}
+RETRY_AFTER_DEFAULT_SECS = 2
+RETRY_AFTER_MAX_SECS = 10
 # One dead host also raises DNS/refused errors, so only a streak means the sandbox blocks the network.
 BLOCKED_STREAK_FOR_OFFLINE = 3
 # shortcut: length heuristic for JS-rendered shells, upgrade if real pages under 500 chars get unconfirmed
@@ -128,6 +151,25 @@ def _extract_visible_text(raw_html: str) -> str:
     return _normalize_text(parser.get_text())
 
 
+def _hn_thread_text(raw_json: str) -> str:
+    """Flatten an Algolia HN item tree (title + HTML text of every comment) into normalized visible text."""
+    try:
+        root = json.loads(raw_json)
+    except ValueError:
+        return ""
+    parts: list[str] = []
+    stack = [root]
+    while stack:
+        node = stack.pop()
+        if not isinstance(node, dict):
+            continue
+        parts.extend(f"<p>{node[k]}</p>" for k in ("title", "text") if isinstance(node.get(k), str))
+        children = node.get("children")
+        if isinstance(children, list):
+            stack.extend(children)
+    return _extract_visible_text("".join(parts))
+
+
 def _is_blocked_domain(domain: str, blocked_domains: list[str]) -> bool:
     d = domain.lower().strip(".")
     for b in blocked_domains:
@@ -161,6 +203,16 @@ def _matches_laundered_firm(text: str, firm_patterns: list[re.Pattern[str]]) -> 
     return any(pat.search(norm) for pat in firm_patterns)
 
 
+def _is_iso_date(value: Any) -> bool:
+    if not isinstance(value, str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", value.strip()):
+        return False
+    try:
+        date.fromisoformat(value.strip())
+    except ValueError:
+        return False
+    return True
+
+
 def _evaluate_freshness(
     claim: dict[str, Any],
     as_of: date,
@@ -168,10 +220,21 @@ def _evaluate_freshness(
     current_max_days: int,
     recent_max_days: int,
 ) -> tuple[str, str]:
+    wayback = WAYBACK_RE.match(str(claim.get("source_url", "")))
+    if wayback:
+        try:
+            captured = date(*(int(g) for g in wayback.groups()))
+        except ValueError:
+            return "wayback_capture", "undated"
+        return "wayback_capture", _freshness_tier((as_of - captured).days, current_max_days, recent_max_days)
+
     category = str(claim.get("category", ""))
     source_type = str(claim.get("source_type", ""))
     mapping = date_fields.get(category, {"official": "published_date", "other": "published_date"})
     basis_field = mapping["official"] if source_type == "official" else mapping["other"]
+    # accessed_date suits undated evergreen pages (live pricing, docs); a dated announcement ages from its date.
+    if basis_field == "accessed_date" and _is_iso_date(claim.get("published_date")):
+        basis_field = "published_date"
     raw_date = claim.get(basis_field)
     if not isinstance(raw_date, str) or not raw_date.strip():
         return basis_field, "undated"
@@ -179,12 +242,16 @@ def _evaluate_freshness(
         parsed = date.fromisoformat(raw_date.strip())
     except ValueError:
         return basis_field, "undated"
-    age_days = max(0, (as_of - parsed).days)
+    return basis_field, _freshness_tier((as_of - parsed).days, current_max_days, recent_max_days)
+
+
+def _freshness_tier(age_days: int, current_max_days: int, recent_max_days: int) -> str:
+    age_days = max(0, age_days)
     if age_days <= current_max_days:
-        return basis_field, "current"
+        return "current"
     if age_days <= recent_max_days:
-        return basis_field, "recent"
-    return basis_field, "historical"
+        return "recent"
+    return "historical"
 
 
 def _is_network_blocked(exc: BaseException) -> bool:
@@ -198,31 +265,63 @@ def _is_network_blocked(exc: BaseException) -> bool:
     return any(hint in msg for hint in NETWORK_BLOCKED_HINTS)
 
 
-def _fetch_url_text(url: str, timeout: int) -> tuple[int | None, str | None, bool, bool]:
+def _user_agent() -> str:
+    contact = re.sub(r"[\x00-\x1f\x7f]", "", os.environ.get(CONTACT_ENV, "")).strip()
+    return f"market-research-skill/0.1 ({contact})" if contact else DEFAULT_USER_AGENT
+
+
+def _retry_after_secs(err: urllib.error.HTTPError) -> float:
+    raw = (err.headers or {}).get("Retry-After", "")
+    try:
+        secs = float(str(raw).strip())
+    except ValueError:  # missing or HTTP-date form
+        secs = RETRY_AFTER_DEFAULT_SECS
+    return min(max(secs, 1.0), RETRY_AFTER_MAX_SECS)
+
+
+def _fetch_url_text(
+    url: str,
+    timeout: int,
+    *,
+    max_bytes: int = MAX_FETCH_BYTES,
+    extract: Callable[[str], str] = _extract_visible_text,
+) -> tuple[int | None, str | None, bool, bool]:
     """Fetch URL and return (http_status, normalized_visible_text_or_None, network_blocked, truncated)."""
     req = urllib.request.Request(
         url,
         headers={
-            "User-Agent": "Mozilla/5.0 (compatible; market-research-skill/0.1; +https://github.com/)",
+            "User-Agent": _user_agent(),
             "Accept": "text/html,application/xhtml+xml,text/plain;q=0.9,*/*;q=0.8",
         },
         method="GET",
     )
-    try:
-        with urllib.request.urlopen(req, timeout=timeout) as resp:
-            status = getattr(resp, "status", 200)
-            raw_bytes = resp.read(MAX_FETCH_BYTES)
-            charset = resp.headers.get_content_charset() or "utf-8"
-            decoded = raw_bytes.decode(charset, errors="replace")
-            return int(status), _extract_visible_text(decoded), False, len(raw_bytes) >= MAX_FETCH_BYTES
-    except urllib.error.HTTPError as err:
-        code = int(err.code)
-        err.close()
-        return code, None, False, False
-    except urllib.error.URLError as err:
-        return None, None, _is_network_blocked(err), False
-    except (OSError, TimeoutError, http.client.HTTPException) as err:
-        return None, None, _is_network_blocked(err), False
+    for attempt in range(2):
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                status = getattr(resp, "status", 200)
+                content_type = str(resp.headers.get_content_type()).lower()
+                if content_type.startswith(BINARY_TYPE_PREFIXES):
+                    return int(status), None, False, False
+                plain = content_type in PLAIN_TEXT_TYPES
+                limit = max(max_bytes, TEXT_FILE_MAX_BYTES) if plain else max_bytes
+                raw_bytes = resp.read(limit)
+                charset = resp.headers.get_content_charset() or "utf-8"
+                decoded = raw_bytes.decode(charset, errors="replace")
+                text = _normalize_text(decoded) if plain else extract(decoded)
+                return int(status), text, False, len(raw_bytes) >= limit
+        except urllib.error.HTTPError as err:
+            code = int(err.code)
+            wait = _retry_after_secs(err)
+            err.close()
+            if code in RATE_LIMIT_CODES and attempt == 0:
+                time.sleep(wait)
+                continue
+            return code, None, False, False
+        except urllib.error.URLError as err:
+            return None, None, _is_network_blocked(err), False
+        except (OSError, TimeoutError, http.client.HTTPException) as err:
+            return None, None, _is_network_blocked(err), False
+    raise AssertionError("unreachable")
 
 
 def compute_summary(claims: list[dict[str, Any]], recency_floor_ratio: float = 0.5) -> dict[str, Any]:
@@ -319,6 +418,18 @@ def check_ledger(
         url = str(claim.get("source_url", ""))
         if url not in url_cache:
             http_status, page_text, net_blocked, truncated = _fetch_url_text(url, timeout=timeout)
+            hn_item = HN_ITEM_RE.match(url)
+            page_ok = http_status is not None and 200 <= http_status < 300 and bool(page_text)
+            if hn_item and not net_blocked and not page_ok:
+                api = _fetch_url_text(
+                    HN_API_URL.format(hn_item.group(1)),
+                    timeout=timeout,
+                    max_bytes=HN_API_MAX_BYTES,
+                    extract=_hn_thread_text,
+                )
+                # Keep the page result unless the API answered; an API 404 must not become not_found.
+                if api[0] is not None and 200 <= api[0] < 300:
+                    http_status, page_text, net_blocked, truncated = api
             blocked_streak = blocked_streak + 1 if net_blocked else 0
             got_response = got_response or http_status is not None
             if blocked_streak >= BLOCKED_STREAK_FOR_OFFLINE:

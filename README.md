@@ -104,3 +104,13 @@ If your harness already has MCP servers configured, specialist roles automatical
 - **Search filtering:** Exa, Tavily, or Brave Search MCP
 - **JS-heavy pricing extraction:** Firecrawl or Jina Reader MCP
 - **Community signal:** Official Reddit, Hacker News, or GitHub MCP servers _(public threads only)_
+
+## Optional Contact for Government Sources
+
+SEC EDGAR and BLS reject automated requests unless the User-Agent names a contact. To let `check_citations.py` confirm excerpts from those sites, set:
+
+```bash
+export MARKET_RESEARCH_CONTACT="Your Name you@example.com"
+```
+
+Without it, claims from those sites stay `unconfirmed` (never `not_found`). The skill never fills in a contact on its own. Rate-limited responses (`429`/`503`) are retried once after `Retry-After`, capped at 10 seconds.

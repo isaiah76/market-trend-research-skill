@@ -197,7 +197,7 @@
             "source_domain": { "type": "string", "minLength": 1 },
             "freshness_basis": {
               "oneOf": [
-                { "type": "string", "enum": ["published_date", "accessed_date"] },
+                { "type": "string", "enum": ["published_date", "accessed_date", "wayback_capture"] },
                 { "type": "null" }
               ]
             },
