@@ -326,10 +326,45 @@ class TestCheckCitations(unittest.TestCase):
                                 excerpt="Anything"),
             ]
         }
-        with mock.patch("check_citations.urllib.request.urlopen", side_effect=fake_urlopen):
+        with mock.patch("check_citations.urllib.request.urlopen", side_effect=fake_urlopen), \
+                mock.patch("check_citations.time.sleep"):
             out = check_citations.check_ledger(ledger, self.denylist, offline=False, as_of=date(2026, 12, 1))
         got = {c["id"]: (c["http_status"], c["excerpt_match"]) for c in out["claims"]}
         self.assertEqual(got, {"E01": (200, "matched"), "E02": (200, "not_found"), "E03": (503, "unconfirmed")})
+
+    def test_rate_limit_retries_once_with_capped_retry_after(self) -> None:
+        page = ("<p>Pro - Starting at \"$15 per host\", per month billed annually.</p>"
+                + "<p>Plans include dashboards, alerts and integrations.</p>" * 12).encode("utf-8")
+        calls: dict[str, int] = {}
+
+        def fake_urlopen(req, timeout):  # noqa: ANN001
+            url = req.full_url
+            calls[url] = calls.get(url, 0) + 1
+            if url.endswith("/flaky") and calls[url] == 1:
+                raise urllib.error.HTTPError(url, 429, "Too Many", {"Retry-After": "3"}, io.BytesIO(b""))
+            if url.endswith("/limited"):
+                raise urllib.error.HTTPError(url, 429, "Too Many", {"Retry-After": "9999"}, io.BytesIO(b""))
+            if url.endswith("/forbidden"):
+                raise urllib.error.HTTPError(url, 403, "Forbidden", {}, io.BytesIO(b""))
+            resp = mock.MagicMock()
+            resp.__enter__.return_value = resp
+            resp.status = 200
+            resp.headers.get_content_charset.return_value = "utf-8"
+            resp.read.side_effect = lambda n: page[:n]
+            return resp
+
+        ledger = {"claims": [
+            _claim_template(id="E01", source_url="https://a.example/flaky"),
+            _claim_template(id="E02", source_url="https://a.example/limited"),
+            _claim_template(id="E03", source_url="https://a.example/forbidden"),
+        ]}
+        with mock.patch("check_citations.urllib.request.urlopen", side_effect=fake_urlopen), \
+                mock.patch("check_citations.time.sleep") as sleep:
+            out = check_citations.check_ledger(ledger, self.denylist, offline=False, as_of=date(2026, 12, 1))
+        got = {c["id"]: (c["http_status"], c["excerpt_match"]) for c in out["claims"]}
+        self.assertEqual(got, {"E01": (200, "matched"), "E02": (429, "unconfirmed"), "E03": (403, "unconfirmed")})
+        self.assertEqual([c.args[0] for c in sleep.call_args_list], [3.0, 10.0])
+        self.assertEqual(calls, {"https://a.example/flaky": 2, "https://a.example/limited": 2, "https://a.example/forbidden": 1})
 
     def test_sandbox_network_blocked_triggers_offline_fallback(self) -> None:
         ledger = {

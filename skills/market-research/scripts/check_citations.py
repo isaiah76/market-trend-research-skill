@@ -21,6 +21,7 @@ from pathlib import Path
 import re
 import socket
 import sys
+import time
 from typing import Any, Callable
 import urllib.error
 import urllib.request
@@ -52,6 +53,10 @@ MAX_FETCH_BYTES = 512 * 1024
 HN_ITEM_RE = re.compile(r"^https?://news\.ycombinator\.com/item\?(?:[^#]*&)?id=(\d+)")
 HN_API_URL = "https://hn.algolia.com/api/v1/items/{}"
 HN_API_MAX_BYTES = 8 * 1024 * 1024
+# 429/503 get one retry after Retry-After (capped so a long cooldown can't stall the run).
+RATE_LIMIT_CODES = {429, 503}
+RETRY_AFTER_DEFAULT_SECS = 2
+RETRY_AFTER_MAX_SECS = 10
 # One dead host also raises DNS/refused errors, so only a streak means the sandbox blocks the network.
 BLOCKED_STREAK_FOR_OFFLINE = 3
 # shortcut: length heuristic for JS-rendered shells, upgrade if real pages under 500 chars get unconfirmed
@@ -221,6 +226,15 @@ def _is_network_blocked(exc: BaseException) -> bool:
     return any(hint in msg for hint in NETWORK_BLOCKED_HINTS)
 
 
+def _retry_after_secs(err: urllib.error.HTTPError) -> float:
+    raw = (err.headers or {}).get("Retry-After", "")
+    try:
+        secs = float(str(raw).strip())
+    except ValueError:  # missing or HTTP-date form
+        secs = RETRY_AFTER_DEFAULT_SECS
+    return min(max(secs, 1.0), RETRY_AFTER_MAX_SECS)
+
+
 def _fetch_url_text(
     url: str,
     timeout: int,
@@ -237,21 +251,27 @@ def _fetch_url_text(
         },
         method="GET",
     )
-    try:
-        with urllib.request.urlopen(req, timeout=timeout) as resp:
-            status = getattr(resp, "status", 200)
-            raw_bytes = resp.read(max_bytes)
-            charset = resp.headers.get_content_charset() or "utf-8"
-            decoded = raw_bytes.decode(charset, errors="replace")
-            return int(status), extract(decoded), False, len(raw_bytes) >= max_bytes
-    except urllib.error.HTTPError as err:
-        code = int(err.code)
-        err.close()
-        return code, None, False, False
-    except urllib.error.URLError as err:
-        return None, None, _is_network_blocked(err), False
-    except (OSError, TimeoutError, http.client.HTTPException) as err:
-        return None, None, _is_network_blocked(err), False
+    for attempt in range(2):
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                status = getattr(resp, "status", 200)
+                raw_bytes = resp.read(max_bytes)
+                charset = resp.headers.get_content_charset() or "utf-8"
+                decoded = raw_bytes.decode(charset, errors="replace")
+                return int(status), extract(decoded), False, len(raw_bytes) >= max_bytes
+        except urllib.error.HTTPError as err:
+            code = int(err.code)
+            wait = _retry_after_secs(err)
+            err.close()
+            if code in RATE_LIMIT_CODES and attempt == 0:
+                time.sleep(wait)
+                continue
+            return code, None, False, False
+        except urllib.error.URLError as err:
+            return None, None, _is_network_blocked(err), False
+        except (OSError, TimeoutError, http.client.HTTPException) as err:
+            return None, None, _is_network_blocked(err), False
+    raise AssertionError("unreachable")
 
 
 def compute_summary(claims: list[dict[str, Any]], recency_floor_ratio: float = 0.5) -> dict[str, Any]:
