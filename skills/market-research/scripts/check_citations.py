@@ -21,7 +21,7 @@ from pathlib import Path
 import re
 import socket
 import sys
-from typing import Any
+from typing import Any, Callable
 import urllib.error
 import urllib.request
 
@@ -48,6 +48,10 @@ BLOCK_TAGS = {
     "dt",
 }
 MAX_FETCH_BYTES = 512 * 1024
+# HN rate-limits thread pages (503); its public Algolia API serves the whole thread in one keyless request.
+HN_ITEM_RE = re.compile(r"^https?://news\.ycombinator\.com/item\?(?:[^#]*&)?id=(\d+)")
+HN_API_URL = "https://hn.algolia.com/api/v1/items/{}"
+HN_API_MAX_BYTES = 8 * 1024 * 1024
 # One dead host also raises DNS/refused errors, so only a streak means the sandbox blocks the network.
 BLOCKED_STREAK_FOR_OFFLINE = 3
 # shortcut: length heuristic for JS-rendered shells, upgrade if real pages under 500 chars get unconfirmed
@@ -128,6 +132,25 @@ def _extract_visible_text(raw_html: str) -> str:
     return _normalize_text(parser.get_text())
 
 
+def _hn_thread_text(raw_json: str) -> str:
+    """Flatten an Algolia HN item tree (title + HTML text of every comment) into normalized visible text."""
+    try:
+        root = json.loads(raw_json)
+    except ValueError:
+        return ""
+    parts: list[str] = []
+    stack = [root]
+    while stack:
+        node = stack.pop()
+        if not isinstance(node, dict):
+            continue
+        parts.extend(f"<p>{node[k]}</p>" for k in ("title", "text") if isinstance(node.get(k), str))
+        children = node.get("children")
+        if isinstance(children, list):
+            stack.extend(children)
+    return _extract_visible_text("".join(parts))
+
+
 def _is_blocked_domain(domain: str, blocked_domains: list[str]) -> bool:
     d = domain.lower().strip(".")
     for b in blocked_domains:
@@ -198,7 +221,13 @@ def _is_network_blocked(exc: BaseException) -> bool:
     return any(hint in msg for hint in NETWORK_BLOCKED_HINTS)
 
 
-def _fetch_url_text(url: str, timeout: int) -> tuple[int | None, str | None, bool, bool]:
+def _fetch_url_text(
+    url: str,
+    timeout: int,
+    *,
+    max_bytes: int = MAX_FETCH_BYTES,
+    extract: Callable[[str], str] = _extract_visible_text,
+) -> tuple[int | None, str | None, bool, bool]:
     """Fetch URL and return (http_status, normalized_visible_text_or_None, network_blocked, truncated)."""
     req = urllib.request.Request(
         url,
@@ -211,10 +240,10 @@ def _fetch_url_text(url: str, timeout: int) -> tuple[int | None, str | None, boo
     try:
         with urllib.request.urlopen(req, timeout=timeout) as resp:
             status = getattr(resp, "status", 200)
-            raw_bytes = resp.read(MAX_FETCH_BYTES)
+            raw_bytes = resp.read(max_bytes)
             charset = resp.headers.get_content_charset() or "utf-8"
             decoded = raw_bytes.decode(charset, errors="replace")
-            return int(status), _extract_visible_text(decoded), False, len(raw_bytes) >= MAX_FETCH_BYTES
+            return int(status), extract(decoded), False, len(raw_bytes) >= max_bytes
     except urllib.error.HTTPError as err:
         code = int(err.code)
         err.close()
@@ -319,6 +348,18 @@ def check_ledger(
         url = str(claim.get("source_url", ""))
         if url not in url_cache:
             http_status, page_text, net_blocked, truncated = _fetch_url_text(url, timeout=timeout)
+            hn_item = HN_ITEM_RE.match(url)
+            page_ok = http_status is not None and 200 <= http_status < 300 and bool(page_text)
+            if hn_item and not net_blocked and not page_ok:
+                api = _fetch_url_text(
+                    HN_API_URL.format(hn_item.group(1)),
+                    timeout=timeout,
+                    max_bytes=HN_API_MAX_BYTES,
+                    extract=_hn_thread_text,
+                )
+                # Keep the page result unless the API answered; an API 404 must not become not_found.
+                if api[0] is not None and 200 <= api[0] < 300:
+                    http_status, page_text, net_blocked, truncated = api
             blocked_streak = blocked_streak + 1 if net_blocked else 0
             got_response = got_response or http_status is not None
             if blocked_streak >= BLOCKED_STREAK_FOR_OFFLINE:

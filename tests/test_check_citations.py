@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from datetime import date
 from http.server import BaseHTTPRequestHandler, HTTPServer
+import io
 import json
 from pathlib import Path
 import socket
@@ -286,6 +287,49 @@ class TestCheckCitations(unittest.TestCase):
         self.assertTrue(match("Audit at $5,800. Bought together ... $14,500.", page))
         self.assertFalse(match("Median buyer pays $54,000 per year.", page))
         self.assertFalse(match("Bought together ... Median buyer", page))
+
+    def test_hn_rate_limit_falls_back_to_algolia_api(self) -> None:
+        thread = {
+            "id": 1,
+            "title": "Ask HN: SOC 2 tooling?",
+            "text": None,
+            "children": [
+                {"id": 2, "text": "<p>We use Vanta.</p>", "children": [
+                    {"id": 3, "text": "Vanta was sold as doing the heavy lifting, but really it&#x27;s a checklist.",
+                     "children": []},
+                ]},
+                {"id": 4, "text": "Filler comment about audits and evidence collection. " * 12, "children": []},
+            ],
+        }
+
+        def fake_urlopen(req, timeout):  # noqa: ANN001
+            url = req.full_url
+            if "news.ycombinator.com" in url:
+                raise urllib.error.HTTPError(url, 503, "Service Unavailable", {}, io.BytesIO(b""))
+            if url.endswith("/items/1"):
+                body = json.dumps(thread).encode("utf-8")
+                resp = mock.MagicMock()
+                resp.__enter__.return_value = resp
+                resp.status = 200
+                resp.headers.get_content_charset.return_value = "utf-8"
+                resp.read.side_effect = lambda n: body[:n]
+                return resp
+            raise urllib.error.HTTPError(url, 404, "Not Found", {}, io.BytesIO(b""))
+
+        ledger = {
+            "claims": [
+                _claim_template(id="E01", source_url="https://news.ycombinator.com/item?id=1",
+                                excerpt="Vanta was sold as doing the heavy lifting, but really it's a checklist."),
+                _claim_template(id="E02", source_url="https://news.ycombinator.com/item?id=1",
+                                excerpt="Drata was cheaper for us."),
+                _claim_template(id="E03", source_url="https://news.ycombinator.com/item?id=999",
+                                excerpt="Anything"),
+            ]
+        }
+        with mock.patch("check_citations.urllib.request.urlopen", side_effect=fake_urlopen):
+            out = check_citations.check_ledger(ledger, self.denylist, offline=False, as_of=date(2026, 12, 1))
+        got = {c["id"]: (c["http_status"], c["excerpt_match"]) for c in out["claims"]}
+        self.assertEqual(got, {"E01": (200, "matched"), "E02": (200, "not_found"), "E03": (503, "unconfirmed")})
 
     def test_sandbox_network_blocked_triggers_offline_fallback(self) -> None:
         ledger = {
