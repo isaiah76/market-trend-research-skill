@@ -40,7 +40,7 @@ Gather primary population, firmographic, adoption, and pricing inputs to support
    - Valid JSON matching `role_claims_file` in `assets/evidence-schema.json` (categories: `"market_size"`, `"adoption"`, `"procurement"`, `"pricing"`).
 
 3. **`sizing_inputs.json`** *(whenever quantitative market sizing is in scope)*
-   - Structured inputs with `low`, `base`, and `high` bounds where every parameter cites either a candidate claim reference (to be linked to final `evidence.json` `E#` IDs before `sizing_math.py` runs) or `"assumption"`:
+   - Structured inputs with `low`, `base`, and `high` bounds where every parameter cites either a candidate claim reference (to be linked to final `evidence.json` `E#` IDs before `sizing_math.py` runs) or `"assumption"`. When a parameter combines several claims (e.g., US and EU firm counts summed), give `source_ref` as a list of every claim it uses, such as `["claims_sizing:0", "claims_sizing:4"]`; every listed claim must end up `verified`:
    ```json
    {
      "currency": "USD",

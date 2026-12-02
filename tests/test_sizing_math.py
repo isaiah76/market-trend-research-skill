@@ -188,6 +188,28 @@ class TestSizingMath(unittest.TestCase):
         with self.assertRaises(ValueError):
             sizing_math.compute_sizing(bad_share, evidence)
 
+    def test_source_ref_list_cites_every_component(self) -> None:
+        evidence = _sample_evidence()
+        multi = _valid_inputs()
+        multi["bottom_up"]["population"]["source_ref"] = ["E01", "E02"]
+        sizing = sizing_math.compute_sizing(multi, evidence)
+        self.assertEqual(sizing["inputs"]["population"]["source_ref"], ["E01", "E02"])
+        self.assertEqual(sizing["evidence_refs_used"], ["E01", "E02", "E03"])
+
+        for label, refs in [
+            ("disputed member", ["E01", "E03"]),
+            ("rejected member", ["E01", "E04"]),
+            ("unknown member", ["E01", "E99"]),
+            ("empty list", []),
+            ("assumption in list", ["E01", "assumption"]),
+            ("duplicate", ["E01", "E01"]),
+        ]:
+            with self.subTest(label=label):
+                bad = _valid_inputs()
+                bad["bottom_up"]["population"]["source_ref"] = refs
+                with self.assertRaises(ValueError):
+                    sizing_math.compute_sizing(bad, evidence)
+
 
 if __name__ == "__main__":
     unittest.main()
