@@ -1,0 +1,412 @@
+{
+  "verdicts": [
+    {
+      "id": "E01",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "HTTP 200 and excerpt confirmed on vanta.com/pricing. Demo-gated public pricing confirmed; note counter-evidence shows YC Bookface ($7,200-$9,000/yr Essentials) and partner discounts (25% off Y1) lower actual startup entry off-site."
+    },
+    {
+      "id": "E02",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "HTTP 200 and excerpt confirmed on vanta.com/solutions/startup; 5-to-7 day production trial and separate audit engagement verified."
+    },
+    {
+      "id": "E03",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "HTTP 200 and excerpt confirmed on vanta.com/pricing; 25/yr Plus and 144/yr Professional questionnaire caps and DocuSign/chatbot add-ons verified live."
+    },
+    {
+      "id": "E04",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "HTTP 200 and excerpt confirmed on vanta.com/collection/soc-2/soc-2-audit-cost ($10K-$50K audit, $10K-$80K+ all-in). Logged in audit-cost conflict with Drata, Thoropass, Orbiq, and HN practitioner estimates."
+    },
+    {
+      "id": "E05",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "HTTP 200 and excerpt confirmed on vanta.com/solutions/startup (MCP + CLI for Claude, Cursor, Codex, and REST API)."
+    },
+    {
+      "id": "E06",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "HTTP 200, excerpt, and 65 open-source Agentic Trust Controls confirmed on vanta.com/products/ai-governance. Counter-evidence shows Vanta signed a Nov 2026 $150M agreement to acquire Pillar Security with AI Inventory/Monitoring slated Jan 2027 and Runtime Enforcement Summer 2027."
+    },
+    {
+      "id": "E07",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "HTTP 200 on drata.com/plans; Foundation <=50 FTEs, 1 pre-mapped framework excluding ISO 42001, and 100-questionnaire AIQA cap confirmed live (minor HTML tag spacing difference vs normalized excerpt)."
+    },
+    {
+      "id": "E08",
+      "verification_status": "verified",
+      "confidence": "medium",
+      "verifier_notes": "HTTP 200, published_date 2026-09-18, and excerpt confirmed on complianceofficer.ai/blog/sprinto-pricing. Traces directly to Drata AWS Marketplace cards ($15K Foundation, $25K+$7.5K 100-FTE); medium confidence due to Tier-2 commercial compliance blog source."
+    },
+    {
+      "id": "E09",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "HTTP 200, published_date 2026-03-25, and excerpt confirmed on drata.com/learn/soc-2/cost."
+    },
+    {
+      "id": "E10",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "HTTP 200 and excerpt confirmed on drata.com/frameworks/iso-42001. Counter-evidence confirms Drata also launched AI Agent Governance device/proxy sensors for OpenAI, Anthropic, Bedrock, and Vertex AI."
+    },
+    {
+      "id": "E11",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "HTTP 200, excerpt, and 25+ automated / 200+ digitized frameworks confirmed on docs.sprinto.com/settings/billing/sprinto-plans-and-pricing."
+    },
+    {
+      "id": "E12",
+      "verification_status": "verified",
+      "confidence": "medium",
+      "verifier_notes": "HTTP 200, published_date 2026-09-18, and excerpt confirmed on complianceofficer.ai/blog/sprinto-pricing. Traces to AWS Marketplace ($9,500/yr) and Vendr ($15,000 median); conflicts with ~$4,000/yr startup contract reported in E33."
+    },
+    {
+      "id": "E13",
+      "verification_status": "verified",
+      "confidence": "medium",
+      "verifier_notes": "HTTP 200, published_date 2026-06-17 (updated 2026-08-26), and excerpt confirmed on orbiqhq.com/comparisons/sprinto-pricing. Cites Vendr/G2/Spendflo (no denylist firms); medium confidence as Orbiq GmbH is a competing Trust Center vendor."
+    },
+    {
+      "id": "E14",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "HTTP 200 and excerpt confirmed on docs.sprinto.com/data-library/ai-systems (on-demand support-enabled feature)."
+    },
+    {
+      "id": "E15",
+      "verification_status": "disputed",
+      "confidence": "medium",
+      "verifier_notes": "HTTP 200, excerpt, and Fundamentals caps (100 questions/yr vs 15,000 Complete) confirmed on secureframe.com/pricing, but headline '$7,500/year' entry price conflicts with Secureframe's AWS Marketplace card (E16) requiring a mandatory $7,500/yr First Framework SKU ($15,000/yr true floor)."
+    },
+    {
+      "id": "E16",
+      "verification_status": "verified",
+      "confidence": "medium",
+      "verifier_notes": "HTTP 200, published_date 2026-09-09, and excerpt confirmed on complianceofficer.ai/blog/secureframe-pricing. Documents AWS Marketplace SKU split ($7,500 Platform + $7,500 First Framework = $15,000/yr) and $20K Vendr median; conflicts with E15."
+    },
+    {
+      "id": "E17",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "HTTP 200, excerpt, 2,000+ organizations, MCP server, and ISO 42001 confirmed on thoropass.com."
+    },
+    {
+      "id": "E18",
+      "verification_status": "verified",
+      "confidence": "medium",
+      "verifier_notes": "HTTP 200, published_date 2026-10-13, AWS Marketplace figures ($8,700 + $5,800 = $14,500/yr), and MSA Section 6.3 30-day uncapped price-notice clause confirmed live on complianceofficer.ai/blog/thoropass-pricing (minor HTML spacing difference in scraped excerpt)."
+    },
+    {
+      "id": "E19",
+      "verification_status": "disputed",
+      "confidence": "medium",
+      "verifier_notes": "HTTP 200, excerpt, 1,500+ companies, ISO 42001, 1:1 Slack, and computer-use screenshot agent marketing confirmed live on delve.co, but audit-automation marketing conflicts with Delve's April 3, 2026 statement (E21) halting any automation interacting with audit workflows."
+    },
+    {
+      "id": "E20",
+      "verification_status": "disputed",
+      "confidence": "medium",
+      "verifier_notes": "HTTP 200, published_date 2026-04-05, and excerpt confirmed on captaincompliance.com. Delve's YC removal and DeepDelver/Sim.ai controversy are corroborated by TechCrunch (Apr 2026), but source is a direct Delve competitor amplifying an anonymous Substack, allegations are contested by Delve (E21), and 493/494 boilerplate count diverges from 487/494 in E48."
+    },
+    {
+      "id": "E21",
+      "verification_status": "disputed",
+      "confidence": "medium",
+      "verifier_notes": "HTTP 200, published_date 2026-04-03, and excerpt confirmed on delve.co/blog. Verifies Delve halted audit-workflow automation, began rebuilding its auditor network, and offered free re-audits, while its dismissal of leaked-report allegations as 'anonymous attacks' conflicts with E20, E48, and YC removal."
+    },
+    {
+      "id": "E22",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "HTTP 200, excerpt, $34M Series A, 1,000+ companies, ISO 42001, and 20-minute scoping call confirmed live on trycomp.ai/pricing."
+    },
+    {
+      "id": "E23",
+      "verification_status": "disputed",
+      "confidence": "medium",
+      "verifier_notes": "HTTP 200, excerpt, 580+ integrations, '100% open source', and 'Audit and pen test bundled in' confirmed on trycomp.ai/vanta-alternative, but 'Transparent pricing' marketing conflicts with E22 gating quotes behind a 20-minute call, and E46 exposes incomplete OSS ISO 27001 mappings."
+    },
+    {
+      "id": "E24",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "HTTP 200, excerpt, MIT license, unlimited users, ISO 42001, AI system registry, and at-cost external audit ('no margin') confirmed live on probo.com/pricing."
+    },
+    {
+      "id": "E25",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "HTTP 200, excerpt, 270+ MCP tools, 44+ command-group prb CLI, 1.6k GitHub stars, and Claude/Cursor support confirmed live on github.com/getprobo/probo."
+    },
+    {
+      "id": "E26",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "HTTP 200, published_date 2025-10-02, and excerpt confirmed on ycombinator.com/companies/oneleet."
+    },
+    {
+      "id": "E27",
+      "verification_status": "rejected",
+      "confidence": "low",
+      "verifier_notes": "HTTP 200 and excerpt confirmed on complyjet.com/blog/oneleet-pricing-exposed (published 2026-04-30), but source is a direct competitor (ComplyJet Inc.) offering no primary evidence for its claim that Oneleet enforces strict sequential one-framework-at-a-time execution, which is directly contradicted by Tier-1 oneleet.com ('One Product, Multiple Frameworks' and simultaneous control cross-mapping across SOC 2 and ISO 27001)."
+    },
+    {
+      "id": "E28",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "HTTP 200, excerpt, Build (<150), Scale (150-1,000), MCP on Build, and AI Governance / Advanced Trust Center gating to Scale confirmed live on scytale.ai/pricing/."
+    },
+    {
+      "id": "E29",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "HTTP 200, excerpt, $0/$300/$600/mo pricing, and Drata/Vanta sync confirmed live on aikido.dev/pricing."
+    },
+    {
+      "id": "E30",
+      "verification_status": "verified",
+      "confidence": "medium",
+      "verifier_notes": "HTTP 200, published_date 2026-10-07, and $4,000 free pentest credits for new Drata customers confirmed on aikido.dev/blog/soc-2-compliance-type-1-and-type-2; medium confidence because the August 2026 ISO 42001 certification date is not explicit in that post's visible text."
+    },
+    {
+      "id": "E31",
+      "verification_status": "verified",
+      "confidence": "medium",
+      "verifier_notes": "HTTP 200 on vendr.com/marketplace/anecdotes; $45,000 median across 37 purchases ($16,000-$98,260 range) and 'updated: February 2026' confirmed live in HTML (minor spacing difference vs normalized excerpt)."
+    },
+    {
+      "id": "E32",
+      "verification_status": "verified",
+      "confidence": "medium",
+      "verifier_notes": "HTTP 200 and published_date 2026-03-21 confirmed via live curl and HN Algolia API; medium confidence as single-startup unverified customer anecdote."
+    },
+    {
+      "id": "E33",
+      "verification_status": "verified",
+      "confidence": "medium",
+      "verifier_notes": "HTTP 200 and published_date 2025-12-06 confirmed via live curl and HN Algolia API; medium confidence as single-startup dispute anecdote (conflicts with Sprinto's $9,500 AWS floor in E12, illustrating negotiated startup discounts)."
+    },
+    {
+      "id": "E34",
+      "verification_status": "verified",
+      "confidence": "medium",
+      "verifier_notes": "HTTP 200 and published_date 2026-06-30 confirmed via live curl and HN Algolia API; medium confidence because author (cbmouton) is promoting a competing self-hosted SOC 2 tool (Scorifya Controls)."
+    },
+    {
+      "id": "E35",
+      "verification_status": "verified",
+      "confidence": "medium",
+      "verifier_notes": "HTTP 200 and published_date 2025-12-18 confirmed via live curl and HN Algolia API; medium confidence because author (mlitwiniuk) builds a competing $250/mo compliance tool and $50K+ total estimate conflicts with E18/E37."
+    },
+    {
+      "id": "E36",
+      "verification_status": "verified",
+      "confidence": "medium",
+      "verifier_notes": "HTTP 200 and published_date 2025-12-18 confirmed via live curl and HN Algolia API; medium confidence due to competing-builder bias (mlitwiniuk) and contrast with E37 praising partner-auditor rate reductions."
+    },
+    {
+      "id": "E37",
+      "verification_status": "verified",
+      "confidence": "medium",
+      "verifier_notes": "HTTP 200 and published_date 2026-05-17 confirmed via live curl and HN Algolia API; medium confidence as single-founder experience contrasting with E35/E36."
+    },
+    {
+      "id": "E38",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "HTTP 200 and published_date 2026-08-04 confirmed via live curl and HN Algolia API; multi-platform practitioner observation."
+    },
+    {
+      "id": "E39",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "HTTP 200 and published_date 2026-05-15 confirmed via live curl and HN Algolia API."
+    },
+    {
+      "id": "E40",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "HTTP 200 and published_date 2026-05-15 confirmed via live curl and HN Algolia API."
+    },
+    {
+      "id": "E41",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Exact excerpt and published_date 2026-04-04 verified via official HN Algolia API (sequential HN HTML curl hit HTTP 503 rate limit)."
+    },
+    {
+      "id": "E42",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Exact excerpt and published_date 2026-01-23 verified via official HN Algolia API (sequential HN HTML curl hit HTTP 503 rate limit)."
+    },
+    {
+      "id": "E43",
+      "verification_status": "verified",
+      "confidence": "medium",
+      "verifier_notes": "Exact excerpt and published_date 2025-07-01 verified via official HN Algolia API (within 548d procurement freshness window; sequential HN curl hit HTTP 503). Medium confidence as single-buyer anecdote."
+    },
+    {
+      "id": "E44",
+      "verification_status": "verified",
+      "confidence": "medium",
+      "verifier_notes": "HTTP 200 and published_date 2026-04-02 confirmed via live curl and HN Algolia API; medium confidence as practitioner security-ROI opinion."
+    },
+    {
+      "id": "E45",
+      "verification_status": "verified",
+      "confidence": "medium",
+      "verifier_notes": "Exact excerpt and published_date 2026-11-30 verified via official HN Algolia API (sequential HN curl hit HTTP 503); medium confidence because author (_mig5) is releasing a competing open-source tool (Keen)."
+    },
+    {
+      "id": "E46",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "HTTP 200, published_date 2026-11-10, and excerpt confirmed live on github.com/trycompai/comp/issues/3613."
+    },
+    {
+      "id": "E47",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "HTTP 200, published_date 2026-11-26, and excerpt confirmed live on github.com/getprobo/probo/issues/2433."
+    },
+    {
+      "id": "E48",
+      "verification_status": "disputed",
+      "confidence": "medium",
+      "verifier_notes": "HTTP 200 and published_date 2026-03-22 confirmed via live curl and HN Algolia API, but 487/494 shared-license claim relies on an unverified leaked report dataset, is contested by Delve (E21), and diverges slightly from E20's 493/494 boilerplate count."
+    },
+    {
+      "id": "E49",
+      "verification_status": "verified",
+      "confidence": "medium",
+      "verifier_notes": "HTTP 200, published_date 2026-05-28, and excerpt confirmed live on dev.to; medium confidence as single-founder opinion post."
+    },
+    {
+      "id": "E50",
+      "verification_status": "verified",
+      "confidence": "medium",
+      "verifier_notes": "Exact excerpt and published_date 2025-07-12 verified via official HN Algolia API (within 548d procurement window; sequential HN curl hit HTTP 503). Medium confidence as single mid-2025 YC founder view."
+    },
+    {
+      "id": "E51",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Exact excerpt and published_date 2026-05-15 verified via official HN Algolia API (sequential HN curl hit HTTP 503)."
+    },
+    {
+      "id": "E52",
+      "verification_status": "verified",
+      "confidence": "medium",
+      "verifier_notes": "HTTP 200 and published_date 2026-05-15 confirmed via live curl and HN Algolia API; medium confidence as single 6-person startup anecdote referencing early Vanta beta days."
+    },
+    {
+      "id": "E53",
+      "verification_status": "verified",
+      "confidence": "medium",
+      "verifier_notes": "Exact excerpt and published_date 2026-05-15 verified via official HN Algolia API (sequential HN curl hit HTTP 503); medium confidence as single AWS/Terraform practitioner anecdote contrasting with E38/E43."
+    },
+    {
+      "id": "E54",
+      "verification_status": "verified",
+      "confidence": "medium",
+      "verifier_notes": "Exact excerpt and published_date 2026-05-15 verified via official HN Algolia API (sequential HN curl hit HTTP 503); medium confidence as single Drata user anecdote."
+    },
+    {
+      "id": "E55",
+      "verification_status": "verified",
+      "confidence": "medium",
+      "verifier_notes": "HTTP 200 and published_date 2026-03-20 confirmed via live curl and HN Algolia API; medium confidence as single multi-tool YC practitioner recommendation."
+    },
+    {
+      "id": "E56",
+      "verification_status": "verified",
+      "confidence": "medium",
+      "verifier_notes": "Exact excerpt and published_date 2026-05-16 verified via official HN Algolia API (sequential HN curl hit HTTP 503); medium confidence as single founder anecdote."
+    }
+  ],
+  "conflicts": [
+    {
+      "topic": "Secureframe advertised entry price ($7,500/yr) vs. AWS Marketplace two-SKU floor ($15,000/yr)",
+      "claim_ids": ["E15", "E16"],
+      "explanation": "Secureframe's website (E15) advertises Fundamentals 'Starting at $7,500/year', whereas its AWS Marketplace rate card documented in E16 splits access into a $7,500/yr Platform SKU plus a mandatory $7,500/yr First Framework SKU, setting the real list entry at $15,000/yr (Vendr median $20,000/yr)."
+    },
+    {
+      "topic": "Sprinto AWS Marketplace entry floor ($9,500/yr) vs. negotiated startup contract (~$4,000/yr)",
+      "claim_ids": ["E12", "E33"],
+      "explanation": "Sprinto's published AWS Marketplace floor is $9,500/yr ($7,500 platform + $2,000 first framework, Vendr median $15,000/yr in E12), whereas a small startup on HN (E33) reported an annual contract around ~$4,000/yr, reflecting wide custom startup discounting off list price."
+    },
+    {
+      "topic": "Delve audit-automation marketing vs. April 2026 scandal, YC removal, and automation halt",
+      "claim_ids": ["E19", "E20", "E21", "E48"],
+      "explanation": "Delve's homepage (E19) still markets computer-use screenshot automation, whereas Delve's April 3, 2026 post (E21) announced halting any automation interacting with audit workflows and rebuilding its auditor network. Meanwhile, Delve disputes the leaked-report allegations as 'anonymous attacks' (E21), while competitor Captain Compliance reports 493/494 boilerplate templates (E20) and HN analysis reports 487/494 sharing license PAC-FIRM-LIC-47383 (E48)."
+    },
+    {
+      "topic": "Comp AI 'transparent pricing' and '100% open source' claims vs. 20-min sales call and OSS framework gaps",
+      "claim_ids": ["E22", "E23", "E46"],
+      "explanation": "Comp AI's comparison page (E23) markets 'Transparent pricing' and '100% open source', yet its pricing page (E22) omits any rate card behind a 20-minute scoping call, and GitHub issue #3613 (E46) documents missing mandatory ISO 27001:2022 clauses 6.2/6.3 and catch-all mappings in the open-source repository."
+    },
+    {
+      "topic": "Oneleet multi-framework architecture vs. competitor claim of sequential one-framework gating",
+      "claim_ids": ["E26", "E27"],
+      "explanation": "Direct competitor ComplyJet (E27) claims Oneleet runs only one framework sequentially at a time, whereas Oneleet's official site markets 'One Product, Multiple Frameworks' and simultaneous control cross-mapping across SOC 2 and ISO 27001 (E27 rejected for lack of primary evidence and contradiction with Tier-1 vendor docs)."
+    },
+    {
+      "topic": "First-year SOC 2 audit & all-in startup cost dispersion ($5.8K bundled vs. $20K-$50K+ standalone)",
+      "claim_ids": ["E04", "E09", "E13", "E18", "E35", "E37"],
+      "explanation": "Estimates diverge sharply by bundling and partner-auditor discounts: Thoropass lists a bundled SOC 2 audit subscription at $5,800/yr ($14,500/yr with platform, E18); a Vanta solo founder placed total cost around ~$20,000 with 50% partner-auditor discounts (E37); Drata estimates $25K-$28K all-in for startups (E09); Vanta estimates $10K-$50K audit fees and $10K-$80K+ all-in (E04); Orbiq estimates $15K-$40K Type II audit fees (E13); and a competing-tool builder cited $50K+ ($15K+ platform, $20K+ consultants, $15K+ auditors, E35)."
+    },
+    {
+      "topic": "Incumbent automation ROI vs. manual screenshot burden and over-engineering lock-in",
+      "claim_ids": ["E38", "E39", "E43", "E52", "E53", "E54"],
+      "explanation": "Practitioners on AWS/Terraform and small teams report Vanta/Drata enabled ~3-week readiness and saved questionnaire time (E52, E53, E54), whereas other veteran practitioners report persistent manual screenshot fatigue (E38), Vanta acting as an interface where teams still do the heavy lifting (E43), and Type II auditor lock-in from unnecessary controls suggested by Vanta (E39)."
+    }
+  ],
+  "evidence_gaps": [
+    {
+      "topic": "Accelerator & startup partner net effective pricing (YC Bookface, AWS Activate, Drata/Sprinto/Oneleet discounts)",
+      "queries_attempted": [
+        "Vanta Drata Sprinto YC Y Combinator AWS Activate startup discount pricing 2025 2026",
+        "\"Vanta\" \"Y Combinator\" deal price discount \"$7,500\" OR \"50% off\" OR \"25% off\" 2025 2026"
+      ],
+      "recommended_manual_check": "Inspect authenticated YC Bookface / AWS Activate partner portals directly; secondary web sources show Vanta YC Essentials at $7,200-$9,000/yr and AWS Activate credits offsetting Marketplace spend, but Drata, Sprinto, and Oneleet partner-portal floors remain private."
+    },
+    {
+      "topic": "Sales-gated pricing schedules for Comp AI, Oneleet, Scytale, and Delve",
+      "queries_attempted": [
+        "\"trycomp.ai\" OR \"Comp AI\" OR \"getprobo.com\" OR \"Probo\" SOC 2 pricing open source",
+        "Oneleet Scytale pricing SOC 2 startup bundled audit pentest",
+        "Delve getdelve delve.co pricing SOC 2 ISO 42001 YC"
+      ],
+      "recommended_manual_check": "Run live scoping calls or obtain anonymized 2026 order forms for <50-person seed startups across trycomp.ai, oneleet.com, scytale.ai, and delve.co (whose /pricing page returns HTTP 404)."
+    },
+    {
+      "topic": "Blocked Reddit practitioner threads and lack of empirical Year-1 churn / post-Delve audit-rejection rates",
+      "queries_attempted": [
+        "Oneleet Probo \"Comp AI\" Delve problems complaints churn auditor rejected SOC 2 2026",
+        "Probo \"Comp AI\" Oneleet negative reviews complaints churn limitations 2025 2026"
+      ],
+      "recommended_manual_check": "Review Reddit r/cybersecurity, r/startups, and r/netsec in an authenticated browser session and survey 10-15 seed/Series A AI startup CTOs regarding renewal churn and buyer acceptance of challenger SOC 2 reports."
+    },
+    {
+      "topic": "Exhaustive verification of AI/LLM runtime & GPU connectors in Drata and Vanta full integration catalogs",
+      "queries_attempted": [
+        "Vanta Pillar Security Drata AI governance ISO 42001 OpenAI Anthropic integration 2026"
+      ],
+      "recommended_manual_check": "Inspect drata.com/integrations in an interactive browser (blocked to curl via HTTP 403) and paginate through all 21 pages of vanta.com/integrations plus Vanta's Pillar Security roadmap docs to confirm exact OpenAI/Anthropic/Modal/RunPod/vector-DB connector coverage."
+    }
+  ],
+  "retry_requests": []
+}

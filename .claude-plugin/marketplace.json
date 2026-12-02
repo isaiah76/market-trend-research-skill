@@ -1,0 +1,33 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "market-trend-research-skill",
+  "description": "Source-traceable multi-agent market research skill for software and tech founders, indie hackers, and PM/engineers.",
+  "owner": {
+    "name": "isaiah76",
+    "url": "https://github.com/isaiah76"
+  },
+  "plugins": [
+    {
+      "name": "market-research",
+      "description": "Source-traceable multi-agent B2B/B2C software and tech market research skill with adversarial verification, SEO-mill denylist and citation-laundering checks, 3-tier recency enforcement, and deterministic TAM/SAM/SOM math.",
+      "version": "0.1.0",
+      "source": "./",
+      "category": "productivity",
+      "author": {
+        "name": "isaiah76",
+        "url": "https://github.com/isaiah76"
+      },
+      "homepage": "https://github.com/isaiah76/market-trend-research-skill",
+      "repository": "https://github.com/isaiah76/market-trend-research-skill",
+      "license": "MIT",
+      "keywords": [
+        "market-research",
+        "competitor-analysis",
+        "pricing",
+        "tam-sam-som",
+        "multi-agent",
+        "skills"
+      ]
+    }
+  ]
+}

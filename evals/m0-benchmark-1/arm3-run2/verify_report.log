@@ -1,0 +1,5 @@
+STATUS: PASS
+Compiled report: evals/m0-benchmark-1/arm3-run2/report.md
+Unique citations: 57 (verified=41, disputed=16)
+Excerpt checks: matched=0, unconfirmed=57 (network_mode=unchecked)
+Note: Automated gate confirms claim-to-source traceability, placeholder compilation, and numeric attribution; live human spot-checks establish ground truth.

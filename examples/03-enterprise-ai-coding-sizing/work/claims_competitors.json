@@ -1,0 +1,516 @@
+{
+  "role": "competitor-pricing",
+  "claims": [
+    {
+      "role": "competitor-pricing",
+      "category": "pricing",
+      "claim": "GitHub Copilot Business costs $19 USD per user per month and includes 1,900 pooled AI credits per user.",
+      "numeric_values": [
+        {"label": "copilot_business_seat_price", "value": 19, "unit": "USD/user/month"},
+        {"label": "copilot_business_included_credits", "value": 1900, "unit": "AI credits/user/month"}
+      ],
+      "source_url": "https://docs.github.com/en/copilot/concepts/billing-and-usage/organizations-and-enterprises/seats-and-billing-cycles",
+      "source_title": "GitHub Copilot seats and billing cycles for organizations and enterprises - GitHub Docs",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": null,
+      "accessed_date": "2026-12-02",
+      "excerpt": "Copilot Business at $19 USD per user per month, includes 1,900 AI credits per user, and access to a broad model catalog."
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "pricing",
+      "claim": "GitHub Copilot Enterprise costs $39 USD per user per month (requires GitHub Enterprise Cloud) and includes 3,900 pooled AI credits per user.",
+      "numeric_values": [
+        {"label": "copilot_enterprise_seat_price", "value": 39, "unit": "USD/user/month"},
+        {"label": "copilot_enterprise_included_credits", "value": 3900, "unit": "AI credits/user/month"}
+      ],
+      "source_url": "https://docs.github.com/en/copilot/concepts/billing-and-usage/organizations-and-enterprises/seats-and-billing-cycles",
+      "source_title": "GitHub Copilot seats and billing cycles for organizations and enterprises - GitHub Docs",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": null,
+      "accessed_date": "2026-12-02",
+      "excerpt": "Copilot Enterprise at $39 USD per user per month, includes 3,900 AI credits per user (GitHub Enterprise Cloud only), and priority access to new models and features."
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "pricing",
+      "claim": "GitHub launched the Copilot access billing model starting October 28, 2026 for sales-assisted enterprises: $0 Copilot seat fee with GitHub Enterprise Cloud or $10 USD per user per month as Copilot Standalone, with no included AI credit allowance.",
+      "numeric_values": [
+        {"label": "copilot_access_ghec_seat_price", "value": 0, "unit": "USD/user/month"},
+        {"label": "copilot_access_standalone_seat_price", "value": 10, "unit": "USD/user/month"}
+      ],
+      "source_url": "https://docs.github.com/en/copilot/get-started/whats-changing-with-github-enterprise-and-copilot",
+      "source_title": "What's changing with GitHub Enterprise and Copilot billing - GitHub Docs",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": "2026-10-28",
+      "accessed_date": "2026-12-02",
+      "excerpt": "In this model, there is no Copilot seat charge for users with a GitHub Enterprise Cloud license. For users without that license, Copilot Standalone costs $10 USD per user per month."
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "pricing",
+      "claim": "GitHub Copilot converts token usage into GitHub AI Credits at 1 AI credit = $0.01 USD, while inline code completions and next edit suggestions remain unlimited and unbilled in credits.",
+      "numeric_values": [
+        {"label": "github_ai_credit_value", "value": 0.01, "unit": "USD/AI credit"}
+      ],
+      "source_url": "https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing",
+      "source_title": "Models and pricing for GitHub Copilot - GitHub Docs",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": null,
+      "accessed_date": "2026-12-02",
+      "excerpt": "Each token is priced based on the model used, and the total is converted into AI credits, where 1 AI credit = $0.01 USD."
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "pricing",
+      "claim": "GitHub Copilot code review double-bills organizations via both AI credits for token consumption (averaging $0.25 Lite, $1.50 Balanced, $10 Max per review) and GitHub Actions minutes for runner execution.",
+      "numeric_values": [
+        {"label": "copilot_code_review_lite_avg", "value": 0.25, "unit": "USD/review"},
+        {"label": "copilot_code_review_balanced_avg", "value": 1.5, "unit": "USD/review"},
+        {"label": "copilot_code_review_max_avg", "value": 10, "unit": "USD/review"}
+      ],
+      "source_url": "https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing",
+      "source_title": "Models and pricing for GitHub Copilot - GitHub Docs",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": null,
+      "accessed_date": "2026-12-02",
+      "excerpt": "Each code review is billed in two ways: token consumption is billed in AI credits, and the agentic infrastructure that powers the review consumes GitHub Actions minutes."
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "pricing",
+      "claim": "Starting December 30, 2026, unset GitHub Copilot code review billing policies for licensed members default from member credit pools to direct organization billing.",
+      "numeric_values": [],
+      "source_url": "https://github.blog/changelog/2026-11-25-copilot-code-review-billing-will-default-to-the-organization",
+      "source_title": "Copilot code review billing will default to the organization - GitHub Changelog",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": "2026-11-25",
+      "accessed_date": "2026-12-02",
+      "excerpt": "If you haven't chosen how to bill Copilot code review for members with a Copilot license, those reviews will be billed to your organization starting December 30, 2026."
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "feature",
+      "claim": "GitHub Enterprise Server (GHES) support became generally available in the GitHub Copilot app (v1.2.0+) on November 13, 2026, though Copilot cloud sessions remain unavailable for GHES.",
+      "numeric_values": [],
+      "source_url": "https://github.blog/changelog/2026-11-13-github-enterprise-server-support-in-the-github-copilot-app",
+      "source_title": "GitHub Enterprise Server support in the GitHub Copilot app - GitHub Changelog",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": "2026-11-13",
+      "accessed_date": "2026-12-02",
+      "excerpt": "You can now bring your work on GitHub Enterprise Server (GHES) into the GitHub Copilot app. Add your GHES account to work with remote repositories, issues, and pull requests."
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "pricing",
+      "claim": "GitHub Copilot enforces US and European Union data residency on GitHub Enterprise Cloud, but adds a 10% increase on AI credits consumption for all compliant requests.",
+      "numeric_values": [
+        {"label": "copilot_data_residency_uplift", "value": 10, "unit": "percent"}
+      ],
+      "source_url": "https://docs.github.com/en/enterprise-cloud@latest/admin/data-residency/github-copilot-with-data-residency",
+      "source_title": "GitHub Copilot with data residency - GitHub Enterprise Cloud Docs",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": null,
+      "accessed_date": "2026-12-02",
+      "excerpt": "Copilot requests processed with this enforcement in place include a 10% increase on AI credits consumption. This reflects the additional infrastructure costs that model providers charge for regional and compliance-certified endpoints."
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "pricing",
+      "claim": "Cursor (now Grok Build under The X Subscription) prices Teams seats at $30/user/month (Premium), $100/user/month (Super, 3.75x), and $200/user/month (Ultra, 12.5x), while Enterprise pricing is Custom (Contact Sales).",
+      "numeric_values": [
+        {"label": "cursor_teams_premium_seat", "value": 30, "unit": "USD/user/month"},
+        {"label": "cursor_teams_super_seat", "value": 100, "unit": "USD/user/month"},
+        {"label": "cursor_teams_ultra_seat", "value": 200, "unit": "USD/user/month"}
+      ],
+      "source_url": "https://docs.grok.com/build/agents-window/account/teams/pricing",
+      "source_title": "Team pricing | SpaceXSI Docs",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": "2026-11-24",
+      "accessed_date": "2026-12-02",
+      "excerpt": "There are two business plans: Teams and Enterprise (Custom). On The X Subscription , Teams is priced per seat, and each seat is Premium ($30/user/mo), Super ($100/user/mo), or Ultra ($200/user/mo), the same prices and weekly usage as the matching individual plans."
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "pricing",
+      "claim": "On Cursor / Grok Build Teams and Enterprise plans, third-party models (Claude, Gemini) are excluded from weekly pools and incur a $0.25 per million tokens surcharge (Grok Build Token Rate), including on BYOK requests unless cache-read pricing is below $0.10/M.",
+      "numeric_values": [
+        {"label": "grok_build_token_rate_surcharge", "value": 0.25, "unit": "USD/million tokens"}
+      ],
+      "source_url": "https://docs.grok.com/build/agents-window/account/teams/pricing",
+      "source_title": "Team pricing | SpaceXSI Docs",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": "2026-11-24",
+      "accessed_date": "2026-12-02",
+      "excerpt": "The Grok Build Token Rate is $0.25 per million tokens and is charged on eligible third-party model requests."
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "pricing",
+      "claim": "Opting into regional data residency in Cursor / Grok Build incurs a 10% uplift on model pricing for eligible models.",
+      "numeric_values": [
+        {"label": "cursor_regional_residency_uplift", "value": 10, "unit": "percent"}
+      ],
+      "source_url": "https://docs.grok.com/build/agents-window/models-and-pricing",
+      "source_title": "Models & pricing | SpaceXSI Docs",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": "2026-11-23",
+      "accessed_date": "2026-12-02",
+      "excerpt": "Opting in to regional data residency incurs a 10% uplift on Model pricing for eligible Models."
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "procurement",
+      "claim": "Cursor Enterprise is SOC 2 Type II, ISO 27001, ISO 42001, and GDPR compliant, but explicitly does not offer on-premises deployment and runs exclusively on AWS cloud infrastructure.",
+      "numeric_values": [],
+      "source_url": "https://cursor.com/enterprise",
+      "source_title": "Cursor for Enterprise — Trusted by 64% of Fortune 500 companies",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": "2026-10-16",
+      "accessed_date": "2026-12-02",
+      "excerpt": "Cursor currently operates on SOC 2 Type II compliant AWS infrastructure. While we don't offer on-premises deployment today, our cloud architecture delivers enterprise-grade security controls, data isolation, and performance."
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "feature",
+      "claim": "Cognition rebranded Windsurf as Devin Desktop on June 2, 2026, unifying the IDE with an ACP-compatible agent command center and Rust-based Devin Local agent (replacing Cascade).",
+      "numeric_values": [],
+      "source_url": "https://devin.ai/blog/windsurf-is-now-devin-desktop",
+      "source_title": "Windsurf is now Devin Desktop | Devin",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": "2026-06-02",
+      "accessed_date": "2026-12-02",
+      "excerpt": "We're excited to launch the next generation of Windsurf: Devin Desktop. We're building on the IDE foundation of Windsurf to introduce the command center for managing all your agents in one place."
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "pricing",
+      "claim": "Devin (formerly Windsurf) Teams costs a flat $80/month for up to 100 members with no per-seat fee and no per-member usage allowance—all usage draws from shared on-demand credits at API pricing.",
+      "numeric_values": [
+        {"label": "devin_teams_flat_price", "value": 80, "unit": "USD/month"},
+        {"label": "devin_teams_max_members", "value": 100, "unit": "users"}
+      ],
+      "source_url": "https://devin.ai/pricing",
+      "source_title": "Plans and Pricing | Devin",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": null,
+      "accessed_date": "2026-12-02",
+      "excerpt": "Teams is a flat $80/month for up to 100 members, with no per-seat price. The subscription is added to your team's shared on-demand credits each month, and any usage beyond that draws from on-demand credits that admins top up as needed."
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "pricing",
+      "claim": "Devin Enterprise (and Windsurf Enterprise migration path) is gated behind Contact Sales with no public list price, adding SCIM, RBAC, centralized multi-org admin, and VPC deployment.",
+      "numeric_values": [],
+      "source_url": "https://devin.ai/pricing",
+      "source_title": "Plans and Pricing | Devin",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": null,
+      "accessed_date": "2026-12-02",
+      "excerpt": "Teams has no per-member allowance: every member's usage draws from the team's shared on-demand credits. Cost per message varies based on the model used, the task size and complexity, and the reasoning required."
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "pricing",
+      "claim": "Anthropic Claude Team (2 to 150 seats, includes Claude Code) prices Standard seats at $20/member/month billed annually ($25 monthly) and Premium seats at $100/member/month billed annually ($125 monthly).",
+      "numeric_values": [
+        {"label": "claude_team_standard_annual", "value": 20, "unit": "USD/user/month"},
+        {"label": "claude_team_standard_monthly", "value": 25, "unit": "USD/user/month"},
+        {"label": "claude_team_premium_annual", "value": 100, "unit": "USD/user/month"},
+        {"label": "claude_team_premium_monthly", "value": 125, "unit": "USD/user/month"},
+        {"label": "claude_team_max_seats", "value": 150, "unit": "seats"}
+      ],
+      "source_url": "https://support.claude.com/en/articles/9266767-what-is-the-team-plan",
+      "source_title": "What is the Team plan? | Claude Help Center",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": null,
+      "accessed_date": "2026-12-02",
+      "excerpt": "Team plans require a minimum of two members. Pricing varies by seat type and billing interval: Standard seats $25 per member per month, billed monthly $20 per member per month, billed annually Premium seats $125 per member per month, billed monthly $100 per member per month, billed annually"
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "pricing",
+      "claim": "Claude Enterprise has a public list seat fee of $20/seat/month billed annually (minimum 20 seats self-serve, 50 sales-assisted), which covers platform access only with zero included token allowance.",
+      "numeric_values": [
+        {"label": "claude_enterprise_seat_price", "value": 20, "unit": "USD/seat/month"},
+        {"label": "claude_enterprise_min_seats_self_serve", "value": 20, "unit": "seats"}
+      ],
+      "source_url": "https://claude.com/pricing/enterprise",
+      "source_title": "Claude Enterprise Plan | Claude by Anthropic",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": null,
+      "accessed_date": "2026-12-02",
+      "excerpt": "US$20 + tax per seat / month, billed annually. Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats."
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "pricing",
+      "claim": "On Claude Enterprise, enabling US-only inference bills usage at 1.1x standard API rates for Claude Opus 4.6, Sonnet 4.6, and later models; no EU-only inference residency option is offered on the Enterprise plan.",
+      "numeric_values": [
+        {"label": "claude_enterprise_us_residency_multiplier", "value": 1.1, "unit": "x API rate"}
+      ],
+      "source_url": "https://support.claude.com/en/articles/11526368-how-am-i-billed-for-my-enterprise-plan",
+      "source_title": "How am I billed for my Enterprise plan? | Claude Help Center",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": "2026-10-13",
+      "accessed_date": "2026-12-02",
+      "excerpt": "If your organization has the US-only inference setting turned on, usage is billed at 1.1x standard API rates for Claude Opus 4.6, Claude Sonnet 4.6, and later models."
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "pricing",
+      "claim": "Anthropic reports that across enterprise deployments, Claude Code usage averages ~$13 per developer per active day and $150-$250 per developer per month on top of the platform seat fee.",
+      "numeric_values": [
+        {"label": "claude_code_avg_daily_spend", "value": 13, "unit": "USD/developer/active day"},
+        {"label": "claude_code_avg_monthly_spend_low", "value": 150, "unit": "USD/developer/month"},
+        {"label": "claude_code_avg_monthly_spend_high", "value": 250, "unit": "USD/developer/month"}
+      ],
+      "source_url": "https://code.claude.com/docs/en/costs",
+      "source_title": "Manage costs effectively - Claude Code Docs",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": null,
+      "accessed_date": "2026-12-02",
+      "excerpt": "Across enterprise deployments, the average cost is around $13 per developer per active day and $150-250 per developer per month, with costs remaining below $30 per active day for 90% of users."
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "procurement",
+      "claim": "Zero Data Retention (ZDR) for Claude Code is excluded from the standard Claude Enterprise plan, requires separate Anthropic eligibility approval, and disables cloud sessions, artifacts, remote control, and Claude Fable 5.x models.",
+      "numeric_values": [],
+      "source_url": "https://code.claude.com/docs/en/zero-data-retention",
+      "source_title": "Zero data retention - Claude Code Docs",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": null,
+      "accessed_date": "2026-12-02",
+      "excerpt": "ZDR is not included in the standard Claude for Enterprise plan and cannot be enabled from your admin settings. It is available to qualified accounts and requires separate enablement by Anthropic."
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "pricing",
+      "claim": "JetBrains AI prices organizational seats at $20/30-days (AI Pro, 20 credits), $60/30-days (AI Ultimate, 70 credits), and $60 USD (AI Enterprise), with 1 AI credit equal to $1 USD.",
+      "numeric_values": [
+        {"label": "jetbrains_ai_pro_org_price", "value": 20, "unit": "USD/30-days"},
+        {"label": "jetbrains_ai_ultimate_org_price", "value": 60, "unit": "USD/30-days"},
+        {"label": "jetbrains_ai_enterprise_price", "value": 60, "unit": "USD/30-days"},
+        {"label": "jetbrains_ai_credit_value", "value": 1, "unit": "USD/credit"}
+      ],
+      "source_url": "https://www.jetbrains.com/help/ai-assistant/licensing-and-subscriptions.html",
+      "source_title": "JetBrains AI plans and usage | AI Assistant Documentation",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": "2026-10-14",
+      "accessed_date": "2026-12-02",
+      "excerpt": "Each AI credit equals $1 USD charged in your local currency. If you run out of AI credits included in your subscription, you can purchase more to continue using AI features."
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "pricing",
+      "claim": "JetBrains explicitly withholds the exact AI credit quota for AI Enterprise while rethinking its quota model, and credit top-up purchases are not yet available for AI Enterprise.",
+      "numeric_values": [],
+      "source_url": "https://www.jetbrains.com/help/ai-assistant/licensing-and-subscriptions.html",
+      "source_title": "JetBrains AI plans and usage | AI Assistant Documentation",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": "2026-10-14",
+      "accessed_date": "2026-12-02",
+      "excerpt": "Currently, we cannot disclose the exact number of AI credits for the AI Enterprise license tier, as we are still rethinking the AI quota model."
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "pricing",
+      "claim": "JetBrains Air governance adds a $20/seat/month Business fee (Enterprise On request) that covers governance, BYOK, and MCP controls only—AI credits are billed separately unless using BYOK.",
+      "numeric_values": [
+        {"label": "jetbrains_air_business_seat_price", "value": 20, "unit": "USD/seat/month"}
+      ],
+      "source_url": "https://www.jetbrains.com/help/air/plans-and-pricing.html",
+      "source_title": "Plans and pricing | JetBrains Air Documentation",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": "2026-11-06",
+      "accessed_date": "2026-12-02",
+      "excerpt": "You buy an AI seat for each user with AI access. The seat lets the user work with AI-powered features, but it doesn't cover their usage, which is charged separately in AI credits ."
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "pricing",
+      "claim": "Amazon Q Developer Pro lists at $19/month per user with 4,000 LOC/month pooled Java upgrade capacity ($0.003/LOC overage) and no proration on mid-month cancellations.",
+      "numeric_values": [
+        {"label": "amazon_q_developer_pro_price", "value": 19, "unit": "USD/user/month"},
+        {"label": "amazon_q_java_upgrade_overage", "value": 0.003, "unit": "USD/LOC"}
+      ],
+      "source_url": "https://aws.amazon.com/q/developer/pricing/",
+      "source_title": "AI for Software Development – Amazon Q Developer Pricing – AWS",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": null,
+      "accessed_date": "2026-12-02",
+      "excerpt": "Amazon Q Developer Pro subscription are allocated 4,000 LOC per month for upgrades using Amazon Q Developer transformation capabilities for Java upgrades."
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "feature",
+      "claim": "AWS will discontinue support for Amazon Q Developer IDE plugins on April 30, 2027 and directs enterprise developers to migrate to Kiro.",
+      "numeric_values": [],
+      "source_url": "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/q-developer-ide-end-of-support.html",
+      "source_title": "Amazon Q Developer IDE plugins end of support - Amazon Q Developer",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": null,
+      "accessed_date": "2026-12-02",
+      "excerpt": "On April 30, 2027, AWS will discontinue support for Amazon Q Developer IDE plugins. For capabilities similar to Amazon Q Developer IDE plugins, explore Kiro to access the latest models and features, including agentic coding, chat and MCP support."
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "pricing",
+      "claim": "AWS Kiro (successor to Amazon Q Developer IDE plugins) prices Teams and Enterprise credit pooling at $20/seat/month (minimum 2 seats) with 500 pooled credits per seat and $0.04 per add-on credit (~20% higher in AWS GovCloud).",
+      "numeric_values": [
+        {"label": "kiro_team_enterprise_seat_price", "value": 20, "unit": "USD/seat/month"},
+        {"label": "kiro_included_credits_per_seat", "value": 500, "unit": "credits/seat/month"},
+        {"label": "kiro_addon_credit_price", "value": 0.04, "unit": "USD/credit"}
+      ],
+      "source_url": "https://kiro.dev/pricing/",
+      "source_title": "Pricing - Kiro",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": null,
+      "accessed_date": "2026-12-02",
+      "excerpt": "Plans for teams (of 2 and more) are available for $20/seat/month and come with 500 included credits per seat with an option to purchase credits at $0.04 per add-on credit."
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "pricing",
+      "claim": "Starting October 9, 2026, Google stopped selling new Gemini Code Assist Standard and Enterprise subscriptions and removed Code Assist entitlements from new Gemini Enterprise Standard and Plus subscriptions, transitioning customers to Antigravity.",
+      "numeric_values": [],
+      "source_url": "https://docs.cloud.google.com/gemini/docs/codeassist/sunset",
+      "source_title": "Gemini Code Assist Standard and Enterprise subscriptions | Google Cloud Documentation",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": "2026-12-01",
+      "accessed_date": "2026-12-02",
+      "excerpt": "Starting October 9, 2026, you can no longer purchase new Gemini Code Assist Standard or Enterprise subscriptions. Additionally, new Gemini Enterprise Standard and Plus subscriptions no longer include an entitlement to Gemini Code Assist."
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "pricing",
+      "claim": "Tabnine removed public list pricing following its integration into Tricentis; tabnine.com/pricing now redirects exclusively to a Tricentis Contact Sales form with no public price disclosure.",
+      "numeric_values": [],
+      "source_url": "https://www.tricentis.com/contact-us?utm_source=www.tabnine.com&utm_medium=referral&utm_campaign=redirect",
+      "source_title": "Contact us - Tricentis",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": null,
+      "accessed_date": "2026-12-02",
+      "excerpt": "Talk with a sales expert We love hearing from you. If you have questions or just want more information on our products, our sales team is here to help."
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "feature",
+      "claim": "Tabnine Enterprise supports fully private on-premises or VPC self-hosted deployment and trains its proprietary code models exclusively on permissively licensed open-source code.",
+      "numeric_values": [],
+      "source_url": "https://docs.tabnine.com/main/welcome/readme/tabnine-subscription-plans/enterprise-private-installation",
+      "source_title": "Enterprise (Private Installation) | Tabnine Docs",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": null,
+      "accessed_date": "2026-12-02",
+      "excerpt": "Moreover, with Tabnine Enterprise, developers have the flexibility to run the model on-premises or in a VPC, ensuring full control over their data and infrastructure while leveraging the power of Tabnine to comply with enterprise data security policies."
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "procurement",
+      "claim": "Tabnine SaaS is SOC 2 and GDPR compliant with ephemeral zero-code-storage processing, but its cloud datacenters operate exclusively in US locations (North Virginia and Iowa), requiring Private Installation for EU data residency.",
+      "numeric_values": [],
+      "source_url": "https://docs.tabnine.com/main/welcome/readme/security",
+      "source_title": "Security | Tabnine Docs",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": null,
+      "accessed_date": "2026-12-02",
+      "excerpt": "AWS's main datacenter is located in North Virginia on the east coast, GCP's main datacenter is located in Council Bluffs, Iowa, North America, and Heroku's main datacenter is located in Virginia, United States."
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "pricing",
+      "claim": "Augment Code (Harness) offers flat team pricing at $20/month (Standard) and $100/month (Business) for up to 50 seats with Custom Enterprise pricing, but adds a flat 40% service fee on top of public LLM API list prices for inference.",
+      "numeric_values": [
+        {"label": "augment_standard_flat_price", "value": 20, "unit": "USD/month"},
+        {"label": "augment_business_flat_price", "value": 100, "unit": "USD/month"},
+        {"label": "augment_llm_service_fee", "value": 40, "unit": "percent"}
+      ],
+      "source_url": "https://www.augmentcode.com/pricing",
+      "source_title": "Augment Code Pricing - Standard, Business, and Enterprise Plans | Augment Code",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": null,
+      "accessed_date": "2026-12-02",
+      "excerpt": "LLM : model inference, billed at the provider's public API list price Service fee : a flat 40% fee on LLM usage (no fee on compute)"
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "pricing",
+      "claim": "Sourcegraph Enterprise (including Cody/Deep Search and MCP server) requires a minimum $16,000 annual contract with custom sales quoting, org-wide credit pooling, and single-tenant cloud or self-hosted deployment.",
+      "numeric_values": [
+        {"label": "sourcegraph_enterprise_min_annual_contract", "value": 16000, "unit": "USD/year"}
+      ],
+      "source_url": "https://sourcegraph.com/pricing",
+      "source_title": "Pricing | Sourcegraph",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": null,
+      "accessed_date": "2026-12-02",
+      "excerpt": "Starting at $16K Minimum annual contract. Includes credits for AI features; scales with team size"
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "pricing",
+      "claim": "OpenAI bundles Codex into ChatGPT Business at $20/user/month billed annually ($25 monthly, 2+ users) and offers Custom Contact Sales pricing for ChatGPT Enterprise with SCIM, EKM, Compliance API, and data residency controls.",
+      "numeric_values": [
+        {"label": "chatgpt_business_annual_seat_price", "value": 20, "unit": "USD/user/month"},
+        {"label": "chatgpt_business_monthly_seat_price", "value": 25, "unit": "USD/user/month"}
+      ],
+      "source_url": "https://learn.chatgpt.com/docs/pricing",
+      "source_title": "Pricing | ChatGPT Learn",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": null,
+      "accessed_date": "2026-12-02",
+      "excerpt": "Bring Codex into your startup or growing business. $20 / user / month* Get Business Access ChatGPT and Codex across desktop and mobile apps"
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "pricing",
+      "claim": "OpenAI states that enterprise Codex usage averages approximately $100-$200 per developer per month when accounting for model selection, concurrent instances, automations, and 2x-6x Fast/Ultrafast speed multipliers.",
+      "numeric_values": [
+        {"label": "openai_codex_avg_monthly_spend_low", "value": 100, "unit": "USD/developer/month"},
+        {"label": "openai_codex_avg_monthly_spend_high", "value": 200, "unit": "USD/developer/month"}
+      ],
+      "source_url": "https://help.openai.com/en/articles/11481834-chatgpt-rate-card-business-enterpriseedu-credit-based-pricing",
+      "source_title": "ChatGPT Rate Card (Business, Enterprise/Edu credit-based pricing) | OpenAI Help Center",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": "2026-12-01",
+      "accessed_date": "2026-12-02",
+      "excerpt": "On average, Codex costs approximately $100–$200 per developer per month, though actual costs vary significantly depending on the model used, the number of concurrent instances, automations, and fast mode."
+    }
+  ]
+}

@@ -1,0 +1,430 @@
+{
+  "verdicts": [
+    {
+      "id": "E01",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed HTTP 200 and verbatim excerpt on vanta.com/pricing; Essentials, Plus, Professional, and Enterprise tiers are present and quote-gated behind demo requests. Fresh (accessed 2026-12-01)."
+    },
+    {
+      "id": "E02",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed HTTP 200, verbatim excerpt, and all five pricing figures ($7,200, $9,000, $9,600, $12,000, $5,000) on ycombinator.com/companies/vanta. Fresh (accessed 2026-12-01)."
+    },
+    {
+      "id": "E03",
+      "verification_status": "disputed",
+      "confidence": "low",
+      "verifier_notes": "Freshness: undated (adoption category requires published_date, which is null). Additionally, ycombinator.com/companies/vanta states '16,000+' businesses rather than '20,000+', and Forbes AI 50 / YC adoption metrics are self-reported vendor marketing without independent verification."
+    },
+    {
+      "id": "E04",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed HTTP 200 and verbatim excerpt on vanta.com/startups; 5-to-7-day trial, separate CPA audit, remote MCP server, and CLI for Claude/Cursor/Codex verified on page. Fresh (accessed 2026-12-01)."
+    },
+    {
+      "id": "E05",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed HTTP 200 and verbatim excerpt on vanta.com/products/iso-42001; adaptive scoping, 50% EU AI Act overlap, NIST AI RMF, and OpenAI connector verified on page. Fresh (accessed 2026-12-01)."
+    },
+    {
+      "id": "E06",
+      "verification_status": "disputed",
+      "confidence": "medium",
+      "verifier_notes": "Fresh (2026-10-17, 45d) and verbatim excerpt/figures verified on noru.tech; $20k-$21k Vendr median corroborated via search. Marked disputed due to competitor-blog bias (Noru is a competing GRC vendor), vendr.com/marketplace/vanta returning HTTP 403 (preventing direct verification of the 374-purchase sample size and $7.5K-$57.2K bounds), and material divergence from Vanta's $7.2K-$9K YC entry floor (E02)."
+    },
+    {
+      "id": "E07",
+      "verification_status": "disputed",
+      "confidence": "low",
+      "verifier_notes": "Fresh (2026-07-02, 152d) and verbatim excerpt verified on underdefense.com, a competing cybersecurity/compliance vendor blog. While Year-2 renewal spikes are corroborated by HN practitioners (E35), the specific 30-50% uplift, 5-10% escalator, headcount cliffs, and ~$17,000/yr Trust Center/TPRM add-on figures lack primary Vanta documentation."
+    },
+    {
+      "id": "E08",
+      "verification_status": "verified",
+      "confidence": "medium",
+      "verifier_notes": "Fresh (2026-09-16, 76d) and verbatim excerpt verified on getaiperks.com (HTTP 200). Medium confidence because $2,500 credit is a third-party perk-aggregator offer not publicly specified on vanta.com/startups."
+    },
+    {
+      "id": "E09",
+      "verification_status": "disputed",
+      "confidence": "low",
+      "verifier_notes": "Stale for pricing (published 2026-04-26; 219d > 180d limit as of 2026-12-01) and authored by a competing consultancy / certified Drata partner (secureleap.tech). drata.com/pricing returned HTTP 403, so the $7,500-$15,000 Foundation band lacks primary verification."
+    },
+    {
+      "id": "E10",
+      "verification_status": "disputed",
+      "confidence": "low",
+      "verifier_notes": "Stale for pricing (published 2026-04-26; 219d > 180d limit) and authored by a Drata partner blog (secureleap.tech). While Drata's ~$25,000 Vendr median was corroborated via search ($24,868-$25,000), vendr.com/marketplace/drata returned HTTP 403 and SafeBase $5K-$20K+ pricing lacks primary Drata confirmation."
+    },
+    {
+      "id": "E11",
+      "verification_status": "disputed",
+      "confidence": "low",
+      "verifier_notes": "Stale for pricing (published 2026-05-21; 194d > 180d limit) and authored by direct competitor ComplyJet (complyjet.com). drata.com/pricing returned HTTP 403, leaving additional-framework fees ($1,500-$7,500) and renewal uplifts (10-25% / 40%+) unverified against primary sources."
+    },
+    {
+      "id": "E12",
+      "verification_status": "disputed",
+      "confidence": "medium",
+      "verifier_notes": "Fresh (2026-11-25, 6d) and verbatim excerpt verified on complyjet.com. Drata's ISO 42001/NIST AI RMF listing is corroborated via search, but drata.com/frameworks/iso-42001 returned HTTP 403 and the negative gap claim ('lacks a dedicated AI model/agent discovery inventory') originates from direct competitor ComplyJet without primary verification."
+    },
+    {
+      "id": "E13",
+      "verification_status": "disputed",
+      "confidence": "medium",
+      "verifier_notes": "Fresh (2026-06-17, 167d) and verbatim excerpt verified on competing vendor blog orbiqhq.com. Sprinto's ~$15,000 Vendr median was corroborated via search (vendr.com returned HTTP 403), but the $6,000-$8,000 Starter range diverges from AWS Marketplace ($7,500 + $2,000/framework = $9,500) and sprinto.com/pricing/ is HTTP 403-blocked."
+    },
+    {
+      "id": "E14",
+      "verification_status": "disputed",
+      "confidence": "low",
+      "verifier_notes": "Stale for pricing (published 2026-04-30; 215d > 180d limit) and authored by direct competitor ComplyJet (complyjet.com). The 60%/50%/40% startup discount schedule and 5-10% escalators lack primary verification because sprinto.com/pricing/ returned HTTP 403."
+    },
+    {
+      "id": "E15",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed HTTP 200 and verbatim excerpt on secureframe.com/pricing; $7,500/yr Fundamentals starting price, 100 AI questionnaire cap, 15 Trust Center request cap, and quote-gated Complete/Defense tiers verified on page. Fresh (accessed 2026-12-01)."
+    },
+    {
+      "id": "E16",
+      "verification_status": "disputed",
+      "confidence": "medium",
+      "verifier_notes": "Fresh (2026-10-17, 45d) and verbatim excerpt verified on competing vendor blog noru.tech; $20,000 Vendr median corroborated via search. Marked disputed because vendr.com/marketplace/secureframe returned HTTP 403 (leaving $7,733-$32,575 bounds unverified directly), source is a competitor blog, and $20K median materially diverges from Secureframe's $7,500/yr Fundamentals floor (E15)."
+    },
+    {
+      "id": "E17",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed HTTP 200 and verbatim excerpt on secureframe.com/frameworks/iso-42001; AI Impact Assessment templates, Annex A controls, Comply AI, and 200+ integrations verified on page. Fresh (accessed 2026-12-01)."
+    },
+    {
+      "id": "E18",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed HTTP 200 and verbatim excerpt on thoropass.com/pricing/; Laika Compliance LLC dba Thoropass Assurance, MCP server, and CREST pentesting verified on page. Note: procurement category specifies published_date (null on evergreen official page; accessed 2026-12-01)."
+    },
+    {
+      "id": "E19",
+      "verification_status": "disputed",
+      "confidence": "medium",
+      "verifier_notes": "Fresh (2026-10-13, 49d) and verbatim excerpt verified on complianceofficer.ai (vendor-affiliated blog). Logged conflict: AWS Marketplace bundled rate ($14,500/yr) diverges sharply from Vendr median ($25,964/yr cited vs. $26,927/yr in fresh search; vendr.com HTTP 403), and MSA uncapped-renewal analysis is secondary without a direct primary MSA citation."
+    },
+    {
+      "id": "E20",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed HTTP 200 and verbatim excerpt on thoropass.com/frameworks/iso-42001/; Stage 1/2 ISO 42001 certification audits by Thoropass Certification LLC verified on page. Fresh (accessed 2026-12-01)."
+    },
+    {
+      "id": "E21",
+      "verification_status": "disputed",
+      "confidence": "low",
+      "verifier_notes": "Fresh (accessed 2026-12-01) and marketing claims (Startup/Midmarket/Enterprise, browser/computer-use screenshot agents, AI SAST, <5m Slack, 1,500+ customers) confirmed on delve.co/; however, Delve's automated-compliance efficacy claims are materially contradicted by the March 2026 leaked-report investigation (E51, TechCrunch)."
+    },
+    {
+      "id": "E22",
+      "verification_status": "disputed",
+      "confidence": "low",
+      "verifier_notes": "Fresh (accessed 2026-12-01) and verbatim excerpt confirmed on delve.co/product/framework/iso-42001, but claims that Delve AI agents let startups pass audits faster with 'security that lasts' are materially disputed by the March 2026 audit leak (E51) and subsequent customer migrations (E52)."
+    },
+    {
+      "id": "E23",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed HTTP 200 and verbatim excerpt on artificiallawyer.com; $32M Series A, Insight Partners lead, $300M valuation, and Loveable reference verified. Fresh within 548-day funding window (2025-07-28; 491d)."
+    },
+    {
+      "id": "E24",
+      "verification_status": "disputed",
+      "confidence": "low",
+      "verifier_notes": "Stale for pricing (published 2026-05-21; 194d > 180d limit) and authored by direct competitor ComplyJet (complyjet.com). delve.co/pricing returns 404, leaving the $12,000 AWS Foundation rate and ~$22,000 TCO estimate unverified against primary sources."
+    },
+    {
+      "id": "E25",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed HTTP 200 and verbatim excerpt on oneleet.com/; flat-fee positioning bundling human pentests, code scanning, MDM, and vCISO verified on page. Note: procurement category specifies published_date (null on evergreen official homepage; accessed 2026-12-01)."
+    },
+    {
+      "id": "E26",
+      "verification_status": "verified",
+      "confidence": "medium",
+      "verifier_notes": "Confirmed HTTP 200 and verbatim excerpt on oneleet.com/frameworks/iso-42001 (fresh, accessed 2026-12-01). Citation-precision note: MCP server and AI-stack integrations (Cursor, Databricks, Deepgram, Mem0, OpenRouter, n8n, Qdrant Cloud) are confirmed on docs.oneleet.com rather than the cited URL."
+    },
+    {
+      "id": "E27",
+      "verification_status": "disputed",
+      "confidence": "low",
+      "verifier_notes": "Stale for pricing (published 2026-04-30; 215d > 180d limit) and authored by direct competitor ComplyJet (complyjet.com). Oneleet gates pricing behind a scoping form, so $15K-$50K/yr ranges and sequential-framework execution lack primary vendor confirmation."
+    },
+    {
+      "id": "E28",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed HTTP 200 and verbatim excerpt on github.com/trycompai/comp; AGPLv3 Community Edition, 2.2k stars, and separate Comp AI Cloud codebase verified on GitHub. Fresh (accessed 2026-12-01)."
+    },
+    {
+      "id": "E29",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed HTTP 200 and verbatim excerpt on trycomp.ai/pricing; 20-minute scoping call, ISO 42001, and $34M Series A announcement verified on page. Fresh (accessed 2026-12-01)."
+    },
+    {
+      "id": "E30",
+      "verification_status": "disputed",
+      "confidence": "low",
+      "verifier_notes": "Fresh (2026-11-25, 6d) and verbatim excerpt verified on direct competitor blog complyjet.com, which itself highlights contradictory unverified estimates ($199/mo to $20K-$80K/yr vs. $5K-$10K/yr on a Comp AI hub page) while trycomp.ai/pricing is quote-gated."
+    },
+    {
+      "id": "E31",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed HTTP 200 and verbatim excerpt on github.com/getprobo/probo; MIT license, 1.6k stars, 270+ MCP tools, prb CLI, GraphQL API, and n8n node verified on GitHub. Fresh (accessed 2026-12-01)."
+    },
+    {
+      "id": "E32",
+      "verification_status": "verified",
+      "confidence": "medium",
+      "verifier_notes": "Confirmed HTTP 200 and verbatim excerpt on probo.com/hub/probo-vs-vanta ($10,000/yr starting price and free MIT self-hosting verified). Citation-precision note: 'AI system registry' and ISO 42001 matrix details are verified on probo.com/pricing rather than the cited comparison page. Fresh (accessed 2026-12-01)."
+    },
+    {
+      "id": "E33",
+      "verification_status": "verified",
+      "confidence": "medium",
+      "verifier_notes": "Confirmed HTTP 200, verbatim excerpt, and pentest/TCO figures on probo.com/blog/2025-03-04-what-is-soc2-cost (2026-11-02; fresh). Medium confidence because this is vendor marketing advocating Probo's ~$5K pass-through Type 2 audit model, which conflicts with HN practitioner accounts of a ~$15K standalone auditor floor (E41-E43)."
+    },
+    {
+      "id": "E34",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed HTTP 200 and verbatim excerpt on complyjet.com/pricing; $7,999/$9,999 Core and $9,999/$11,999 Plus rates (3-yr vs 1-yr, up to 50 employees, 1 AICPA/IAS external audit included) verified in live page HTML. Fresh (accessed 2026-12-01)."
+    },
+    {
+      "id": "E35",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed verbatim and date-matched (2026-03-21, fresh <365d) via official HN Firebase API (item 47462896, by lowkey_); web URL returned HTTP 419 to scripted urllib."
+    },
+    {
+      "id": "E36",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed verbatim and date-matched (2026-05-15, fresh <365d) via official HN Firebase API (item 48150981, by tptacek); web URL returned HTTP 419 to scripted urllib."
+    },
+    {
+      "id": "E37",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed verbatim and date-matched (2026-05-15, fresh <365d) via official HN Firebase API (item 48153448, by tptacek); web URL returned HTTP 419 to scripted urllib."
+    },
+    {
+      "id": "E38",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed verbatim and date-matched (2026-03-22, fresh <365d) via official HN Firebase API (item 47474244, by feydaykyn); web URL returned HTTP 419 to scripted urllib."
+    },
+    {
+      "id": "E39",
+      "verification_status": "disputed",
+      "confidence": "low",
+      "verifier_notes": "Verified verbatim and date-matched (2025-12-18, 348d < 365d) via official HN Firebase API (item 46310494, by mlitwiniuk); however, the full comment is a vendor pitch for competing product Humadroid ('Humadroid starts by understanding your company...'), introducing undisclosed commercial bias."
+    },
+    {
+      "id": "E40",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed verbatim and date-matched (2026-05-15, fresh <365d) via official HN Firebase API (item 48146427, by crote); web URL returned HTTP 419 to scripted urllib."
+    },
+    {
+      "id": "E41",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed verbatim and date-matched (2026-05-19, fresh <365d) via official HN Firebase API (item 48189119, by saluki); web URL returned HTTP 419 to scripted urllib."
+    },
+    {
+      "id": "E42",
+      "verification_status": "verified",
+      "confidence": "medium",
+      "verifier_notes": "Confirmed verbatim and date-matched (2025-12-18, 348d < 365d) via official HN Firebase API (item 46310901, by mlitwiniuk). Medium confidence because the same commenter pitched Humadroid earlier in the thread (E39), though the $15k auditor floor aligns with E41 and E43."
+    },
+    {
+      "id": "E43",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed verbatim and date-matched (2026-05-15, fresh <365d) via official HN Firebase API (item 48150894, by likesHumidity); web URL returned HTTP 419 to scripted urllib."
+    },
+    {
+      "id": "E44",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed verbatim and date-matched (2025-12-18, 348d < 548d) via official HN Firebase API (item 46310803, by 946789987649); web URL returned HTTP 419 to scripted urllib."
+    },
+    {
+      "id": "E45",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed verbatim and date-matched (2026-05-15, fresh <548d) via official HN Firebase API (item 48153191, by Nelkins); web URL returned HTTP 419 to scripted urllib."
+    },
+    {
+      "id": "E46",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed verbatim and date-matched (2026-05-15, fresh <548d) via official HN Firebase API (item 48150833, by lukaszkorecki); web URL returned HTTP 419 to scripted urllib."
+    },
+    {
+      "id": "E47",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed verbatim and date-matched (2026-05-15, fresh <548d) via official HN Firebase API (item 48152101, by lukaszkorecki; same author as E46); web URL returned HTTP 419 to scripted urllib."
+    },
+    {
+      "id": "E48",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed verbatim and date-matched (2026-05-16, fresh <548d) via official HN Firebase API (item 48155797, by hughw); web URL returned HTTP 419 to scripted urllib."
+    },
+    {
+      "id": "E49",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed verbatim and date-matched (2026-03-20, fresh <548d) via official HN Firebase API (item 47461576, by sebmellen); web URL returned HTTP 419 to scripted urllib."
+    },
+    {
+      "id": "E50",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed verbatim and date-matched (2026-03-22, fresh <548d) via official HN Firebase API (item 47482141, by Othan); web URL returned HTTP 419 to scripted urllib."
+    },
+    {
+      "id": "E51",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed verbatim and date-matched (2026-03-22, fresh <365d) via official HN Firebase API (item 47481743, by fadijob) and corroborated by TechCrunch's 2026-03-22 reporting on the DeepDelver leak."
+    },
+    {
+      "id": "E52",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed verbatim and date-matched (2026-04-02, fresh <548d) via official HN Firebase API (item 47611415, by nope1000); web URL returned HTTP 419 to scripted urllib."
+    },
+    {
+      "id": "E53",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed verbatim and date-matched (2026-03-21, fresh <365d) via official HN Firebase API (item 47467018, by 0xcady); web URL returned HTTP 419 to scripted urllib."
+    },
+    {
+      "id": "E54",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed verbatim and date-matched (2026-08-04, fresh <548d) via official HN Firebase API (item 49171166, by yylyyl); web URL returned HTTP 419 to scripted urllib."
+    },
+    {
+      "id": "E55",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed HTTP 200 and verbatim excerpt on github.com/trycompai/comp/issues/3613 (2026-11-10, fresh <365d); missing ISO 27001:2022 clauses 6.2/6.3 and 119 requirements count verified."
+    },
+    {
+      "id": "E56",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed HTTP 200 and verbatim excerpt on github.com/trycompai/comp/issues/3556 (2026-08-16, fresh <365d); Go CLI / GitHub Actions misclassification confirmed."
+    },
+    {
+      "id": "E57",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed HTTP 200 and verbatim excerpt on github.com/getprobo/probo/issues/2287 (2026-11-10, fresh <365d); 30s WriteTimeout and 502 error on MCP updateDocument confirmed."
+    },
+    {
+      "id": "E58",
+      "verification_status": "verified",
+      "confidence": "medium",
+      "verifier_notes": "Confirmed HTTP 200 and verbatim excerpt on dev.to (2026-05-28, fresh <548d). Medium confidence as single-author developer blog commentary."
+    }
+  ],
+  "conflicts": [
+    {
+      "topic": "Vanta <50-person entry pricing vs. real-world median and Year-2 renewals",
+      "claim_ids": ["E02", "E06", "E07", "E35"],
+      "explanation": "Vanta's YC Year-1 schedule starts at $7,200-$9,000/yr (E02), whereas Vendr procurement data shows a $20,000/yr median across all buyers (E06) and both vendor-blog analyses and founder reports document sharp Year-2 renewal spikes and strict auto-renewal enforcement (E07, E35)."
+    },
+    {
+      "topic": "Drata and Secureframe startup entry floors vs. Vendr contract medians",
+      "claim_ids": ["E09", "E10", "E15", "E16"],
+      "explanation": "Entry tiers are estimated or published at $7,500-$15,000/yr (E09, E15), whereas Vendr medians reach $25,000/yr for Drata (E10) and $20,000/yr for Secureframe (E16) once additional frameworks, questionnaire caps, and unbundled SafeBase/TPRM SKUs attach."
+    },
+    {
+      "topic": "Thoropass AWS Marketplace bundle vs. Vendr median contract value",
+      "claim_ids": ["E19", "E48"],
+      "explanation": "Thoropass lists its platform + SOC 2 audit at $14,500/yr combined on AWS Marketplace (E19) and a small-team practitioner reported an affordable deal (E48), yet Vendr records a $25,964/yr median ($26,927/yr in current search) alongside uncapped MSA renewal clauses (E19)."
+    },
+    {
+      "topic": "Delve AI-agent compliance claims vs. leaked audit report scandal and customer churn",
+      "claim_ids": ["E21", "E22", "E51", "E52", "E58"],
+      "explanation": "Delve's official pages claim AI agents automate evidence collection and accelerate lasting compliance (E21, E22), directly contradicted by the March 2026 leak showing 487/494 reports sharing one auditor license and 220+ identical 'No exceptions noted' lines (E51), LiteLLM migrating to Vanta (E52), and heightened buyer skepticism (E58)."
+    },
+    {
+      "topic": "Standalone CPA audit floor: Probo $5,000 pass-through vs. practitioner ~$15,000 floor",
+      "claim_ids": ["E33", "E41", "E42", "E43"],
+      "explanation": "Probo budgets ~$5,000 for a <15-person SOC 2 Type 2 audit passed through at cost (E33), whereas HN practitioners report ~$15,000 local firm fees (E41, E42) and state that historical $5,000-$6,000 standalone auditors have largely been absorbed by bundled providers (E43)."
+    },
+    {
+      "topic": "Comp AI Cloud pricing estimates",
+      "claim_ids": ["E29", "E30"],
+      "explanation": "Comp AI Cloud gates pricing behind a 20-minute scoping call (E29), while competitor ComplyJet reports conflicting unverified bands ranging from $199/mo to $20,000-$80,000/yr vs. a $5,000-$10,000 figure on Comp AI's own hub page (E30)."
+    },
+    {
+      "topic": "Vanta developer/AI workflow parity vs. practitioner integration & bloat complaints",
+      "claim_ids": ["E04", "E05", "E36", "E38", "E46", "E47"],
+      "explanation": "Vanta ships an MCP server, CLI for Claude/Cursor/Codex, and ISO 42001/OpenAI automation (E04, E05) and satisfied teams report 3-week AWS/Terraform setups (E46, E47), while other practitioners report GitHub RBAC blind spots, brittle policy automations, and unnecessary Type II control lock-in (E36, E38)."
+    }
+  ],
+  "evidence_gaps": [
+    {
+      "topic": "Primary Drata and Sprinto pricing and ISO 42001 documentation",
+      "queries_attempted": [
+        "Drata pricing startup tier YC AI governance ISO 42001",
+        "Sprinto Secureframe Thoropass pricing startup AI compliance ISO 42001",
+        "Vanta Drata Sprinto AI startup compliance pricing discount MCP server 2025 2026"
+      ],
+      "recommended_manual_check": "Inspect drata.com/pricing, drata.com/frameworks/iso-42001, sprinto.com/pricing/, and sprinto.com/blog/iso-42001-for-startups/ in an authenticated browser session (all returned HTTP 403 anti-bot blocks via curl/Python)."
+    },
+    {
+      "topic": "Direct Vendr procurement sample sizes, percentile bounds, and renewal benchmarks",
+      "queries_attempted": [
+        "site:vendr.com \"Vanta\" OR \"Drata\" OR \"Sprinto\" OR \"Secureframe\" OR \"Thoropass\" pricing median"
+      ],
+      "recommended_manual_check": "View vendr.com/marketplace/{vanta,drata,secureframe,sprinto,thoropass} directly in a browser (all returned HTTP 403) to verify sample counts and min/max ranges cited by competitor blogs."
+    },
+    {
+      "topic": "Reddit practitioner discussions on compliance automation pricing and AI startups",
+      "queries_attempted": [
+        "site:reddit.com Vanta Drata Sprinto startup SOC 2 pricing renewal"
+      ],
+      "recommended_manual_check": "Browse r/startups, r/cybersecurity, and r/devops in an interactive browser (HTTP 403 anti-bot challenge blocked automated fetching)."
+    },
+    {
+      "topic": "Non-promotional Year-2 renewal schedules and private quotes for Oneleet, Delve, and Comp AI Cloud",
+      "queries_attempted": [
+        "Vanta AI Agent OR \"Vanta MCP\" OR \"Drata\" AI startup program pricing 2026",
+        "\"Probo\" compliance OR \"Oneleet\" OR \"ComplyJet\" downsides criticism \"Vanta\" comparison 2026"
+      ],
+      "recommended_manual_check": "Submit scoped startup profiles (<20 and 25-50 FTEs) to Vanta, Drata, Oneleet, Delve, and Comp AI Cloud and request Year-1 vs. Year-2 MSA renewal cap language."
+    },
+    {
+      "topic": "First-hand <50-person AI startup ISO 42001 audit experiences and Vanta Nov 2026 AI Governance depth",
+      "queries_attempted": [
+        "\"VantaCon 2026\" OR \"Vanta MCP\" OR \"Vanta\" \"AI Governance\" 2026"
+      ],
+      "recommended_manual_check": "Interview 3-5 <50-person AI founders who recently completed ISO 42001 or SOC 2 on Vanta (including Nov 2026 Trust Graph / MCP inventorying), Oneleet, or Probo to test whether runtime LLM/vector-DB evidence collection works without manual scripts."
+    }
+  ],
+  "retry_requests": []
+}

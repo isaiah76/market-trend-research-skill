@@ -1,0 +1,113 @@
+{
+  "scope": "US + EU Enterprise AI Coding Assistants",
+  "currency": "USD",
+  "inputs": {
+    "population": {
+      "label": "US + EU enterprise software developers (250+/500+ employee orgs)",
+      "low": 2600000.0,
+      "base": 3400000.0,
+      "high": 4500000.0,
+      "unit": "developers",
+      "source_ref": "E62",
+      "rationale": "Anchored on US Dept. of Labor O*NET/BLS 1,717,800 Software Developers (SOC 15-1252.00, 2025) and Eurostat 10,450,000 EU ICT specialists (2025, where ~35-45% are software developers/analysts = ~3.66M-4.70M), yielding ~5.38M-7.10M total professional software developers across US+EU, then filtered to ~48%-64% employed in enterprise organizations (250+/500+ employees). Distinct from total GitHub platform accounts (38.3M US; 6.30M Germany; 4.75M France per Octoverse 2026), which include students, hobbyists, and non-enterprise accounts."
+    },
+    "sam_share": {
+      "label": "Enterprise developer share with approved/standardized AI coding tooling",
+      "low": 0.32,
+      "base": 0.52,
+      "high": 0.68,
+      "unit": "share",
+      "source_ref": "E70",
+      "rationale": "Grounded in Stack Overflow Developer Survey 2026 showing 51.4% of organizations have standardized on one (18.6%) or a few (32.8%) approved AI tools/models, bracketed on the low end by Eurostat 2025 large EU enterprise (250+ employees) code/language-generation AI adoption (31.68%) and on the high end by EU Information & Communication sector AI adoption (62.52%) and Gartner's trajectory toward >70% enterprise engineer reliance by 2028."
+    },
+    "som_share_of_sam": {
+      "label": "Realistic 3-year obtainable share of US + EU enterprise SAM",
+      "low": 0.02,
+      "base": 0.05,
+      "high": 0.08,
+      "unit": "share",
+      "source_ref": "assumption",
+      "rationale": "Sensitivity band for a compliant enterprise challenger competing against entrenched incumbents (GitHub Copilot at 58.7% past-year developer usage across ~140k paying orgs; Claude Code at 65.5%; Cursor/Grok Build at >$4B annualized run-rate), capturing regulated EU/US enterprises seeking predictable billing and EU AI Act / zero-storage guarantees."
+    },
+    "annual_arpu": {
+      "label": "Annualized enterprise seat plus metered agentic AI credits spend",
+      "low": 228.0,
+      "base": 468.0,
+      "high": 960.0,
+      "unit": "USD/seat/year",
+      "source_ref": "E83",
+      "rationale": "Low equals GitHub Copilot Business list price ($19/seat/month x 12 = $228/year); Base equals GitHub Copilot Enterprise list price ($39/seat/month x 12 = $468/year, including 3,900 monthly AI credits); High ($80/seat/month x 12 = $960/year) models heavy agentic workflow credit overages (anchored near Copilot Max $100/mo individual ceiling) plus GitHub's 10% US/EU data-residency AI credit surcharge."
+    }
+  },
+  "scenarios": {
+    "low": {
+      "population": 2600000.0,
+      "annual_arpu": 228.0,
+      "sam_share": 0.32,
+      "som_share_of_sam": 0.02,
+      "tam": 592800000.0,
+      "sam": 189696000.0,
+      "som": 3793920.0,
+      "som_pct_of_tam": 0.64
+    },
+    "base": {
+      "population": 3400000.0,
+      "annual_arpu": 468.0,
+      "sam_share": 0.52,
+      "som_share_of_sam": 0.05,
+      "tam": 1591200000.0,
+      "sam": 827424000.0,
+      "som": 41371200.0,
+      "som_pct_of_tam": 2.6
+    },
+    "high": {
+      "population": 4500000.0,
+      "annual_arpu": 960.0,
+      "sam_share": 0.68,
+      "som_share_of_sam": 0.08,
+      "tam": 4320000000.0,
+      "sam": 2937600000.0,
+      "som": 235008000.0,
+      "som_pct_of_tam": 5.44
+    }
+  },
+  "assumptions_used": [
+    {
+      "parameter": "som_share_of_sam",
+      "label": "Realistic 3-year obtainable share of US + EU enterprise SAM",
+      "low": 0.02,
+      "base": 0.05,
+      "high": 0.08,
+      "unit": "share",
+      "source_ref": "assumption",
+      "rationale": "Sensitivity band for a compliant enterprise challenger competing against entrenched incumbents (GitHub Copilot at 58.7% past-year developer usage across ~140k paying orgs; Claude Code at 65.5%; Cursor/Grok Build at >$4B annualized run-rate), capturing regulated EU/US enterprises seeking predictable billing and EU AI Act / zero-storage guarantees."
+    }
+  ],
+  "evidence_refs_used": [
+    "E62",
+    "E70",
+    "E83",
+    "E84"
+  ],
+  "top_down_comparisons": [
+    {
+      "label": "Cursor (Anysphere) Global Enterprise B2B Annualized Revenue (June 2026)",
+      "value": 2600000000.0,
+      "year": 2026,
+      "source_ref": "E84",
+      "scope_notes": "Single-vendor global enterprise B2B annualized run-rate (~75% of >$4B total annualized revenue as of early June 2026, per Dealroom); global scope broader than US+EU.",
+      "ratio_to_base_tam": 1.63,
+      "ratio_to_base_sam": 3.14
+    },
+    {
+      "label": "Cursor (Anysphere) Total Global Annualized Revenue (June 2026)",
+      "value": 4000000000.0,
+      "year": 2026,
+      "source_ref": "E84",
+      "scope_notes": "Single-vendor global annualized revenue across individual and enterprise tiers as of early June 2026 (Dealroom), corroborated by SpaceX Q3 2026 filing booking $608M Cursor revenue from Aug 14 to Sep 30, 2026.",
+      "ratio_to_base_tam": 2.51,
+      "ratio_to_base_sam": 4.83
+    }
+  ],
+  "markdown_table": "| Scenario | Population | Annual ARPU | SAM Share | SOM Share (of SAM) | TAM | SAM | SOM | SOM % of TAM | Attribution |\n|---|---|---|---|---|---|---|---|---|---|\n| Low | 2.60M | $228 | 32.0% | 2.0% | $592.8M | $189.7M | $3.8M | 0.64% | [sizing.json] |\n| Base | 3.40M | $468 | 52.0% | 5.0% | $1.59B | $827.4M | $41.4M | 2.60% | [sizing.json] |\n| High | 4.50M | $960 | 68.0% | 8.0% | $4.32B | $2.94B | $235.0M | 5.44% | [sizing.json] |"
+}

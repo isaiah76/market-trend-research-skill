@@ -1,0 +1,6 @@
+STATUS: PASS
+Compiled report: examples/02-dev-observability-pricing/report.md
+Unique citations: 70 (verified=61, disputed=9)
+Excerpt checks: matched=69, unconfirmed=1 (network_mode=online)
+Recency (cited): current=47, recent=15, historical=6, undated=2
+Note: Automated gate confirms claim-to-source traceability, placeholder compilation, and numeric attribution; live human spot-checks establish ground truth.

@@ -1,0 +1,44 @@
+{
+  "Doc-1": {
+    "run_id": "arm1-run2",
+    "arm": "Arm 1 (Plain Prompt)",
+    "source_path": "evals/m0-benchmark-1/arm1-run2/report.md",
+    "word_count_raw": "3486",
+    "word_count_normalized": "3164"
+  },
+  "Doc-2": {
+    "run_id": "arm2-run1",
+    "arm": "Arm 2 (Structured Single-Agent)",
+    "source_path": "evals/m0-benchmark-1/arm2-run1/report.md",
+    "word_count_raw": "2665",
+    "word_count_normalized": "2894"
+  },
+  "Doc-3": {
+    "run_id": "arm3-run2",
+    "arm": "Arm 3 (market-research Multi-Agent)",
+    "source_path": "evals/m0-benchmark-1/arm3-run2/report.md",
+    "word_count_raw": "4383",
+    "word_count_normalized": "2684"
+  },
+  "Doc-4": {
+    "run_id": "arm3-run1",
+    "arm": "Arm 3 (market-research Multi-Agent)",
+    "source_path": "evals/m0-benchmark-1/arm3-run1/report.md",
+    "word_count_raw": "4272",
+    "word_count_normalized": "2566"
+  },
+  "Doc-5": {
+    "run_id": "arm2-run2",
+    "arm": "Arm 2 (Structured Single-Agent)",
+    "source_path": "evals/m0-benchmark-1/arm2-run2/report.md",
+    "word_count_raw": "2181",
+    "word_count_normalized": "2432"
+  },
+  "Doc-6": {
+    "run_id": "arm1-run1",
+    "arm": "Arm 1 (Plain Prompt)",
+    "source_path": "evals/m0-benchmark-1/arm1-run1/report.md",
+    "word_count_raw": "2682",
+    "word_count_normalized": "2861"
+  }
+}

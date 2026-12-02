@@ -1,0 +1,263 @@
+"""Unit tests for skills/market-research/scripts/check_citations.py (strictly offline/local)."""
+
+from __future__ import annotations
+
+from datetime import date
+from http.server import BaseHTTPRequestHandler, HTTPServer
+import json
+from pathlib import Path
+import socket
+import sys
+import threading
+import unittest
+from unittest import mock
+import urllib.error
+
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+SKILL_DIR = REPO_ROOT / "skills" / "market-research"
+SCRIPTS_DIR = SKILL_DIR / "scripts"
+DENYLIST_PATH = SKILL_DIR / "assets" / "source-denylist.json"
+sys.path.insert(0, str(SCRIPTS_DIR))
+
+import check_citations  # noqa: E402
+
+
+class _MockSiteHandler(BaseHTTPRequestHandler):
+    def do_GET(self) -> None:  # noqa: N802
+        if self.path == "/pricing":
+            body = (
+                "<html><head><title>Pricing</title><style>.hidden{display:none}</style></head>"
+                "<body><h1>Infrastructure Monitoring Plans</h1>"
+                "<p>Pro\u2014Starting at \u201c$15 per host\u201d, per month billed annually, "
+                "or $18 on-demand for standard containers and cloud workloads.</p>"
+                "<script>const x = 'ignored script text';</script></body></html>"
+            ).encode("utf-8")
+            self.send_response(200)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.end_headers()
+            self.wfile.write(body)
+        elif self.path == "/spa":
+            body = b"<html><body><div id='root'></div><script>app()</script></body></html>"
+            self.send_response(200)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.end_headers()
+            self.wfile.write(body)
+        elif self.path == "/blocked":
+            self.send_response(403)
+            self.end_headers()
+            self.wfile.write(b"Forbidden")
+        else:
+            self.send_response(404)
+            self.end_headers()
+            self.wfile.write(b"Not Found")
+
+    def log_message(self, format: str, *args: object) -> None:
+        return
+
+
+def _claim_template(**overrides: object) -> dict:
+    base = {
+        "id": "E01",
+        "role": "competitor-pricing",
+        "category": "pricing",
+        "claim": "Pro costs $15/host/month.",
+        "numeric_values": [],
+        "source_url": "https://vendor.example.com/pricing",
+        "source_title": "Vendor Pricing",
+        "source_domain": "vendor.example.com",
+        "source_type": "official",
+        "source_tier": 1,
+        "published_date": None,
+        "accessed_date": "2026-12-01",
+        "excerpt": 'Pro - Starting at "$15 per host", per month billed annually.',
+        "freshness_basis": None,
+        "freshness_status": "unchecked",
+        "http_status": None,
+        "excerpt_match": "unconfirmed",
+        "denylist_hit": False,
+        "laundered_source_hit": False,
+        "verification_status": "pending",
+        "confidence": "medium",
+        "verifier_notes": "",
+    }
+    base.update(overrides)
+    return base
+
+
+class TestCheckCitations(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.denylist = json.loads(DENYLIST_PATH.read_text(encoding="utf-8"))
+
+    def test_denylist_laundering_and_3tier_split_dates_offline(self) -> None:
+        ledger = {
+            "run_id": "test",
+            "mode": "deep",
+            "claims": [
+                _claim_template(
+                    id="E01",
+                    category="pricing",
+                    source_type="official",
+                    published_date="2024-01-01",
+                    accessed_date="2026-11-25",  # 6 days -> current
+                ),
+                _claim_template(
+                    id="E02",
+                    category="customer_pain",
+                    source_type="community",
+                    source_domain="news.ycombinator.com",
+                    published_date="2026-10-15",  # 47 days -> recent
+                    accessed_date="2026-12-01",
+                ),
+                _claim_template(
+                    id="E03",
+                    category="pricing",
+                    source_type="blog",
+                    source_domain="someblog.example.com",
+                    published_date="2026-03-01",  # >90 days -> historical
+                    accessed_date="2026-12-01",
+                ),
+                _claim_template(
+                    id="E04",
+                    category="market_size",
+                    source_type="analyst",
+                    source_domain="reports.mordorintelligence.com",  # subdomain hit
+                    published_date="2026-11-20",
+                    excerpt="Market is $5B.",
+                ),
+                _claim_template(
+                    id="E05",
+                    category="market_size",
+                    source_type="press",
+                    source_domain="technews.example.com",
+                    claim="Market size estimated at $4.2B.",
+                    excerpt="According to Grand View Research, the market will reach $4.2B.",
+                    published_date=None,  # undated
+                ),
+            ],
+        }
+
+        out = check_citations.check_ledger(
+            ledger,
+            self.denylist,
+            offline=True,
+            as_of=date(2026, 12, 1),
+        )
+        self.assertEqual(out["network_check_mode"], "offline")
+        c = {item["id"]: item for item in out["claims"]}
+
+        self.assertEqual((c["E01"]["freshness_basis"], c["E01"]["freshness_status"]), ("accessed_date", "current"))
+        self.assertEqual((c["E02"]["freshness_basis"], c["E02"]["freshness_status"]), ("published_date", "recent"))
+        self.assertEqual((c["E03"]["freshness_basis"], c["E03"]["freshness_status"]), ("published_date", "historical"))
+        self.assertEqual(c["E05"]["freshness_status"], "undated")
+
+        self.assertTrue(c["E04"]["denylist_hit"])
+        self.assertEqual(c["E04"]["source_tier"], "blocked")
+        self.assertEqual(c["E04"]["verification_status"], "rejected")
+
+        self.assertTrue(c["E05"]["laundered_source_hit"])
+        self.assertEqual(c["E05"]["verification_status"], "rejected")
+
+        self.assertEqual(out["summary"]["freshness_current"], 2)  # E01 + E04
+        self.assertEqual(out["summary"]["freshness_recent"], 1)   # E02
+        self.assertEqual(out["summary"]["freshness_historical"], 1)  # E03
+        self.assertEqual(out["summary"]["freshness_undated"], 1)  # E05
+        self.assertFalse(out["summary"]["recency_warning"])  # 3/4 = 75% >= 50% and current > 0
+
+    def test_recency_warning_triggers_when_no_current_claims(self) -> None:
+        ledger = {
+            "run_id": "stale-test",
+            "mode": "deep",
+            "claims": [
+                _claim_template(id="E01", accessed_date="2026-10-15"),  # 47d -> recent only
+                _claim_template(
+                    id="E02",
+                    category="customer_pain",
+                    source_type="community",
+                    published_date="2025-12-01",  # historical
+                    accessed_date="2026-12-01",
+                ),
+            ],
+        }
+        out = check_citations.check_ledger(ledger, self.denylist, offline=True, as_of=date(2026, 12, 1))
+        self.assertTrue(out["summary"]["recency_warning"])
+
+    def test_local_http_excerpt_matching_and_status_codes(self) -> None:
+        server = HTTPServer(("127.0.0.1", 0), _MockSiteHandler)
+        port = server.server_address[1]
+        thread = threading.Thread(target=server.serve_forever, daemon=True)
+        thread.start()
+        try:
+            base = f"http://127.0.0.1:{port}"
+            ledger = {
+                "run_id": "http-test",
+                "mode": "deep",
+                "claims": [
+                    _claim_template(
+                        id="E01",
+                        source_url=f"{base}/pricing",
+                        excerpt='Pro-Starting at "$15 per host", per month billed annually',
+                    ),
+                    _claim_template(
+                        id="E02",
+                        source_url=f"{base}/pricing",
+                        excerpt="Completely fabricated quote that is not on the page.",
+                    ),
+                    _claim_template(
+                        id="E03",
+                        source_url=f"{base}/spa",
+                        excerpt="Anything",
+                    ),
+                    _claim_template(
+                        id="E04",
+                        source_url=f"{base}/blocked",
+                        excerpt="Anything",
+                    ),
+                    _claim_template(
+                        id="E05",
+                        source_url=f"{base}/missing",
+                        excerpt="Anything",
+                    ),
+                ],
+            }
+            out = check_citations.check_ledger(ledger, self.denylist, offline=False, as_of=date(2026, 12, 1))
+            self.assertEqual(out["network_check_mode"], "online")
+            c = {item["id"]: item for item in out["claims"]}
+            self.assertEqual((c["E01"]["http_status"], c["E01"]["excerpt_match"]), (200, "matched"))
+            self.assertEqual((c["E02"]["http_status"], c["E02"]["excerpt_match"]), (200, "not_found"))
+            self.assertEqual((c["E03"]["http_status"], c["E03"]["excerpt_match"]), (200, "unconfirmed"))
+            self.assertEqual((c["E04"]["http_status"], c["E04"]["excerpt_match"]), (403, "unconfirmed"))
+            self.assertEqual((c["E05"]["http_status"], c["E05"]["excerpt_match"]), (404, "not_found"))
+        finally:
+            server.shutdown()
+            server.server_close()
+
+    def test_sandbox_network_blocked_triggers_offline_fallback(self) -> None:
+        ledger = {
+            "run_id": "sandbox-test",
+            "mode": "deep",
+            "claims": [
+                _claim_template(id="E01", source_url="https://example.com/a"),
+                _claim_template(
+                    id="E02",
+                    category="market_size",
+                    source_type="press",
+                    source_domain="grandviewresearch.com",
+                    published_date="2026-11-25",
+                    source_url="https://grandviewresearch.com/x",
+                ),
+            ],
+        }
+        blocked_err = urllib.error.URLError(socket.gaierror(-3, "Temporary failure in name resolution"))
+        with mock.patch("check_citations.urllib.request.urlopen", side_effect=blocked_err):
+            out = check_citations.check_ledger(ledger, self.denylist, offline=False, as_of=date(2026, 12, 1))
+
+        self.assertEqual(out["network_check_mode"], "offline_fallback")
+        self.assertEqual(out["claims"][0]["excerpt_match"], "unconfirmed")
+        self.assertTrue(out["claims"][1]["denylist_hit"])
+        self.assertEqual(out["claims"][1]["verification_status"], "rejected")
+
+
+if __name__ == "__main__":
+    unittest.main()

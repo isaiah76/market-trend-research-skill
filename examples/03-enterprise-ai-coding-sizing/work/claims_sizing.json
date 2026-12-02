@@ -1,0 +1,402 @@
+{
+  "role": "market-sizing",
+  "claims": [
+    {
+      "role": "market-sizing",
+      "category": "market_size",
+      "claim": "US Software Developers (SOC 15-1252.00) totaled 1,717,800 employees in 2025 with a median annual wage of $135,980 and 95,300 annual projected job openings (2025-2035), per U.S. Department of Labor O*NET / BLS data.",
+      "numeric_values": [
+        { "label": "us_software_developers_2025", "value": 1717800, "unit": "employees" },
+        { "label": "us_software_developers_median_wage", "value": 135980, "unit": "USD/year" },
+        { "label": "us_software_developers_annual_openings", "value": 95300, "unit": "openings/year" }
+      ],
+      "source_url": "https://www.onetonline.org/link/summary/15-1252.00",
+      "source_title": "O*NET OnLine: 15-1252.00 - Software Developers (U.S. Department of Labor)",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": "2026-10-06",
+      "accessed_date": "2026-12-02",
+      "excerpt": "employment (2025) 1,717,800 employees projected growth (2025-2035) much faster than average (7% or higher) projected job openings (2025-2035) 95,300"
+    },
+    {
+      "role": "market-sizing",
+      "category": "market_size",
+      "claim": "In 2025, 10.45 million people were employed as ICT specialists across the European Union, representing 5.0% of all employed people (+2.6% YoY growth from 2024).",
+      "numeric_values": [
+        { "label": "eu_ict_specialists_2025", "value": 10450000, "unit": "employees" },
+        { "label": "eu_ict_share_of_employment", "value": 5.0, "unit": "percent" }
+      ],
+      "source_url": "https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20260527-2",
+      "source_title": "Eurostat: Number of ICT specialists in the EU continues to grow",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": "2026-05-27",
+      "accessed_date": "2026-12-02",
+      "excerpt": "in 2025, 10.45 million people were employed as information and communication technology (ict) specialists across the eu , representing 5.0% of all employed people ."
+    },
+    {
+      "role": "market-sizing",
+      "category": "market_size",
+      "claim": "GitHub Octoverse 2026 reports over 225 million developer accounts globally as of September 2026, led by the United States (38.3 million), with Germany (6.30 million) and France (4.75 million) ranking among the top 10 countries globally.",
+      "numeric_values": [
+        { "label": "github_global_developers_2026", "value": 225000000, "unit": "accounts" },
+        { "label": "github_us_developers_2026", "value": 38300000, "unit": "accounts" },
+        { "label": "github_germany_developers_2026", "value": 6300000, "unit": "accounts" },
+        { "label": "github_france_developers_2026", "value": 4750000, "unit": "accounts" }
+      ],
+      "source_url": "https://github.blog/news-insights/octoverse/octoverse-commits-pushes-reach-new-highs-in-2026-as-developers-build-with-agents/",
+      "source_title": "GitHub Octoverse 2026: Commits, pushes, reach new highs in 2026 as developers build with agents",
+      "source_type": "analyst",
+      "source_tier": 2,
+      "published_date": "2026-10-28",
+      "accessed_date": "2026-12-02",
+      "excerpt": "country total number of developers on github in sept. 2026 united states 38.3 m india 32.0 m china 12.4 m brazil 10.2 m japan 7.15 m united kingdom 6.47 m indonesia 6.34 m germany 6.30 m russia 5.07 m france 4.75 m"
+    },
+    {
+      "role": "market-sizing",
+      "category": "adoption",
+      "claim": "Eurostat enterprise AI data (isoc_eb_ai) shows 55.03% of large EU enterprises (250+ employees) used AI technologies in 2025, compared with 30.36% of medium enterprises (50-249 employees) and 17.0% of small enterprises (10-49 employees).",
+      "numeric_values": [
+        { "label": "eu_large_enterprise_ai_adoption_2025", "value": 55.03, "unit": "percent" },
+        { "label": "eu_medium_enterprise_ai_adoption_2025", "value": 30.36, "unit": "percent" },
+        { "label": "eu_small_enterprise_ai_adoption_2025", "value": 17.0, "unit": "percent" }
+      ],
+      "source_url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Use_of_artificial_intelligence_in_enterprises",
+      "source_title": "Eurostat Statistics Explained: Use of artificial intelligence in enterprises",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": "2026-11-04",
+      "accessed_date": "2026-12-02",
+      "excerpt": "in 2025, 17% of small enterprises, 30.36% of medium enterprises and 55.03% of large enterprises used ai."
+    },
+    {
+      "role": "market-sizing",
+      "category": "adoption",
+      "claim": "In 2025, EU AI adoption was highest in the Information and Communication sector (62.52% of enterprises) and Professional, Scientific and Technical services (40.43%).",
+      "numeric_values": [
+        { "label": "eu_ict_sector_ai_adoption_2025", "value": 62.52, "unit": "percent" },
+        { "label": "eu_prof_services_ai_adoption_2025", "value": 40.43, "unit": "percent" }
+      ],
+      "source_url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Use_of_artificial_intelligence_in_enterprises",
+      "source_title": "Eurostat Statistics Explained: Use of artificial intelligence in enterprises",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": "2026-11-04",
+      "accessed_date": "2026-12-02",
+      "excerpt": "in 2025, the information and communication sector (with 62.52%) and professional, scientific and technical service activities (with 40.43%) stood out with the highest share of enterprises that used ai."
+    },
+    {
+      "role": "market-sizing",
+      "category": "adoption",
+      "claim": "Among large EU enterprises (250+ employees) in 2025, 31.68% used AI technologies generating written or spoken language or programming codes, second only to text mining (35.04%).",
+      "numeric_values": [
+        { "label": "eu_large_enterprise_codegen_nlg_2025", "value": 31.68, "unit": "percent" },
+        { "label": "eu_large_enterprise_text_mining_2025", "value": 35.04, "unit": "percent" }
+      ],
+      "source_url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Use_of_artificial_intelligence_in_enterprises",
+      "source_title": "Eurostat Statistics Explained: Use of artificial intelligence in enterprises",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": "2026-11-04",
+      "accessed_date": "2026-12-02",
+      "excerpt": "in particular large enterprises, where ai technologies performing analysis of written language (text mining) were the most used technologies with 35.04%, followed by ai technologies generating written or spoken language or programming codes (31.68%)."
+    },
+    {
+      "role": "market-sizing",
+      "category": "adoption",
+      "claim": "Stack Overflow Developer Survey 2026 (n=17,464) finds 83% of developers use at least one AI tool at work, with 65.9% using AI coding assistants or coding agents (73.0% of those users daily) and 26.2% using AI agents/automated workflows.",
+      "numeric_values": [
+        { "label": "so26_any_ai_tool_usage", "value": 83.0, "unit": "percent" },
+        { "label": "so26_ai_coding_assistants_usage", "value": 65.9, "unit": "percent" },
+        { "label": "so26_coding_assistant_daily_users", "value": 73.0, "unit": "percent" }
+      ],
+      "source_url": "https://survey.stackoverflow.co/2026/ai/data",
+      "source_title": "Stack Overflow Developer Survey 2026: AI Data",
+      "source_type": "analyst",
+      "source_tier": 2,
+      "published_date": "2026-12-01",
+      "accessed_date": "2026-12-02",
+      "excerpt": "83% use at least one ai tool. coding assistants (66%) and general chat tools (63%) dominate; agents/workflows reach 26%."
+    },
+    {
+      "role": "market-sizing",
+      "category": "adoption",
+      "claim": "Among AI coding agent/assistant users in Stack Overflow Developer Survey 2026 (n=12,255), Claude Code leads past-year usage at 65.5%, followed by GitHub Copilot (58.7%), OpenAI Codex (29.5%), and Cursor (25.5%).",
+      "numeric_values": [
+        { "label": "so26_claude_code_share", "value": 65.5, "unit": "percent" },
+        { "label": "so26_github_copilot_share", "value": 58.7, "unit": "percent" },
+        { "label": "so26_openai_codex_share", "value": 29.5, "unit": "percent" },
+        { "label": "so26_cursor_share", "value": 25.5, "unit": "percent" }
+      ],
+      "source_url": "https://survey.stackoverflow.co/2026/ai/data",
+      "source_title": "Stack Overflow Developer Survey 2026: AI Data",
+      "source_type": "analyst",
+      "source_tier": 2,
+      "published_date": "2026-12-01",
+      "accessed_date": "2026-12-02",
+      "excerpt": "claude code (66%) and github copilot (59%) are the clear leaders."
+    },
+    {
+      "role": "market-sizing",
+      "category": "adoption",
+      "claim": "Stack Overflow Developer Survey 2026 (n=12,637) reports 51.4% of organizations have standardized on one (18.6%) or a few (32.8%) approved AI tools/models, while 29.8% remain decentralized/experimenting and 4.3% build internal tools.",
+      "numeric_values": [
+        { "label": "so26_org_standardized_approved_tools", "value": 51.4, "unit": "percent" },
+        { "label": "so26_org_decentralized_experimenting", "value": 29.8, "unit": "percent" }
+      ],
+      "source_url": "https://survey.stackoverflow.co/2026/ai/data",
+      "source_title": "Stack Overflow Developer Survey 2026: AI Data",
+      "source_type": "analyst",
+      "source_tier": 2,
+      "published_date": "2026-12-01",
+      "accessed_date": "2026-12-02",
+      "excerpt": "half of organizations have standardized on one or a few approved tools, while 30% are decentralized or actively experimenting. only 4% are building internal tools/models."
+    },
+    {
+      "role": "market-sizing",
+      "category": "adoption",
+      "claim": "Organizational AI governance lags developer adoption in Stack Overflow Developer Survey 2026 (n=13,167): AI use is optional and individual-led for 29.7% of respondents, while only 24.0% report approved tools and guidance.",
+      "numeric_values": [
+        { "label": "so26_org_optional_individual_led", "value": 29.7, "unit": "percent" },
+        { "label": "so26_org_approved_tools_and_guidance", "value": 24.0, "unit": "percent" }
+      ],
+      "source_url": "https://survey.stackoverflow.co/2026/ai/data",
+      "source_title": "Stack Overflow Developer Survey 2026: AI Data",
+      "source_type": "analyst",
+      "source_tier": 2,
+      "published_date": "2026-12-01",
+      "accessed_date": "2026-12-02",
+      "excerpt": "organizational maturity is uneven. ai is optional and individual-led for 30%; only 24% report approved tools and guidance."
+    },
+    {
+      "role": "market-sizing",
+      "category": "adoption",
+      "claim": "Developer trust remains a primary adoption bottleneck in Stack Overflow Developer Survey 2026 (n=14,304): 48.0% trust AI output only when they can easily verify it, and only 6.6% trust it for important work decisions.",
+      "numeric_values": [
+        { "label": "so26_conditional_trust_easy_verify", "value": 48.0, "unit": "percent" },
+        { "label": "so26_trust_important_decisions", "value": 6.6, "unit": "percent" }
+      ],
+      "source_url": "https://survey.stackoverflow.co/2026/ai/data",
+      "source_title": "Stack Overflow Developer Survey 2026: AI Data",
+      "source_type": "analyst",
+      "source_tier": 2,
+      "published_date": "2026-12-01",
+      "accessed_date": "2026-12-02",
+      "excerpt": "trust is conditional: 48% trust ai when they can easily verify it, while only 7% trust it with important decisions."
+    },
+    {
+      "role": "market-sizing",
+      "category": "adoption",
+      "claim": "JetBrains State of Developer Ecosystem 2026 finds a sharp organization-size gap: 37% of developers at large organizations report >80% colleague AI adoption (vs. 54% at small orgs), and only 34% of tech managers at large organizations are satisfied with AI ROI (vs. over half at small orgs).",
+      "numeric_values": [
+        { "label": "jetbrains26_large_org_high_saturation_share", "value": 37.0, "unit": "percent" },
+        { "label": "jetbrains26_small_org_high_saturation_share", "value": 54.0, "unit": "percent" },
+        { "label": "jetbrains26_large_org_roi_satisfaction", "value": 34.0, "unit": "percent" }
+      ],
+      "source_url": "https://devecosystem.jetbrains.com/artificial-intelligence",
+      "source_title": "JetBrains State of Developer Ecosystem 2026: Artificial Intelligence",
+      "source_type": "analyst",
+      "source_tier": 2,
+      "published_date": "2026-11-10",
+      "accessed_date": "2026-12-02",
+      "excerpt": "more than half of tech managers at small organizations are satisfied with the roi seen from ai spending, compared to just 34% at large organizations."
+    },
+    {
+      "role": "market-sizing",
+      "category": "procurement",
+      "claim": "JetBrains State of Developer Ecosystem 2026 reports that half of developers cite data privacy and security as their company's biggest barrier to autonomous AI coding agents, with large organizations facing more governance and integration hurdles than small ones.",
+      "numeric_values": [
+        { "label": "jetbrains26_privacy_security_biggest_concern", "value": 50.0, "unit": "percent" }
+      ],
+      "source_url": "https://devecosystem.jetbrains.com/artificial-intelligence",
+      "source_title": "JetBrains State of Developer Ecosystem 2026: Artificial Intelligence",
+      "source_type": "analyst",
+      "source_tier": 2,
+      "published_date": "2026-11-10",
+      "accessed_date": "2026-12-02",
+      "excerpt": "half of developers say their company's biggest concern is data privacy and security. adoption challenges vary by organization size. smaller organizations tend to worry about the price tag, while larger ones face more governance and integration hurdles."
+    },
+    {
+      "role": "market-sizing",
+      "category": "adoption",
+      "claim": "GitHub Octoverse 2026 reports that by September 2026 over 40% of GitHub pull requests started with an agent's first draft (up from 17% in March 2026) and 55% of Copilot monthly active users used agentic features (up from 35% a year earlier).",
+      "numeric_values": [
+        { "label": "octoverse26_agent_started_pr_share", "value": 40.0, "unit": "percent" },
+        { "label": "octoverse26_copilot_mau_agentic_share", "value": 55.0, "unit": "percent" }
+      ],
+      "source_url": "https://github.blog/news-insights/octoverse/octoverse-commits-pushes-reach-new-highs-in-2026-as-developers-build-with-agents/",
+      "source_title": "GitHub Octoverse 2026: Commits, pushes, reach new highs in 2026 as developers build with agents",
+      "source_type": "analyst",
+      "source_tier": 2,
+      "published_date": "2026-10-28",
+      "accessed_date": "2026-12-02",
+      "excerpt": "among github copilot's monthly active users, 55% now use agentic features, up from 35% a year ago."
+    },
+    {
+      "role": "market-sizing",
+      "category": "adoption",
+      "claim": "GitHub Copilot reached 50 million total users in July 2026, over 4.7 million paid subscribers in January 2026 (+75% YoY), and nearly 140,000 paying organizations by April 2026, per Microsoft earnings disclosures compiled by SecondTalent.",
+      "numeric_values": [
+        { "label": "copilot_total_users_jul2026", "value": 50000000, "unit": "users" },
+        { "label": "copilot_paid_subscribers_jan2026", "value": 4700000, "unit": "subscribers" },
+        { "label": "copilot_paying_orgs_apr2026", "value": 140000, "unit": "organizations" }
+      ],
+      "source_url": "https://www.secondtalent.com/resources/github-copilot-statistics/",
+      "source_title": "SecondTalent: GitHub Copilot Statistics 2026: Users, Adoption, Revenue",
+      "source_type": "analyst",
+      "source_tier": 2,
+      "published_date": "2026-11-18",
+      "accessed_date": "2026-12-02",
+      "excerpt": "github copilot had 50 million users in july 2026 and over 4.7 million paid subscribers in january 2026, the latest totals microsoft has given."
+    },
+    {
+      "role": "market-sizing",
+      "category": "procurement",
+      "claim": "Under the official EU AI Act implementation timeline, GPAI model obligations took effect 2 August 2025 and the majority of AI Act rules—including Article 50 transparency obligations and national/EU enforcement—entered into force on 2 August 2026, with a 2 December 2026 Article 50(2) legacy transition deadline.",
+      "numeric_values": [],
+      "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/timeline/timeline-implementation-eu-ai-act",
+      "source_title": "European Commission AI Act Service Desk: Timeline for the implementation of the EU AI Act",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": "2026-12-01",
+      "accessed_date": "2026-12-02",
+      "excerpt": "02 aug 2026 the majority of rules of the ai act come into force and enforcement starts for applicable rules"
+    },
+    {
+      "role": "market-sizing",
+      "category": "procurement",
+      "claim": "GitHub Enterprise Cloud Copilot with Data Residency enforces US or EU regional inference, prompt/response routing, and telemetry storage, but imposes a 10% increase on AI credits consumption to cover regional endpoint costs.",
+      "numeric_values": [
+        { "label": "github_data_residency_credit_surcharge", "value": 10.0, "unit": "percent" }
+      ],
+      "source_url": "https://docs.github.com/en/enterprise-cloud@latest/admin/data-residency/github-copilot-with-data-residency",
+      "source_title": "GitHub Docs: GitHub Copilot with data residency",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": null,
+      "accessed_date": "2026-12-02",
+      "excerpt": "copilot requests processed with this enforcement in place include a 10% increase on ai credits consumption."
+    },
+    {
+      "role": "market-sizing",
+      "category": "procurement",
+      "claim": "GitHub maintains Zero Data Retention (ZDR) and no-training commitments with OpenAI, whereas newer Anthropic Claude Fable 5.x models retain prompts/outputs by default for safety classifiers unless enterprises obtain a time-bound ZDR exemption (through end of 2026) or Enterprise Frontier Safeguards (EFS).",
+      "numeric_values": [],
+      "source_url": "https://docs.github.com/en/enterprise-cloud@latest/copilot/reference/ai-models/model-hosting",
+      "source_title": "GitHub Docs: Hosting of models for GitHub Copilot",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": null,
+      "accessed_date": "2026-12-02",
+      "excerpt": "customers can request to use claude fable 5, claude fable 5.1, or claude fable 5.2 with zero data retention (zdr) through the end of 2026 under a time-bound exemption while anthropic rolls out enterprise frontier safeguards (efs)."
+    },
+    {
+      "role": "market-sizing",
+      "category": "procurement",
+      "claim": "Anthropic allows approved Claude Platform (API) and Claude Code for Enterprise customers to establish Zero Data Retention (ZDR) agreements under which inputs and outputs are not stored except as required by law or to combat misuse or harm.",
+      "numeric_values": [],
+      "source_url": "https://privacy.claude.com/en/articles/8956058-i-have-a-zero-data-retention-agreement-with-anthropic-what-products-does-it-apply-to",
+      "source_title": "Anthropic Privacy Center: Zero Data Retention Agreement Scope",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": "2026-10-15",
+      "accessed_date": "2026-12-02",
+      "excerpt": "some claude platform (claude api) and claude code for enterprise customers, subject to anthropic's approval, may have arrangements under which anthropic does not store their inputs or outputs except where needed to comply with law or combat misuse or harm."
+    },
+    {
+      "role": "market-sizing",
+      "category": "procurement",
+      "claim": "Cursor (rebranded Grok Build) enforces Privacy Mode with Zero Data Retention across model providers for core editor requests, while optional Cloud Agents require storing encrypted repository copies in isolated VMs—making Cloud Agents a security opt-out for strict zero-storage enterprises.",
+      "numeric_values": [],
+      "source_url": "https://docs.grok.com/build/agents-window/enterprise/privacy-and-data-governance",
+      "source_title": "Grok Build (formerly Cursor) Docs: Enterprise Privacy and Data Governance",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": null,
+      "accessed_date": "2026-12-02",
+      "excerpt": "cloud agents are the only feature that requires grok build to store code. unlike llm requests, cloud agents need access to your repository over time to make changes."
+    },
+    {
+      "role": "market-sizing",
+      "category": "procurement",
+      "claim": "In Stack Overflow Developer Survey 2026, 13.0% of developers avoid AI tools due to privacy or security concerns (n=13,857), and 14.2% reject retained AI memory entirely while 53.6% want personal-only control over AI memory (only 14.7% favor centralized org control).",
+      "numeric_values": [
+        { "label": "so26_avoid_ai_privacy_security", "value": 13.0, "unit": "percent" },
+        { "label": "so26_reject_retained_ai_memory", "value": 14.2, "unit": "percent" }
+      ],
+      "source_url": "https://survey.stackoverflow.co/2026/ai/data",
+      "source_title": "Stack Overflow Developer Survey 2026: AI Data",
+      "source_type": "analyst",
+      "source_tier": 2,
+      "published_date": "2026-12-01",
+      "accessed_date": "2026-12-02",
+      "excerpt": "59% intentionally avoid ai for some reason. skill loss/job replacement (17%) exceeds ethical (15%), privacy/security (13%), environmental (8%), or training concerns (3%)."
+    },
+    {
+      "role": "market-sizing",
+      "category": "pricing",
+      "claim": "Official GitHub Copilot organizational pricing is $19 USD/seat/month for Copilot Business (1,900 AI credits/mo) and $39 USD/seat/month for Copilot Enterprise (3,900 AI credits/mo), plus a metered Copilot Access tier ($0 with GHEC license or $10/user/mo standalone).",
+      "numeric_values": [
+        { "label": "copilot_business_monthly_usd", "value": 19, "unit": "USD/seat/month" },
+        { "label": "copilot_enterprise_monthly_usd", "value": 39, "unit": "USD/seat/month" },
+        { "label": "copilot_business_annual_usd", "value": 228, "unit": "USD/seat/year" },
+        { "label": "copilot_enterprise_annual_usd", "value": 468, "unit": "USD/seat/year" }
+      ],
+      "source_url": "https://docs.github.com/en/copilot/get-started/plans-for-github-copilot",
+      "source_title": "GitHub Docs: Plans for GitHub Copilot",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": null,
+      "accessed_date": "2026-12-02",
+      "excerpt": "copilot business $19 usd per granted seat per month total per user per month: 1,900 access to premium models copilot enterprise $39 usd per granted seat per month total per user per month: 3,900 priority access to premium models"
+    },
+    {
+      "role": "market-sizing",
+      "category": "market_size",
+      "claim": "Cursor (Anysphere) surpassed $4 billion in global annualized revenue as of early June 2026, with approximately 75% (~$2.6 billion annualized B2B revenue) generated from enterprise customers.",
+      "numeric_values": [
+        { "label": "cursor_total_arr_jun2026", "value": 4000000000, "unit": "USD" },
+        { "label": "cursor_enterprise_arr_jun2026", "value": 2600000000, "unit": "USD" },
+        { "label": "cursor_enterprise_share", "value": 75.0, "unit": "percent" }
+      ],
+      "source_url": "https://dealroom.co/news/134107-cursor-tops-4b-annualized-revenue-june-2026/",
+      "source_title": "Dealroom News: Cursor tops $4B annualized revenue",
+      "source_type": "press",
+      "source_tier": 2,
+      "published_date": "2026-06-09",
+      "accessed_date": "2026-12-02",
+      "excerpt": "around 75% of the run-rate now comes from enterprise customers - about $2.6 billion in annualised business-to-business revenue - with the enterprise business reported to have tripled in q1 2026 versus q4 2025."
+    },
+    {
+      "role": "market-sizing",
+      "category": "market_size",
+      "claim": "Following SpaceX's $60 billion all-stock acquisition of Cursor (Anysphere) on August 14, 2026 (subsequently rebranded Grok Build on November 30, 2026), SpaceX booked $608 million of Cursor revenue between the August 14 close and September 30, 2026.",
+      "numeric_values": [
+        { "label": "cursor_spacex_q3_partial_revenue", "value": 608000000, "unit": "USD" },
+        { "label": "cursor_acquisition_equity_value", "value": 60000000000, "unit": "USD" }
+      ],
+      "source_url": "https://www.secondtalent.com/resources/cursor-statistics/",
+      "source_title": "SecondTalent: Cursor (Grok Build) Stats 2026: Revenue, Valuation, Users",
+      "source_type": "analyst",
+      "source_tier": 2,
+      "published_date": "2026-11-30",
+      "accessed_date": "2026-12-02",
+      "excerpt": "its last reported annualized revenue was above $4 billion in june 2026, and spacex booked $608 million of cursor revenue between the close and september 30."
+    },
+    {
+      "role": "market-sizing",
+      "category": "adoption",
+      "claim": "Gartner (2026 Magic Quadrant for Enterprise AI Coding Agents) predicts that by 2028 more than 70% of enterprise software engineers will rely on AI coding agents for both synchronous and asynchronous development tasks.",
+      "numeric_values": [
+        { "label": "gartner_2028_enterprise_engineer_reliance", "value": 70.0, "unit": "percent" }
+      ],
+      "source_url": "https://github.com/resources/whitepapers/gartner-magic-quadrant-and-critical-capabilities-for-ai-code-assistants",
+      "source_title": "GitHub / Gartner: 2026 Magic Quadrant for Enterprise AI Coding Agents",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": "2026-05-22",
+      "accessed_date": "2026-12-02",
+      "excerpt": "gartner® predicts that by 2028, more than 70% of enterprise software engineers will rely on ai coding agents for both synchronous and asynchronous development tasks."
+    }
+  ]
+}

@@ -1,0 +1,507 @@
+{
+  "verdicts": [
+    {
+      "id": "E01",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed on official Datadog pricing page (current, excerpt matched)."
+    },
+    {
+      "id": "E02",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed on official Datadog pricing page (current, excerpt matched)."
+    },
+    {
+      "id": "E03",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed on official Datadog pricing page (current, excerpt matched)."
+    },
+    {
+      "id": "E04",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed on official Datadog pricing page (current, excerpt matched)."
+    },
+    {
+      "id": "E05",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed on official Datadog pricing page; note that Metrics without Limits can mitigate volume via tag allowlists even though unit overage rates remain sales-gated."
+    },
+    {
+      "id": "E06",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed on official Datadog pricing page (current, excerpt matched)."
+    },
+    {
+      "id": "E07",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed on official Datadog pricing page; Logs without Limits exclusion filters and log-to-metric rules can reduce indexed volume, while Flex Logs limitation on monitors/Watchdog holds."
+    },
+    {
+      "id": "E08",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed on official Datadog pricing page (current, excerpt matched)."
+    },
+    {
+      "id": "E09",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed on official Datadog for Startups page (current accessed_date, excerpt matched)."
+    },
+    {
+      "id": "E10",
+      "verification_status": "verified",
+      "confidence": "medium",
+      "verifier_notes": "Confirmed on official Datadog blog (published 2026-11-17, current); note that Gartner MQ recognition is market positioning rather than a technical product feature."
+    },
+    {
+      "id": "E11",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed on official Grafana Cloud pricing page (current, excerpt matched)."
+    },
+    {
+      "id": "E12",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed on official Grafana Cloud pricing page (current, excerpt matched)."
+    },
+    {
+      "id": "E13",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed on official Grafana Cloud pricing page (current, excerpt matched)."
+    },
+    {
+      "id": "E14",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed in official Grafana Cloud metrics pricing documentation (current, excerpt matched)."
+    },
+    {
+      "id": "E15",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed in official Grafana Cloud logs pricing documentation (current, excerpt matched)."
+    },
+    {
+      "id": "E16",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed in official Grafana Cloud IRM pricing documentation (current, excerpt matched)."
+    },
+    {
+      "id": "E17",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed in official Grafana Labs What's New changelog (published 2026-11-17, current)."
+    },
+    {
+      "id": "E18",
+      "verification_status": "disputed",
+      "confidence": "medium",
+      "verifier_notes": "Recency policy violation: source blog post is historical (2024-09-25, >2 years old) and framed as current startup program terms without <=90d corroboration."
+    },
+    {
+      "id": "E19",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed on official Honeycomb pricing page and corroborated by independent 2026 pricing trackers."
+    },
+    {
+      "id": "E20",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed in official Honeycomb 2026 Pro Plan Changes docs and corroborated by independent 2026 pricing trackers."
+    },
+    {
+      "id": "E21",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed in official Honeycomb 2026 Pro Plan Changes docs (current, excerpt matched)."
+    },
+    {
+      "id": "E22",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed in official Honeycomb usage calculation docs (current, excerpt matched)."
+    },
+    {
+      "id": "E23",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed in official Honeycomb usage calculation docs (current, excerpt matched)."
+    },
+    {
+      "id": "E24",
+      "verification_status": "disputed",
+      "confidence": "medium",
+      "verifier_notes": "Recency policy flag: freshness_status is 'undated' (published_date is null) on current startup discount terms without independent <=90d corroboration."
+    },
+    {
+      "id": "E25",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed on official Honeycomb changelog (current, excerpt matched)."
+    },
+    {
+      "id": "E26",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed on official Sentry pricing page (current, excerpt matched); overrides stale third-party aggregator blogs claiming Team base tier moved to $80/mo."
+    },
+    {
+      "id": "E27",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed in official Sentry SSO documentation (current, excerpt matched)."
+    },
+    {
+      "id": "E28",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed in official Sentry pricing & billing documentation (current, excerpt matched)."
+    },
+    {
+      "id": "E29",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed in official Sentry pricing & billing documentation (current, excerpt matched)."
+    },
+    {
+      "id": "E30",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed in official Sentry pricing & billing documentation (current, excerpt matched)."
+    },
+    {
+      "id": "E31",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed on official Sentry changelog (published 2026-11-23, current)."
+    },
+    {
+      "id": "E32",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed on official Better Stack pricing page (current, excerpt matched)."
+    },
+    {
+      "id": "E33",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed in official Better Stack metrics billing documentation (current, excerpt matched)."
+    },
+    {
+      "id": "E34",
+      "verification_status": "disputed",
+      "confidence": "low",
+      "verifier_notes": "Vendor-authored TCO comparison (betterstack.com/enterprise) conflicts with E32/E33 and competitor optimization mechanisms: $449 reflects US Tera ($420) + 1 responder ($29) rather than EU Tera ($630 + $29 = $659), ignores Singapore's 3.5x multiplier and governance add-ons, and assumes unoptimized list/on-demand competitor spend."
+    },
+    {
+      "id": "E35",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed on official Better Stack changelog (published 2026-11-20, current)."
+    },
+    {
+      "id": "E36",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed on official SigNoz pricing page (current, excerpt matched)."
+    },
+    {
+      "id": "E37",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed on official SigNoz pricing page (current, excerpt matched)."
+    },
+    {
+      "id": "E38",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed on official SigNoz pricing page (current, excerpt matched)."
+    },
+    {
+      "id": "E39",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed on official SigNoz pricing page (current, excerpt matched)."
+    },
+    {
+      "id": "E40",
+      "verification_status": "disputed",
+      "confidence": "medium",
+      "verifier_notes": "Recency policy flag: freshness_status is 'undated' (published_date is null) on current startup discount terms without <=90d corroboration."
+    },
+    {
+      "id": "E41",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed on official SigNoz changelog (published 2026-11-26, current)."
+    },
+    {
+      "id": "E42",
+      "verification_status": "verified",
+      "confidence": "medium",
+      "verifier_notes": "Confirmed Hacker News practitioner report (2026-11-18, current); single-team case study."
+    },
+    {
+      "id": "E43",
+      "verification_status": "verified",
+      "confidence": "medium",
+      "verifier_notes": "Confirmed Hacker News practitioner report (2026-11-12, current); single-team anecdote."
+    },
+    {
+      "id": "E44",
+      "verification_status": "verified",
+      "confidence": "medium",
+      "verifier_notes": "Confirmed Hacker News practitioner report (2026-10-29, recent); anecdotal case."
+    },
+    {
+      "id": "E45",
+      "verification_status": "verified",
+      "confidence": "medium",
+      "verifier_notes": "Confirmed Hacker News practitioner commentary (2026-10-29, recent); forward-looking opinion."
+    },
+    {
+      "id": "E46",
+      "verification_status": "verified",
+      "confidence": "medium",
+      "verifier_notes": "Confirmed Hacker News practitioner report (2026-10-22, recent)."
+    },
+    {
+      "id": "E47",
+      "verification_status": "verified",
+      "confidence": "medium",
+      "verifier_notes": "Confirmed Hacker News thread (2026-10-28, recent) documenting incident report."
+    },
+    {
+      "id": "E48",
+      "verification_status": "verified",
+      "confidence": "medium",
+      "verifier_notes": "Confirmed on Hacker News (2026-10-06, recent); note that the specific cost-cutting anecdote inside the comment references ~2022 practice."
+    },
+    {
+      "id": "E49",
+      "verification_status": "disputed",
+      "confidence": "low",
+      "verifier_notes": "Recency policy violation: historical sentiment (2026-01-11, >90d) framed as current counter-signal without <=90d corroboration."
+    },
+    {
+      "id": "E50",
+      "verification_status": "disputed",
+      "confidence": "low",
+      "verifier_notes": "Recency policy violation and unconfirmed source: historical sentiment (2026-08-22, >90d) without <=90d corroboration, and automated check returned HTTP 503 (excerpt_match: unconfirmed)."
+    },
+    {
+      "id": "E51",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed on official Sentry GitHub issue #132111 (2026-11-22, current)."
+    },
+    {
+      "id": "E52",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed on official Sentry GitHub issue #131721 (2026-11-18, current)."
+    },
+    {
+      "id": "E53",
+      "verification_status": "verified",
+      "confidence": "medium",
+      "verifier_notes": "Confirmed on Hacker News (2026-09-29, recent)."
+    },
+    {
+      "id": "E54",
+      "verification_status": "verified",
+      "confidence": "medium",
+      "verifier_notes": "Confirmed on Hacker News (2026-10-08, recent)."
+    },
+    {
+      "id": "E55",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed on official Grafana GitHub issue #139355 (2026-12-01, current)."
+    },
+    {
+      "id": "E56",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed on official Grafana Alloy GitHub issue #7036 (2026-09-04, recent)."
+    },
+    {
+      "id": "E57",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed on official Grafana Mimir GitHub issue #16836 (2026-10-09, recent)."
+    },
+    {
+      "id": "E58",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed on official Grafana Loki GitHub issue #25838 (2026-10-28, recent)."
+    },
+    {
+      "id": "E59",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed on official Grafana k8s-monitoring-helm GitHub issue #3226 (2026-11-23, current)."
+    },
+    {
+      "id": "E60",
+      "verification_status": "disputed",
+      "confidence": "low",
+      "verifier_notes": "Recency policy violation and partial excerpt: historical sentiment (2026-08-22, >90d) without <=90d corroboration on the SigNoz PromQL clause, and the quoted excerpt covers only Grafana LGTM self-hosting."
+    },
+    {
+      "id": "E61",
+      "verification_status": "disputed",
+      "confidence": "low",
+      "verifier_notes": "Recency policy violation: historical sentiment (2026-04-16, >90d) framed as current counter-signal without <=90d corroboration."
+    },
+    {
+      "id": "E62",
+      "verification_status": "verified",
+      "confidence": "medium",
+      "verifier_notes": "Confirmed on Hacker News (2026-10-25, recent)."
+    },
+    {
+      "id": "E63",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed on official Honeycomb Refinery GitHub issue #1889 (2026-10-28, recent)."
+    },
+    {
+      "id": "E64",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed on official Honeycomb Refinery GitHub issue #1911 (2026-11-10, current)."
+    },
+    {
+      "id": "E65",
+      "verification_status": "disputed",
+      "confidence": "low",
+      "verifier_notes": "Recency policy violation: historical sentiment (2026-08-23, >90d) on OTel Python SDK ergonomics without <=90d corroboration."
+    },
+    {
+      "id": "E66",
+      "verification_status": "verified",
+      "confidence": "medium",
+      "verifier_notes": "Confirmed on Hacker News (2026-09-11, recent)."
+    },
+    {
+      "id": "E67",
+      "verification_status": "verified",
+      "confidence": "medium",
+      "verifier_notes": "Confirmed on Hacker News (2026-09-04, recent)."
+    },
+    {
+      "id": "E68",
+      "verification_status": "rejected",
+      "confidence": "low",
+      "verifier_notes": "Rejected: automated check returned HTTP 200 with excerpt_match == 'not_found' on BetterStackHQ/collector#201."
+    },
+    {
+      "id": "E69",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed on official Better Stack Terraform provider GitHub issue #153 (2026-11-02, current)."
+    },
+    {
+      "id": "E70",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed on official SigNoz GitHub issue #13504 (2026-11-10, current); counter-evidence search verified CVE-2026-116366 was patched in ClickHouse v26.3+ while SigNoz defaults to EOL 25.12."
+    },
+    {
+      "id": "E71",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed on official SigNoz GitHub issue #13743 (2026-11-25, current)."
+    },
+    {
+      "id": "E72",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed on official SigNoz GitHub issue #13308 (2026-10-29, recent)."
+    },
+    {
+      "id": "E73",
+      "verification_status": "disputed",
+      "confidence": "low",
+      "verifier_notes": "Recency policy violation: historical sentiment (2026-07-24, >90d) claiming SigNoz alerting is weak without <=90d corroboration, predating Nov 2026 alerting releases (E41)."
+    }
+  ],
+  "conflicts": [
+    {
+      "topic": "Better Stack Enterprise TCO Benchmark vs. Regional/Governance Add-Ons and Competitor Cost Controls",
+      "claim_ids": ["E34", "E32", "E33", "E07", "E12", "E15", "E26", "E28"],
+      "explanation": "Better Stack's vendor-authored comparison page (E34) puts 700 GB/signal + 1 responder at ~$449/mo vs. $3,277 (Sentry), $5,250 (Grafana Cloud), and $38,640 (Datadog). However, $449 matches the US Tera bundle ($420) + 1 responder ($29) rather than EU ($630 + $29 = $659) or Singapore ($1,470 + $29 = $1,499) from E32/E33, omits multi-responder seats and governance add-ons ($208/mo audit logs, $5/user Okta SSO), and benchmarks against unoptimized competitor list pricing without CUDs or filtering (Metrics/Logs without Limits, Grafana Adaptive Logs)."
+    },
+    {
+      "topic": "Self-Hosted & OpenTelemetry Migration Savings vs. Operational Toil, CVE Exposure & Upgrade Regressions",
+      "claim_ids": ["E42", "E43", "E49", "E50", "E56", "E57", "E58", "E59", "E61", "E70", "E71", "E72"],
+      "explanation": "Practitioners report rapid Datadog exits and strong cost savings with self-hosted SigNoz (E42, E43), yet both historical counter-signals (E49, E50, E61) and recent GitHub issues (E56-E59, E70-E72) document severe self-hosted maintenance burdens—including Grafana Mimir OOMs, Loki stream leaks, Alloy crash-loops, and SigNoz's ClickHouse 25.12 EOL exposure to CVE-2026-116366 and v0.148 upgrade regressions. Outcomes diverge based on in-house SRE capacity."
+    },
+    {
+      "topic": "Honeycomb Refinery Tail-Sampling Savings vs. 2026 Pro Rate Hike & Production Data-Loss Bugs",
+      "claim_ids": ["E62", "E20", "E63", "E64", "E65"],
+      "explanation": "While practitioners cite Honeycomb's Refinery tail-sampling proxy for controlling trace costs (E62), Honeycomb raised Pro per-event rates 2.3x in 2026 ($1.30 to $3.00/M events, E20) and recent Refinery v3.1.0+ issues (E63, E64) reveal 'kept' spans dropping under stress relief and silent transport error drops."
+    },
+    {
+      "topic": "SigNoz Alerting Adequacy (Mid-2026 Practitioner Critique vs. Late-2026 Releases)",
+      "claim_ids": ["E73", "E41"],
+      "explanation": "A July 2026 HN practitioner report (E73) states teams pair SigNoz with Sentry due to weak SigNoz alerting, whereas SigNoz's November 2026 changelog (E41) introduces v3 alert rules and AI/LLM trace-based alerts. E73 reflects pre-November capabilities and compares infrastructure/trace alerting against Sentry's issue-grouping workflow."
+    }
+  ],
+  "evidence_gaps": [
+    {
+      "topic": "Datadog Sales-Gated Pricing & Committed Use Discount Brackets",
+      "queries_attempted": [
+        "Datadog pricing APM infrastructure logs custom metrics billing unit host GB",
+        "Datadog \"Metrics without Limits\" OR \"Logs without Limits\" cost reduction OR \"committed\" pricing discount 2026"
+      ],
+      "recommended_manual_check": "Request a formal Datadog sales quote specifying Infrastructure Basic host pricing, custom metric overage unit rates beyond 100/200 per host, >15-day Standard Log Indexing rates, Flex Compute (XS/S/M/L) hourly prices, and annual Committed Use Discount tiers."
+    },
+    {
+      "topic": "Sentry Startup Program Terms & Enterprise Pricing",
+      "queries_attempted": [
+        "site:sentry.io/for/startups",
+        "\"Sentry\" \"for startups\" credits OR \"SAML\" \"Business\" pricing jump 2026"
+      ],
+      "recommended_manual_check": "Open https://sentry.io/for/startups/ in an interactive browser to inspect the client-side JS widget ('Startup Terminal Loading') for official credit amounts, and contact sales@sentry.io for Enterprise and >100 Size Analysis build pricing."
+    },
+    {
+      "topic": "Better Stack Startup Credits & In-App AI SRE LLM Pricing",
+      "queries_attempted": [
+        "site:betterstack.com pricing logs traces uptime responders overage startups changelog 2026",
+        "\"Better Stack\" pricing overage OR \"startup\" credits OR \"BetterStackHQ/collector/issues/201\" 2026"
+      ],
+      "recommended_manual_check": "Create a Better Stack account to inspect the in-app AI SRE per-model LLM rate card, and confirm directly with Better Stack sales whether any startup discounts or Datadog contract buyout caps apply."
+    },
+    {
+      "topic": "Grafana Cloud, Honeycomb, and SigNoz Enterprise Volume Tiers & Add-Ons",
+      "queries_attempted": [
+        "\"Honeycomb\" \"2026 Pro Plan\" OR \"$3.00\" OR \"per million events\" pricing migration 2026",
+        "\"SigNoz\" Datadog migration challenges OR \"CVE-2026-116366\" OR \"$4000\" enterprise pricing 2026"
+      ],
+      "recommended_manual_check": "Request written Enterprise proposals from Grafana Labs (above $25k/yr), Honeycomb (above 10B events/yr + Goal Agent overages), and SigNoz (above $4k/mo + Teams HIPAA BAA add-on) for representative 50-500 engineer telemetry volumes."
+    },
+    {
+      "topic": "Fresh (<=90d) Incumbent-Retention Counter-Signals & BetterStackHQ/collector#201 Verification",
+      "queries_attempted": [
+        "Datadog \"Metrics without Limits\" OR \"Logs without Limits\" cost reduction OR \"committed\" pricing discount 2026",
+        "\"SigNoz\" Datadog migration challenges OR \"CVE-2026-116366\" OR \"$4000\" enterprise pricing 2026"
+      ],
+      "recommended_manual_check": "Interview 3-5 mid-market SRE leads who renewed Datadog/Grafana Cloud or completed an OTel migration in Oct-Dec 2026, and manually inspect https://github.com/BetterStackHQ/collector/issues/201 to verify Kubernetes 1.33+ deprecation behavior."
+    }
+  ],
+  "retry_requests": []
+}

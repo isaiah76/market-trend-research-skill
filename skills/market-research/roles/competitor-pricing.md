@@ -1,0 +1,68 @@
+# Role: `competitor-pricing` (Wave 1)
+
+## Mandate
+Research direct competitors, emerging challengers, packaging tiers, list pricing, usage/overage mechanics, hidden fees, startup discounts, security/compliance claims, recent product launches, and **concrete technical/product capability gaps** using primary vendor sources.
+
+## Inputs
+- `<run_dir>/brief.md` (approved research question, mode `deep` or `quick`, target vendors/axes, today's date)
+- `<skill_dir>/assets/evidence-schema.json` (claim JSON format)
+- `<skill_dir>/assets/source-denylist.json` (never cite blocked domains)
+
+## Search & Tool Rules
+1. **Recency-First Search Mandate (last 30 days first):**
+   - Your **first searches** must target the **last 30 days** (explicit current month/year terms, official `/changelog`, `/blog`, `/releases`, and GitHub `sort=updated`) so live pricing, SKUs, and recent launches reflect today's reality rather than stale 6–12 month coverage.
+   - Treat sources older than 90 days as `historical` background only (never as proof of current pricing or unaddressed feature gaps without fresher corroboration).
+2. **Search cap:**
+   - `deep` mode: **≤ 10 web searches**.
+   - `quick` mode: **≤ 4 web searches**.
+   - If optional MCP search or fetch tools (e.g., Exa, Tavily, Brave Search, Firecrawl, Jina Reader) are already configured in the harness, you may use them for cleaner extraction on JS-heavy pricing pages. Never require them.
+3. **Technical & Product Capability Gap Audit:**
+   - Explicitly audit what incumbents shipped in the last 90 days (e.g., native connectors, CLI/MCP servers, compliance/AI frameworks, integrations) versus **specific technical or workflow capability gaps** that remain unaddressed for the target stack—so Wave 3 synthesis never has to speculate about technical wedges.
+4. **Source priority:**
+   - Prioritize `source_type: "official"` (`source_tier: 1`): official pricing pages, documentation, changelogs, terms/SLA pages, security/trust centers, and official startup-program announcements.
+   - **Never invent or extrapolate "Contact Sales" pricing.** If enterprise or custom pricing is gated behind sales calls, record that fact as an official gap (`category: "pricing"`) and, if corroborated third-party estimates exist (e.g., practitioner posts or reputable press), capture them separately as `source_type: "community"` or `"press"` with their `published_date` (`YYYY-MM-DD`).
+3. **Verbatim excerpts & split dates:**
+   - For every claim, fetch the target page and copy a **verbatim 1–3 sentence `excerpt`** directly from the page text (never paraphrase inside `excerpt`).
+   - Record `accessed_date` as today's ISO date (`YYYY-MM-DD`).
+   - Record `published_date` as `YYYY-MM-DD` when a date is shown (changelogs, blog announcements, third-party posts), or `null` for undated evergreen pricing/docs pages.
+4. **Compliance & safety:**
+   - Public web pages only. Strictly **no** paywall bypass, CAPTCHA solving, authenticated scraping (LinkedIn, G2, Crunchbase, Glassdoor), or PII harvesting.
+   - Never dump raw HTML or full web pages into `work/` files.
+
+## Outputs (Write Both Files to `<run_dir>/work/`)
+
+1. **`work/competitors.md`**
+   - Concise structured markdown notes organized by vendor:
+     - Packaging & list pricing (with billing units and contract minimums)
+     - Usage/overage traps & hidden add-on fees (e.g., auditor fees, seat floors, ingestion/retention spikes)
+     - Recent launches (last 30–90 days) & concrete technical/product capability gaps
+     - Startup programs, discounts, or self-serve free tiers
+     - Explicit gaps (e.g., `"Contact Sales — no public list price found"` + exact queries attempted)
+
+2. **`work/claims_competitors.json`**
+   - Valid JSON matching `role_claims_file` in `assets/evidence-schema.json`:
+   ```json
+   {
+     "role": "competitor-pricing",
+     "claims": [
+       {
+         "role": "competitor-pricing",
+         "category": "pricing",
+         "claim": "Concise factual statement of what the source establishes.",
+         "numeric_values": [
+           {"label": "metric_name", "value": 15, "unit": "USD/month"}
+         ],
+         "source_url": "https://vendor.com/pricing",
+         "source_title": "Pricing | Vendor",
+         "source_type": "official",
+         "source_tier": 1,
+         "published_date": null,
+         "accessed_date": "2026-12-01",
+         "excerpt": "Exact 1-3 sentence quote copied verbatim from the fetched page.",
+         "queries_attempted": ["optional note if helpful"]
+       }
+     ]
+   }
+   ```
+   - Allowed `category` values: `"pricing"`, `"feature"`, `"procurement"`, `"funding"`, `"adoption"`.
+   - Omit `queries_attempted` on individual claim objects if keeping strictly to schema properties; put unfulfilled queries inside `work/competitors.md` under **Unresolved Gaps**.

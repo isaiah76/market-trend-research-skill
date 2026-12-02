@@ -1,0 +1,2831 @@
+{
+  "run_id": "03-enterprise-ai-coding-sizing",
+  "generated_at": "2026-12-02T06:49:29Z",
+  "mode": "deep",
+  "network_check_mode": "online",
+  "summary": {
+    "total_claims": 86,
+    "verified": 80,
+    "disputed": 2,
+    "rejected": 4,
+    "excerpt_matched": 82,
+    "excerpt_unconfirmed": 0,
+    "excerpt_not_found": 4,
+    "freshness_current": 65,
+    "freshness_recent": 13,
+    "freshness_historical": 3,
+    "freshness_undated": 5,
+    "denylist_hits": 0,
+    "laundered_hits": 0,
+    "recency_warning": false
+  },
+  "claims": [
+    {
+      "role": "competitor-pricing",
+      "category": "pricing",
+      "claim": "GitHub Copilot Business costs $19 USD per user per month and includes 1,900 pooled AI credits per user.",
+      "numeric_values": [
+        {
+          "label": "copilot_business_seat_price",
+          "value": 19,
+          "unit": "USD/user/month"
+        },
+        {
+          "label": "copilot_business_included_credits",
+          "value": 1900,
+          "unit": "AI credits/user/month"
+        }
+      ],
+      "source_url": "https://docs.github.com/en/copilot/concepts/billing-and-usage/organizations-and-enterprises/seats-and-billing-cycles",
+      "source_title": "GitHub Copilot seats and billing cycles for organizations and enterprises - GitHub Docs",
+      "source_domain": "docs.github.com",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": null,
+      "accessed_date": "2026-12-02",
+      "excerpt": "Copilot Business at $19 USD per user per month, includes 1,900 AI credits per user, and access to a broad model catalog.",
+      "freshness_basis": "accessed_date",
+      "freshness_status": "current",
+      "http_status": 200,
+      "excerpt_match": "matched",
+      "denylist_hit": false,
+      "laundered_source_hit": false,
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed on official GitHub Docs (current accessed_date 2026-12-02, excerpt matched). Note counter-evidence E43/E44 shows agentic queries can rapidly exhaust pooled credits.",
+      "id": "E01"
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "pricing",
+      "claim": "GitHub Copilot Enterprise costs $39 USD per user per month (requires GitHub Enterprise Cloud) and includes 3,900 pooled AI credits per user.",
+      "numeric_values": [
+        {
+          "label": "copilot_enterprise_seat_price",
+          "value": 39,
+          "unit": "USD/user/month"
+        },
+        {
+          "label": "copilot_enterprise_included_credits",
+          "value": 3900,
+          "unit": "AI credits/user/month"
+        }
+      ],
+      "source_url": "https://docs.github.com/en/copilot/concepts/billing-and-usage/organizations-and-enterprises/seats-and-billing-cycles",
+      "source_title": "GitHub Copilot seats and billing cycles for organizations and enterprises - GitHub Docs",
+      "source_domain": "docs.github.com",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": null,
+      "accessed_date": "2026-12-02",
+      "excerpt": "Copilot Enterprise at $39 USD per user per month, includes 3,900 AI credits per user (GitHub Enterprise Cloud only), and priority access to new models and features.",
+      "freshness_basis": "accessed_date",
+      "freshness_status": "current",
+      "http_status": 200,
+      "excerpt_match": "matched",
+      "denylist_hit": false,
+      "laundered_source_hit": false,
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed on official GitHub Docs (current accessed_date 2026-12-02, excerpt matched). Note GHEC prerequisite adds underlying GitHub Enterprise Cloud seat cost.",
+      "id": "E02"
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "pricing",
+      "claim": "GitHub launched the Copilot access billing model starting October 28, 2026 for sales-assisted enterprises: $0 Copilot seat fee with GitHub Enterprise Cloud or $10 USD per user per month as Copilot Standalone, with no included AI credit allowance.",
+      "numeric_values": [
+        {
+          "label": "copilot_access_ghec_seat_price",
+          "value": 0,
+          "unit": "USD/user/month"
+        },
+        {
+          "label": "copilot_access_standalone_seat_price",
+          "value": 10,
+          "unit": "USD/user/month"
+        }
+      ],
+      "source_url": "https://docs.github.com/en/copilot/get-started/whats-changing-with-github-enterprise-and-copilot",
+      "source_title": "What's changing with GitHub Enterprise and Copilot billing - GitHub Docs",
+      "source_domain": "docs.github.com",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": "2026-10-28",
+      "accessed_date": "2026-12-02",
+      "excerpt": "In this model, there is no Copilot seat charge for users with a GitHub Enterprise Cloud license. For users without that license, Copilot Standalone costs $10 USD per user per month.",
+      "freshness_basis": "accessed_date",
+      "freshness_status": "current",
+      "http_status": 200,
+      "excerpt_match": "matched",
+      "denylist_hit": false,
+      "laundered_source_hit": false,
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed on official GitHub Docs (published 2026-10-28, accessed 2026-12-02, excerpt matched).",
+      "id": "E03"
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "pricing",
+      "claim": "GitHub Copilot converts token usage into GitHub AI Credits at 1 AI credit = $0.01 USD, while inline code completions and next edit suggestions remain unlimited and unbilled in credits.",
+      "numeric_values": [
+        {
+          "label": "github_ai_credit_value",
+          "value": 0.01,
+          "unit": "USD/AI credit"
+        }
+      ],
+      "source_url": "https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing",
+      "source_title": "Models and pricing for GitHub Copilot - GitHub Docs",
+      "source_domain": "docs.github.com",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": null,
+      "accessed_date": "2026-12-02",
+      "excerpt": "Each token is priced based on the model used, and the total is converted into AI credits, where 1 AI credit = $0.01 USD.",
+      "freshness_basis": "accessed_date",
+      "freshness_status": "current",
+      "http_status": 200,
+      "excerpt_match": "matched",
+      "denylist_hit": false,
+      "laundered_source_hit": false,
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed on official GitHub Docs (current accessed_date 2026-12-02, excerpt matched).",
+      "id": "E04"
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "pricing",
+      "claim": "GitHub Copilot code review double-bills organizations via both AI credits for token consumption (averaging $0.25 Lite, $1.50 Balanced, $10 Max per review) and GitHub Actions minutes for runner execution.",
+      "numeric_values": [
+        {
+          "label": "copilot_code_review_lite_avg",
+          "value": 0.25,
+          "unit": "USD/review"
+        },
+        {
+          "label": "copilot_code_review_balanced_avg",
+          "value": 1.5,
+          "unit": "USD/review"
+        },
+        {
+          "label": "copilot_code_review_max_avg",
+          "value": 10,
+          "unit": "USD/review"
+        }
+      ],
+      "source_url": "https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing",
+      "source_title": "Models and pricing for GitHub Copilot - GitHub Docs",
+      "source_domain": "docs.github.com",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": null,
+      "accessed_date": "2026-12-02",
+      "excerpt": "Each code review is billed in two ways: token consumption is billed in AI credits, and the agentic infrastructure that powers the review consumes GitHub Actions minutes.",
+      "freshness_basis": "accessed_date",
+      "freshness_status": "current",
+      "http_status": 200,
+      "excerpt_match": "matched",
+      "denylist_hit": false,
+      "laundered_source_hit": false,
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed on official GitHub Docs (current accessed_date 2026-12-02, excerpt matched) regarding dual AI credit and Actions minute billing.",
+      "id": "E05"
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "pricing",
+      "claim": "Starting December 30, 2026, unset GitHub Copilot code review billing policies for licensed members default from member credit pools to direct organization billing.",
+      "numeric_values": [],
+      "source_url": "https://github.blog/changelog/2026-11-25-copilot-code-review-billing-will-default-to-the-organization",
+      "source_title": "Copilot code review billing will default to the organization - GitHub Changelog",
+      "source_domain": "github.blog",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": "2026-11-25",
+      "accessed_date": "2026-12-02",
+      "excerpt": "If you haven't chosen how to bill Copilot code review for members with a Copilot license, those reviews will be billed to your organization starting December 30, 2026.",
+      "freshness_basis": "accessed_date",
+      "freshness_status": "current",
+      "http_status": 200,
+      "excerpt_match": "matched",
+      "denylist_hit": false,
+      "laundered_source_hit": false,
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed on official GitHub Changelog (published 2026-11-25, current, excerpt matched).",
+      "id": "E06"
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "feature",
+      "claim": "GitHub Enterprise Server (GHES) support became generally available in the GitHub Copilot app (v1.2.0+) on November 13, 2026, though Copilot cloud sessions remain unavailable for GHES.",
+      "numeric_values": [],
+      "source_url": "https://github.blog/changelog/2026-11-13-github-enterprise-server-support-in-the-github-copilot-app",
+      "source_title": "GitHub Enterprise Server support in the GitHub Copilot app - GitHub Changelog",
+      "source_domain": "github.blog",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": "2026-11-13",
+      "accessed_date": "2026-12-02",
+      "excerpt": "You can now bring your work on GitHub Enterprise Server (GHES) into the GitHub Copilot app. Add your GHES account to work with remote repositories, issues, and pull requests.",
+      "freshness_basis": "accessed_date",
+      "freshness_status": "current",
+      "http_status": 200,
+      "excerpt_match": "matched",
+      "denylist_hit": false,
+      "laundered_source_hit": false,
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed on official GitHub Changelog (published 2026-11-13, current, excerpt matched).",
+      "id": "E07"
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "pricing",
+      "claim": "GitHub Copilot enforces US and European Union data residency on GitHub Enterprise Cloud, but adds a 10% increase on AI credits consumption for all compliant requests.",
+      "numeric_values": [
+        {
+          "label": "copilot_data_residency_uplift",
+          "value": 10,
+          "unit": "percent"
+        }
+      ],
+      "source_url": "https://docs.github.com/en/enterprise-cloud@latest/admin/data-residency/github-copilot-with-data-residency",
+      "source_title": "GitHub Copilot with data residency - GitHub Enterprise Cloud Docs",
+      "source_domain": "docs.github.com",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": null,
+      "accessed_date": "2026-12-02",
+      "excerpt": "Copilot requests processed with this enforcement in place include a 10% increase on AI credits consumption. This reflects the additional infrastructure costs that model providers charge for regional and compliance-certified endpoints.",
+      "freshness_basis": "accessed_date",
+      "freshness_status": "current",
+      "http_status": 200,
+      "excerpt_match": "matched",
+      "denylist_hit": false,
+      "laundered_source_hit": false,
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed on official GitHub Enterprise Cloud Docs (current accessed_date 2026-12-02, excerpt matched).",
+      "id": "E08"
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "pricing",
+      "claim": "Cursor (now Grok Build under The X Subscription) prices Teams seats at $30/user/month (Premium), $100/user/month (Super, 3.75x), and $200/user/month (Ultra, 12.5x), while Enterprise pricing is Custom (Contact Sales).",
+      "numeric_values": [
+        {
+          "label": "cursor_teams_premium_seat",
+          "value": 30,
+          "unit": "USD/user/month"
+        },
+        {
+          "label": "cursor_teams_super_seat",
+          "value": 100,
+          "unit": "USD/user/month"
+        },
+        {
+          "label": "cursor_teams_ultra_seat",
+          "value": 200,
+          "unit": "USD/user/month"
+        }
+      ],
+      "source_url": "https://docs.grok.com/build/agents-window/account/teams/pricing",
+      "source_title": "Team pricing | SpaceXSI Docs",
+      "source_domain": "docs.grok.com",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": "2026-11-24",
+      "accessed_date": "2026-12-02",
+      "excerpt": "There are two business plans: Teams and Enterprise (Custom). On The X Subscription , Teams is priced per seat, and each seat is Premium ($30/user/mo), Super ($100/user/mo), or Ultra ($200/user/mo), the same prices and weekly usage as the matching individual plans.",
+      "freshness_basis": "accessed_date",
+      "freshness_status": "current",
+      "http_status": 200,
+      "excerpt_match": "matched",
+      "denylist_hit": false,
+      "laundered_source_hit": false,
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed on official Grok Build / SpaceXSI Docs (published 2026-11-24, current, excerpt matched).",
+      "id": "E09"
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "pricing",
+      "claim": "On Cursor / Grok Build Teams and Enterprise plans, third-party models (Claude, Gemini) are excluded from weekly pools and incur a $0.25 per million tokens surcharge (Grok Build Token Rate), including on BYOK requests unless cache-read pricing is below $0.10/M.",
+      "numeric_values": [
+        {
+          "label": "grok_build_token_rate_surcharge",
+          "value": 0.25,
+          "unit": "USD/million tokens"
+        }
+      ],
+      "source_url": "https://docs.grok.com/build/agents-window/account/teams/pricing",
+      "source_title": "Team pricing | SpaceXSI Docs",
+      "source_domain": "docs.grok.com",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": "2026-11-24",
+      "accessed_date": "2026-12-02",
+      "excerpt": "The Grok Build Token Rate is $0.25 per million tokens and is charged on eligible third-party model requests.",
+      "freshness_basis": "accessed_date",
+      "freshness_status": "current",
+      "http_status": 200,
+      "excerpt_match": "matched",
+      "denylist_hit": false,
+      "laundered_source_hit": false,
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed on official Grok Build / SpaceXSI Docs (published 2026-11-24, current, excerpt matched); corroborated by user complaints in E39.",
+      "id": "E10"
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "pricing",
+      "claim": "Opting into regional data residency in Cursor / Grok Build incurs a 10% uplift on model pricing for eligible models.",
+      "numeric_values": [
+        {
+          "label": "cursor_regional_residency_uplift",
+          "value": 10,
+          "unit": "percent"
+        }
+      ],
+      "source_url": "https://docs.grok.com/build/agents-window/models-and-pricing",
+      "source_title": "Models & pricing | SpaceXSI Docs",
+      "source_domain": "docs.grok.com",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": "2026-11-23",
+      "accessed_date": "2026-12-02",
+      "excerpt": "Opting in to regional data residency incurs a 10% uplift on Model pricing for eligible Models.",
+      "freshness_basis": "accessed_date",
+      "freshness_status": "current",
+      "http_status": 200,
+      "excerpt_match": "matched",
+      "denylist_hit": false,
+      "laundered_source_hit": false,
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed on official Grok Build / SpaceXSI Docs (published 2026-11-23, current, excerpt matched).",
+      "id": "E11"
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "procurement",
+      "claim": "Cursor Enterprise is SOC 2 Type II, ISO 27001, ISO 42001, and GDPR compliant, but explicitly does not offer on-premises deployment and runs exclusively on AWS cloud infrastructure.",
+      "numeric_values": [],
+      "source_url": "https://cursor.com/enterprise",
+      "source_title": "Cursor for Enterprise \u2014 Trusted by 64% of Fortune 500 companies",
+      "source_domain": "cursor.com",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": "2026-10-16",
+      "accessed_date": "2026-12-02",
+      "excerpt": "Cursor currently operates on SOC 2 Type II compliant AWS infrastructure. While we don't offer on-premises deployment today, our cloud architecture delivers enterprise-grade security controls, data isolation, and performance.",
+      "freshness_basis": "published_date",
+      "freshness_status": "recent",
+      "http_status": 200,
+      "excerpt_match": "matched",
+      "denylist_hit": false,
+      "laundered_source_hit": false,
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed on official Cursor Enterprise page (published 2026-10-16, recent, excerpt matched).",
+      "id": "E12"
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "feature",
+      "claim": "Cognition rebranded Windsurf as Devin Desktop on June 2, 2026, unifying the IDE with an ACP-compatible agent command center and Rust-based Devin Local agent (replacing Cascade).",
+      "numeric_values": [],
+      "source_url": "https://devin.ai/blog/windsurf-is-now-devin-desktop",
+      "source_title": "Windsurf is now Devin Desktop | Devin",
+      "source_domain": "devin.ai",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": "2026-06-02",
+      "accessed_date": "2026-12-02",
+      "excerpt": "We're excited to launch the next generation of Windsurf: Devin Desktop. We're building on the IDE foundation of Windsurf to introduce the command center for managing all your agents in one place.",
+      "freshness_basis": "accessed_date",
+      "freshness_status": "current",
+      "http_status": 200,
+      "excerpt_match": "matched",
+      "denylist_hit": false,
+      "laundered_source_hit": false,
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed on official Devin blog (published 2026-06-02, accessed 2026-12-02); Historical background only (2026-06) structural rebrand corroborated by live windsurf.com redirects in Dec 2026.",
+      "id": "E13"
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "pricing",
+      "claim": "Devin (formerly Windsurf) Teams costs a flat $80/month for up to 100 members with no per-seat fee and no per-member usage allowance\u2014all usage draws from shared on-demand credits at API pricing.",
+      "numeric_values": [
+        {
+          "label": "devin_teams_flat_price",
+          "value": 80,
+          "unit": "USD/month"
+        },
+        {
+          "label": "devin_teams_max_members",
+          "value": 100,
+          "unit": "users"
+        }
+      ],
+      "source_url": "https://devin.ai/pricing",
+      "source_title": "Plans and Pricing | Devin",
+      "source_domain": "devin.ai",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": null,
+      "accessed_date": "2026-12-02",
+      "excerpt": "Teams is a flat $80/month for up to 100 members, with no per-seat price. The subscription is added to your team's shared on-demand credits each month, and any usage beyond that draws from on-demand credits that admins top up as needed.",
+      "freshness_basis": "accessed_date",
+      "freshness_status": "current",
+      "http_status": 200,
+      "excerpt_match": "matched",
+      "denylist_hit": false,
+      "laundered_source_hit": false,
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed on official Devin pricing page (current accessed_date 2026-12-02, excerpt matched).",
+      "id": "E14"
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "pricing",
+      "claim": "Devin Enterprise (and Windsurf Enterprise migration path) is gated behind Contact Sales with no public list price, adding SCIM, RBAC, centralized multi-org admin, and VPC deployment.",
+      "numeric_values": [],
+      "source_url": "https://devin.ai/pricing",
+      "source_title": "Plans and Pricing | Devin",
+      "source_domain": "devin.ai",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": null,
+      "accessed_date": "2026-12-02",
+      "excerpt": "Teams has no per-member allowance: every member's usage draws from the team's shared on-demand credits. Cost per message varies based on the model used, the task size and complexity, and the reasoning required.",
+      "freshness_basis": "accessed_date",
+      "freshness_status": "current",
+      "http_status": 200,
+      "excerpt_match": "matched",
+      "denylist_hit": false,
+      "laundered_source_hit": false,
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed on official Devin pricing page (current accessed_date 2026-12-02, excerpt matched); Enterprise pricing opacity logged in evidence_gaps.",
+      "id": "E15"
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "pricing",
+      "claim": "Anthropic Claude Team (2 to 150 seats, includes Claude Code) prices Standard seats at $20/member/month billed annually ($25 monthly) and Premium seats at $100/member/month billed annually ($125 monthly).",
+      "numeric_values": [
+        {
+          "label": "claude_team_standard_annual",
+          "value": 20,
+          "unit": "USD/user/month"
+        },
+        {
+          "label": "claude_team_standard_monthly",
+          "value": 25,
+          "unit": "USD/user/month"
+        },
+        {
+          "label": "claude_team_premium_annual",
+          "value": 100,
+          "unit": "USD/user/month"
+        },
+        {
+          "label": "claude_team_premium_monthly",
+          "value": 125,
+          "unit": "USD/user/month"
+        },
+        {
+          "label": "claude_team_max_seats",
+          "value": 150,
+          "unit": "seats"
+        }
+      ],
+      "source_url": "https://support.claude.com/en/articles/9266767-what-is-the-team-plan",
+      "source_title": "What is the Team plan? | Claude Help Center",
+      "source_domain": "support.claude.com",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": null,
+      "accessed_date": "2026-12-02",
+      "excerpt": "Team plans require a minimum of two members. Pricing varies by seat type and billing interval: Standard seats $25 per member per month, billed monthly $20 per member per month, billed annually Premium seats $125 per member per month, billed monthly $100 per member per month, billed annually",
+      "freshness_basis": "accessed_date",
+      "freshness_status": "current",
+      "http_status": 200,
+      "excerpt_match": "matched",
+      "denylist_hit": false,
+      "laundered_source_hit": false,
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed on official Claude Help Center (current accessed_date 2026-12-02, excerpt matched).",
+      "id": "E16"
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "pricing",
+      "claim": "Claude Enterprise has a public list seat fee of $20/seat/month billed annually (minimum 20 seats self-serve, 50 sales-assisted), which covers platform access only with zero included token allowance.",
+      "numeric_values": [
+        {
+          "label": "claude_enterprise_seat_price",
+          "value": 20,
+          "unit": "USD/seat/month"
+        },
+        {
+          "label": "claude_enterprise_min_seats_self_serve",
+          "value": 20,
+          "unit": "seats"
+        }
+      ],
+      "source_url": "https://claude.com/pricing/enterprise",
+      "source_title": "Claude Enterprise Plan | Claude by Anthropic",
+      "source_domain": "claude.com",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": null,
+      "accessed_date": "2026-12-02",
+      "excerpt": "US$20 + tax per seat / month, billed annually. Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.",
+      "freshness_basis": "accessed_date",
+      "freshness_status": "current",
+      "http_status": 200,
+      "excerpt_match": "matched",
+      "denylist_hit": false,
+      "laundered_source_hit": false,
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed on official Claude Enterprise pricing page (current accessed_date 2026-12-02, excerpt matched).",
+      "id": "E17"
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "pricing",
+      "claim": "On Claude Enterprise, enabling US-only inference bills usage at 1.1x standard API rates for Claude Opus 4.6, Sonnet 4.6, and later models; no EU-only inference residency option is offered on the Enterprise plan.",
+      "numeric_values": [
+        {
+          "label": "claude_enterprise_us_residency_multiplier",
+          "value": 1.1,
+          "unit": "x API rate"
+        }
+      ],
+      "source_url": "https://support.claude.com/en/articles/11526368-how-am-i-billed-for-my-enterprise-plan",
+      "source_title": "How am I billed for my Enterprise plan? | Claude Help Center",
+      "source_domain": "support.claude.com",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": "2026-10-13",
+      "accessed_date": "2026-12-02",
+      "excerpt": "If your organization has the US-only inference setting turned on, usage is billed at 1.1x standard API rates for Claude Opus 4.6, Claude Sonnet 4.6, and later models.",
+      "freshness_basis": "accessed_date",
+      "freshness_status": "current",
+      "http_status": 200,
+      "excerpt_match": "matched",
+      "denylist_hit": false,
+      "laundered_source_hit": false,
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed on official Claude Help Center (published 2026-10-13, current, excerpt matched).",
+      "id": "E18"
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "pricing",
+      "claim": "Anthropic reports that across enterprise deployments, Claude Code usage averages ~$13 per developer per active day and $150-$250 per developer per month on top of the platform seat fee.",
+      "numeric_values": [
+        {
+          "label": "claude_code_avg_daily_spend",
+          "value": 13,
+          "unit": "USD/developer/active day"
+        },
+        {
+          "label": "claude_code_avg_monthly_spend_low",
+          "value": 150,
+          "unit": "USD/developer/month"
+        },
+        {
+          "label": "claude_code_avg_monthly_spend_high",
+          "value": 250,
+          "unit": "USD/developer/month"
+        }
+      ],
+      "source_url": "https://code.claude.com/docs/en/costs",
+      "source_title": "Manage costs effectively - Claude Code Docs",
+      "source_domain": "code.claude.com",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": null,
+      "accessed_date": "2026-12-02",
+      "excerpt": "Across enterprise deployments, the average cost is around $13 per developer per active day and $150-250 per developer per month, with costs remaining below $30 per active day for 90% of users.",
+      "freshness_basis": "accessed_date",
+      "freshness_status": "current",
+      "http_status": 200,
+      "excerpt_match": "matched",
+      "denylist_hit": false,
+      "laundered_source_hit": false,
+      "verification_status": "verified",
+      "confidence": "medium",
+      "verifier_notes": "Confirmed on official Claude Code Docs (current accessed_date 2026-12-02, excerpt matched) as Anthropic's stated enterprise average. Materially diverges from heavy-user overage reports (E35-E37, E42); logged in conflicts.",
+      "id": "E19"
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "procurement",
+      "claim": "Zero Data Retention (ZDR) for Claude Code is excluded from the standard Claude Enterprise plan, requires separate Anthropic eligibility approval, and disables cloud sessions, artifacts, remote control, and Claude Fable 5.x models.",
+      "numeric_values": [],
+      "source_url": "https://code.claude.com/docs/en/zero-data-retention",
+      "source_title": "Zero data retention - Claude Code Docs",
+      "source_domain": "code.claude.com",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": null,
+      "accessed_date": "2026-12-02",
+      "excerpt": "ZDR is not included in the standard Claude for Enterprise plan and cannot be enabled from your admin settings. It is available to qualified accounts and requires separate enablement by Anthropic.",
+      "freshness_basis": "published_date",
+      "freshness_status": "undated",
+      "http_status": 200,
+      "excerpt_match": "matched",
+      "denylist_hit": false,
+      "laundered_source_hit": false,
+      "verification_status": "verified",
+      "confidence": "medium",
+      "verifier_notes": "Confirmed on official Claude Code Docs (accessed 2026-12-02, excerpt matched). Undated doc, but core ZDR approval requirement is corroborated by dated official policy E80 (2026-10-15); specific Fable 5.x/feature disablement relies on this undated page.",
+      "id": "E20"
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "pricing",
+      "claim": "JetBrains AI prices organizational seats at $20/30-days (AI Pro, 20 credits), $60/30-days (AI Ultimate, 70 credits), and $60 USD (AI Enterprise), with 1 AI credit equal to $1 USD.",
+      "numeric_values": [
+        {
+          "label": "jetbrains_ai_pro_org_price",
+          "value": 20,
+          "unit": "USD/30-days"
+        },
+        {
+          "label": "jetbrains_ai_ultimate_org_price",
+          "value": 60,
+          "unit": "USD/30-days"
+        },
+        {
+          "label": "jetbrains_ai_enterprise_price",
+          "value": 60,
+          "unit": "USD/30-days"
+        },
+        {
+          "label": "jetbrains_ai_credit_value",
+          "value": 1,
+          "unit": "USD/credit"
+        }
+      ],
+      "source_url": "https://www.jetbrains.com/help/ai-assistant/licensing-and-subscriptions.html",
+      "source_title": "JetBrains AI plans and usage | AI Assistant Documentation",
+      "source_domain": "jetbrains.com",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": "2026-10-14",
+      "accessed_date": "2026-12-02",
+      "excerpt": "Each AI credit equals $1 USD charged in your local currency. If you run out of AI credits included in your subscription, you can purchase more to continue using AI features.",
+      "freshness_basis": "accessed_date",
+      "freshness_status": "current",
+      "http_status": 200,
+      "excerpt_match": "matched",
+      "denylist_hit": false,
+      "laundered_source_hit": false,
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed on official JetBrains AI Docs (published 2026-10-14, current, excerpt matched).",
+      "id": "E21"
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "pricing",
+      "claim": "JetBrains explicitly withholds the exact AI credit quota for AI Enterprise while rethinking its quota model, and credit top-up purchases are not yet available for AI Enterprise.",
+      "numeric_values": [],
+      "source_url": "https://www.jetbrains.com/help/ai-assistant/licensing-and-subscriptions.html",
+      "source_title": "JetBrains AI plans and usage | AI Assistant Documentation",
+      "source_domain": "jetbrains.com",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": "2026-10-14",
+      "accessed_date": "2026-12-02",
+      "excerpt": "Currently, we cannot disclose the exact number of AI credits for the AI Enterprise license tier, as we are still rethinking the AI quota model.",
+      "freshness_basis": "accessed_date",
+      "freshness_status": "current",
+      "http_status": 200,
+      "excerpt_match": "matched",
+      "denylist_hit": false,
+      "laundered_source_hit": false,
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed on official JetBrains AI Docs (published 2026-10-14, current, excerpt matched). Undisclosed AI Enterprise credit quota logged in evidence_gaps.",
+      "id": "E22"
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "pricing",
+      "claim": "JetBrains Air governance adds a $20/seat/month Business fee (Enterprise On request) that covers governance, BYOK, and MCP controls only\u2014AI credits are billed separately unless using BYOK.",
+      "numeric_values": [
+        {
+          "label": "jetbrains_air_business_seat_price",
+          "value": 20,
+          "unit": "USD/seat/month"
+        }
+      ],
+      "source_url": "https://www.jetbrains.com/help/air/plans-and-pricing.html",
+      "source_title": "Plans and pricing | JetBrains Air Documentation",
+      "source_domain": "jetbrains.com",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": "2026-11-06",
+      "accessed_date": "2026-12-02",
+      "excerpt": "You buy an AI seat for each user with AI access. The seat lets the user work with AI-powered features, but it doesn't cover their usage, which is charged separately in AI credits .",
+      "freshness_basis": "accessed_date",
+      "freshness_status": "current",
+      "http_status": 200,
+      "excerpt_match": "matched",
+      "denylist_hit": false,
+      "laundered_source_hit": false,
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed on official JetBrains Air Docs (published 2026-11-06, current, excerpt matched).",
+      "id": "E23"
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "pricing",
+      "claim": "Amazon Q Developer Pro lists at $19/month per user with 4,000 LOC/month pooled Java upgrade capacity ($0.003/LOC overage) and no proration on mid-month cancellations.",
+      "numeric_values": [
+        {
+          "label": "amazon_q_developer_pro_price",
+          "value": 19,
+          "unit": "USD/user/month"
+        },
+        {
+          "label": "amazon_q_java_upgrade_overage",
+          "value": 0.003,
+          "unit": "USD/LOC"
+        }
+      ],
+      "source_url": "https://aws.amazon.com/q/developer/pricing/",
+      "source_title": "AI for Software Development \u2013 Amazon Q Developer Pricing \u2013 AWS",
+      "source_domain": "aws.amazon.com",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": null,
+      "accessed_date": "2026-12-02",
+      "excerpt": "Amazon Q Developer Pro subscription are allocated 4,000 LOC per month for upgrades using Amazon Q Developer transformation capabilities for Java upgrades.",
+      "freshness_basis": "accessed_date",
+      "freshness_status": "current",
+      "http_status": 200,
+      "excerpt_match": "matched",
+      "denylist_hit": false,
+      "laundered_source_hit": false,
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed on official AWS Q Developer pricing page (current accessed_date 2026-12-02, excerpt matched).",
+      "id": "E24"
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "feature",
+      "claim": "AWS will discontinue support for Amazon Q Developer IDE plugins on April 30, 2027 and directs enterprise developers to migrate to Kiro.",
+      "numeric_values": [],
+      "source_url": "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/q-developer-ide-end-of-support.html",
+      "source_title": "Amazon Q Developer IDE plugins end of support - Amazon Q Developer",
+      "source_domain": "docs.aws.amazon.com",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": null,
+      "accessed_date": "2026-12-02",
+      "excerpt": "On April 30, 2027, AWS will discontinue support for Amazon Q Developer IDE plugins. For capabilities similar to Amazon Q Developer IDE plugins, explore Kiro to access the latest models and features, including agentic coding, chat and MCP support.",
+      "freshness_basis": "accessed_date",
+      "freshness_status": "current",
+      "http_status": 200,
+      "excerpt_match": "matched",
+      "denylist_hit": false,
+      "laundered_source_hit": false,
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed on official AWS Q Developer Docs (current accessed_date 2026-12-02, excerpt matched).",
+      "id": "E25"
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "pricing",
+      "claim": "AWS Kiro (successor to Amazon Q Developer IDE plugins) prices Teams and Enterprise credit pooling at $20/seat/month (minimum 2 seats) with 500 pooled credits per seat and $0.04 per add-on credit (~20% higher in AWS GovCloud).",
+      "numeric_values": [
+        {
+          "label": "kiro_team_enterprise_seat_price",
+          "value": 20,
+          "unit": "USD/seat/month"
+        },
+        {
+          "label": "kiro_included_credits_per_seat",
+          "value": 500,
+          "unit": "credits/seat/month"
+        },
+        {
+          "label": "kiro_addon_credit_price",
+          "value": 0.04,
+          "unit": "USD/credit"
+        }
+      ],
+      "source_url": "https://kiro.dev/pricing/",
+      "source_title": "Pricing - Kiro",
+      "source_domain": "kiro.dev",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": null,
+      "accessed_date": "2026-12-02",
+      "excerpt": "Plans for teams (of 2 and more) are available for $20/seat/month and come with 500 included credits per seat with an option to purchase credits at $0.04 per add-on credit.",
+      "freshness_basis": "accessed_date",
+      "freshness_status": "current",
+      "http_status": 200,
+      "excerpt_match": "matched",
+      "denylist_hit": false,
+      "laundered_source_hit": false,
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed on official Kiro pricing page (current accessed_date 2026-12-02, excerpt matched).",
+      "id": "E26"
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "pricing",
+      "claim": "Starting October 9, 2026, Google stopped selling new Gemini Code Assist Standard and Enterprise subscriptions and removed Code Assist entitlements from new Gemini Enterprise Standard and Plus subscriptions, transitioning customers to Antigravity.",
+      "numeric_values": [],
+      "source_url": "https://docs.cloud.google.com/gemini/docs/codeassist/sunset",
+      "source_title": "Gemini Code Assist Standard and Enterprise subscriptions | Google Cloud Documentation",
+      "source_domain": "docs.cloud.google.com",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": "2026-12-01",
+      "accessed_date": "2026-12-02",
+      "excerpt": "Starting October 9, 2026, you can no longer purchase new Gemini Code Assist Standard or Enterprise subscriptions. Additionally, new Gemini Enterprise Standard and Plus subscriptions no longer include an entitlement to Gemini Code Assist.",
+      "freshness_basis": "accessed_date",
+      "freshness_status": "current",
+      "http_status": 200,
+      "excerpt_match": "matched",
+      "denylist_hit": false,
+      "laundered_source_hit": false,
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed on official Google Cloud Documentation (published 2026-12-01, current, excerpt matched). Antigravity seat rate opacity logged in evidence_gaps.",
+      "id": "E27"
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "pricing",
+      "claim": "Tabnine removed public list pricing following its integration into Tricentis; tabnine.com/pricing now redirects exclusively to a Tricentis Contact Sales form with no public price disclosure.",
+      "numeric_values": [],
+      "source_url": "https://www.tricentis.com/contact-us?utm_source=www.tabnine.com&utm_medium=referral&utm_campaign=redirect",
+      "source_title": "Contact us - Tricentis",
+      "source_domain": "tricentis.com",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": null,
+      "accessed_date": "2026-12-02",
+      "excerpt": "Talk with a sales expert We love hearing from you. If you have questions or just want more information on our products, our sales team is here to help.",
+      "freshness_basis": "accessed_date",
+      "freshness_status": "current",
+      "http_status": 200,
+      "excerpt_match": "matched",
+      "denylist_hit": false,
+      "laundered_source_hit": false,
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed on official Tricentis Contact Us redirect target (current accessed_date 2026-12-02, excerpt matched).",
+      "id": "E28"
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "feature",
+      "claim": "Tabnine Enterprise supports fully private on-premises or VPC self-hosted deployment and trains its proprietary code models exclusively on permissively licensed open-source code.",
+      "numeric_values": [],
+      "source_url": "https://docs.tabnine.com/main/welcome/readme/tabnine-subscription-plans/enterprise-private-installation",
+      "source_title": "Enterprise (Private Installation) | Tabnine Docs",
+      "source_domain": "docs.tabnine.com",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": null,
+      "accessed_date": "2026-12-02",
+      "excerpt": "Moreover, with Tabnine Enterprise, developers have the flexibility to run the model on-premises or in a VPC, ensuring full control over their data and infrastructure while leveraging the power of Tabnine to comply with enterprise data security policies.",
+      "freshness_basis": "accessed_date",
+      "freshness_status": "current",
+      "http_status": 404,
+      "excerpt_match": "not_found",
+      "denylist_hit": false,
+      "laundered_source_hit": false,
+      "verification_status": "rejected",
+      "confidence": "low",
+      "verifier_notes": "Rejected: source URL returned HTTP 404 and excerpt_match is not_found. Note: fresh counter-evidence search confirmed Kubernetes Private Installation on current tabnine.com documentation, but this cited URL is dead.",
+      "id": "E29"
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "procurement",
+      "claim": "Tabnine SaaS is SOC 2 and GDPR compliant with ephemeral zero-code-storage processing, but its cloud datacenters operate exclusively in US locations (North Virginia and Iowa), requiring Private Installation for EU data residency.",
+      "numeric_values": [],
+      "source_url": "https://docs.tabnine.com/main/welcome/readme/security",
+      "source_title": "Security | Tabnine Docs",
+      "source_domain": "docs.tabnine.com",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": null,
+      "accessed_date": "2026-12-02",
+      "excerpt": "AWS's main datacenter is located in North Virginia on the east coast, GCP's main datacenter is located in Council Bluffs, Iowa, North America, and Heroku's main datacenter is located in Virginia, United States.",
+      "freshness_basis": "published_date",
+      "freshness_status": "undated",
+      "http_status": 404,
+      "excerpt_match": "not_found",
+      "denylist_hit": false,
+      "laundered_source_hit": false,
+      "verification_status": "rejected",
+      "confidence": "low",
+      "verifier_notes": "Rejected: source URL returned HTTP 404, excerpt_match is not_found, and freshness_status is undated. Note: fresh search confirmed AWS VA/GCP IA/Heroku VA SaaS datacenters on current tabnine.com security docs, but this cited URL is dead.",
+      "id": "E30"
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "pricing",
+      "claim": "Augment Code (Harness) offers flat team pricing at $20/month (Standard) and $100/month (Business) for up to 50 seats with Custom Enterprise pricing, but adds a flat 40% service fee on top of public LLM API list prices for inference.",
+      "numeric_values": [
+        {
+          "label": "augment_standard_flat_price",
+          "value": 20,
+          "unit": "USD/month"
+        },
+        {
+          "label": "augment_business_flat_price",
+          "value": 100,
+          "unit": "USD/month"
+        },
+        {
+          "label": "augment_llm_service_fee",
+          "value": 40,
+          "unit": "percent"
+        }
+      ],
+      "source_url": "https://www.augmentcode.com/pricing",
+      "source_title": "Augment Code Pricing - Standard, Business, and Enterprise Plans | Augment Code",
+      "source_domain": "augmentcode.com",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": null,
+      "accessed_date": "2026-12-02",
+      "excerpt": "LLM : model inference, billed at the provider's public API list price Service fee : a flat 40% fee on LLM usage (no fee on compute)",
+      "freshness_basis": "accessed_date",
+      "freshness_status": "current",
+      "http_status": 200,
+      "excerpt_match": "matched",
+      "denylist_hit": false,
+      "laundered_source_hit": false,
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed on official Augment Code pricing page (current accessed_date 2026-12-02, excerpt matched).",
+      "id": "E31"
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "pricing",
+      "claim": "Sourcegraph Enterprise (including Cody/Deep Search and MCP server) requires a minimum $16,000 annual contract with custom sales quoting, org-wide credit pooling, and single-tenant cloud or self-hosted deployment.",
+      "numeric_values": [
+        {
+          "label": "sourcegraph_enterprise_min_annual_contract",
+          "value": 16000,
+          "unit": "USD/year"
+        }
+      ],
+      "source_url": "https://sourcegraph.com/pricing",
+      "source_title": "Pricing | Sourcegraph",
+      "source_domain": "sourcegraph.com",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": null,
+      "accessed_date": "2026-12-02",
+      "excerpt": "Starting at $16K Minimum annual contract. Includes credits for AI features; scales with team size",
+      "freshness_basis": "accessed_date",
+      "freshness_status": "current",
+      "http_status": 200,
+      "excerpt_match": "matched",
+      "denylist_hit": false,
+      "laundered_source_hit": false,
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed on official Sourcegraph pricing page (current accessed_date 2026-12-02, excerpt matched).",
+      "id": "E32"
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "pricing",
+      "claim": "OpenAI bundles Codex into ChatGPT Business at $20/user/month billed annually ($25 monthly, 2+ users) and offers Custom Contact Sales pricing for ChatGPT Enterprise with SCIM, EKM, Compliance API, and data residency controls.",
+      "numeric_values": [
+        {
+          "label": "chatgpt_business_annual_seat_price",
+          "value": 20,
+          "unit": "USD/user/month"
+        },
+        {
+          "label": "chatgpt_business_monthly_seat_price",
+          "value": 25,
+          "unit": "USD/user/month"
+        }
+      ],
+      "source_url": "https://learn.chatgpt.com/docs/pricing",
+      "source_title": "Pricing | ChatGPT Learn",
+      "source_domain": "learn.chatgpt.com",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": null,
+      "accessed_date": "2026-12-02",
+      "excerpt": "Bring Codex into your startup or growing business. $20 / user / month* Get Business Access ChatGPT and Codex across desktop and mobile apps",
+      "freshness_basis": "accessed_date",
+      "freshness_status": "current",
+      "http_status": 200,
+      "excerpt_match": "matched",
+      "denylist_hit": false,
+      "laundered_source_hit": false,
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed on official ChatGPT Learn pricing page (current accessed_date 2026-12-02, excerpt matched).",
+      "id": "E33"
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "pricing",
+      "claim": "OpenAI states that enterprise Codex usage averages approximately $100-$200 per developer per month when accounting for model selection, concurrent instances, automations, and 2x-6x Fast/Ultrafast speed multipliers.",
+      "numeric_values": [
+        {
+          "label": "openai_codex_avg_monthly_spend_low",
+          "value": 100,
+          "unit": "USD/developer/month"
+        },
+        {
+          "label": "openai_codex_avg_monthly_spend_high",
+          "value": 200,
+          "unit": "USD/developer/month"
+        }
+      ],
+      "source_url": "https://help.openai.com/en/articles/11481834-chatgpt-rate-card-business-enterpriseedu-credit-based-pricing",
+      "source_title": "ChatGPT Rate Card (Business, Enterprise/Edu credit-based pricing) | OpenAI Help Center",
+      "source_domain": "help.openai.com",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": "2026-12-01",
+      "accessed_date": "2026-12-02",
+      "excerpt": "On average, Codex costs approximately $100\u2013$200 per developer per month, though actual costs vary significantly depending on the model used, the number of concurrent instances, automations, and fast mode.",
+      "freshness_basis": "accessed_date",
+      "freshness_status": "current",
+      "http_status": 200,
+      "excerpt_match": "matched",
+      "denylist_hit": false,
+      "laundered_source_hit": false,
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed on official OpenAI Help Center rate card (published 2026-12-01, current, excerpt matched).",
+      "id": "E34"
+    },
+    {
+      "role": "voice-of-customer",
+      "category": "customer_pain",
+      "claim": "Organizations are clawing back Claude access due to chronic consumption billing overages and inability to get normalized enterprise billing rates from Anthropic sales, prompting shifts toward Gemini flat-rate plans.",
+      "numeric_values": [],
+      "source_url": "https://news.ycombinator.com/item?id=50415628",
+      "source_title": "Goldman Sachs is pulling Claude Code from its bankers and traders (HN comment 50416136)",
+      "source_domain": "news.ycombinator.com",
+      "source_type": "community",
+      "source_tier": 1,
+      "published_date": "2026-11-08",
+      "accessed_date": "2026-12-02",
+      "excerpt": "At our org they have been clawing back Claude access because of chronic billing overages. Budgets are tight and consumption billing models are being stamped down on everywhere.",
+      "freshness_basis": "published_date",
+      "freshness_status": "current",
+      "http_status": 200,
+      "excerpt_match": "matched",
+      "denylist_hit": false,
+      "laundered_source_hit": false,
+      "verification_status": "verified",
+      "confidence": "medium",
+      "verifier_notes": "Confirmed HN practitioner report (2026-11-08, current, excerpt matched). Single-org anecdote; represents heavy-usage billing friction conflicting with E19 average guidance.",
+      "id": "E35"
+    },
+    {
+      "role": "voice-of-customer",
+      "category": "customer_pain",
+      "claim": "Practitioners report that Anthropic and OpenAI enterprise pricing forces large businesses onto raw API-rate billing where heavy developers can spend $200/day rather than $200/month on individual subscriptions.",
+      "numeric_values": [
+        {
+          "label": "feasible_enterprise_api_daily_spend",
+          "value": 200,
+          "unit": "USD/day"
+        },
+        {
+          "label": "individual_subscription_monthly_price",
+          "value": 200,
+          "unit": "USD/month"
+        }
+      ],
+      "source_url": "https://news.ycombinator.com/item?id=50145507",
+      "source_title": "If you don't run your own LLM proxy, how do you know whats going on? (HN comment 50148742)",
+      "source_domain": "news.ycombinator.com",
+      "source_type": "community",
+      "source_tier": 1,
+      "published_date": "2026-10-19",
+      "accessed_date": "2026-12-02",
+      "excerpt": "developed a enterprise pricing structure that openly coerced large businesses to pay API prices where it was feasible to spend $200/day rather than the comparatively cheap $200/mo.",
+      "freshness_basis": "published_date",
+      "freshness_status": "recent",
+      "http_status": 200,
+      "excerpt_match": "matched",
+      "denylist_hit": false,
+      "laundered_source_hit": false,
+      "verification_status": "verified",
+      "confidence": "medium",
+      "verifier_notes": "Confirmed HN practitioner report (2026-10-19, recent, excerpt matched). Anecdotal upper-bound API burn ($200/day); consistent with E17 unbundled Enterprise API billing.",
+      "id": "E36"
+    },
+    {
+      "role": "voice-of-customer",
+      "category": "customer_pain",
+      "claim": "Individual power users comparing Claude Max ($200/month) against API-key billing report burning through $200 in just 2\u20133 days on raw API pricing.",
+      "numeric_values": [
+        {
+          "label": "claude_max_monthly_price",
+          "value": 200,
+          "unit": "USD/month"
+        },
+        {
+          "label": "api_burn_to_200_usd_low",
+          "value": 2,
+          "unit": "days"
+        },
+        {
+          "label": "api_burn_to_200_usd_high",
+          "value": 3,
+          "unit": "days"
+        }
+      ],
+      "source_url": "https://news.ycombinator.com/item?id=50145507",
+      "source_title": "If you don't run your own LLM proxy, how do you know whats going on? (HN comment 50147314)",
+      "source_domain": "news.ycombinator.com",
+      "source_type": "community",
+      "source_tier": 1,
+      "published_date": "2026-10-19",
+      "accessed_date": "2026-12-02",
+      "excerpt": "I'm in on the 20x claude max ($200/month) and I either max my weekly limit every week or come really close. But it only took 2-3 days to hit $200 spend with api keys.",
+      "freshness_basis": "published_date",
+      "freshness_status": "recent",
+      "http_status": 200,
+      "excerpt_match": "matched",
+      "denylist_hit": false,
+      "laundered_source_hit": false,
+      "verification_status": "verified",
+      "confidence": "medium",
+      "verifier_notes": "Confirmed HN practitioner report (2026-10-19, recent, excerpt matched). Heavy individual power-user datapoint.",
+      "id": "E37"
+    },
+    {
+      "role": "voice-of-customer",
+      "category": "customer_pain",
+      "claim": "Teams report switching away from API-rate billing through Cursor after averaging $100\u2013$300 per day, noting enterprise customers are pushed onto API-based billing.",
+      "numeric_values": [
+        {
+          "label": "cursor_api_daily_spend_low",
+          "value": 100,
+          "unit": "USD/day"
+        },
+        {
+          "label": "cursor_api_daily_spend_high",
+          "value": 300,
+          "unit": "USD/day"
+        }
+      ],
+      "source_url": "https://news.ycombinator.com/item?id=50394906",
+      "source_title": "Anthropic IPO buyers see valuation as low as $1.1T (HN comment 50402850)",
+      "source_domain": "news.ycombinator.com",
+      "source_type": "community",
+      "source_tier": 1,
+      "published_date": "2026-11-07",
+      "accessed_date": "2026-12-02",
+      "excerpt": "We recently switched from paying API prices via Cursor to a Claude subscription. Before we'd be averaging $100-$300 per day",
+      "freshness_basis": "published_date",
+      "freshness_status": "current",
+      "http_status": 200,
+      "excerpt_match": "matched",
+      "denylist_hit": false,
+      "laundered_source_hit": false,
+      "verification_status": "verified",
+      "confidence": "medium",
+      "verifier_notes": "Confirmed HN practitioner report (2026-11-07, current, excerpt matched). Single-team anecdote.",
+      "id": "E38"
+    },
+    {
+      "role": "voice-of-customer",
+      "category": "customer_pain",
+      "claim": "Cursor Ultra power users report split model-credit pools exhausting third-party model credits within a few days while Grok usage stays below 20% by month-end.",
+      "numeric_values": [
+        {
+          "label": "grok_usage_share_at_month_end",
+          "value": 20,
+          "unit": "percent"
+        }
+      ],
+      "source_url": "https://news.ycombinator.com/item?id=50703885",
+      "source_title": "Today, Cursor Becomes Grok Build (HN comment 50705313)",
+      "source_domain": "news.ycombinator.com",
+      "source_type": "community",
+      "source_tier": 1,
+      "published_date": "2026-11-30",
+      "accessed_date": "2026-12-02",
+      "excerpt": "My previous month of Cursor Ultra ended in a way that my \"other models\" where out of credits after a few days while my overall Grok usage stayed below 20% at the end of the month.",
+      "freshness_basis": "published_date",
+      "freshness_status": "current",
+      "http_status": 200,
+      "excerpt_match": "matched",
+      "denylist_hit": false,
+      "laundered_source_hit": false,
+      "verification_status": "verified",
+      "confidence": "medium",
+      "verifier_notes": "Confirmed HN practitioner report (2026-11-30, current, excerpt matched); aligns with official E10 third-party model exclusion.",
+      "id": "E39"
+    },
+    {
+      "role": "voice-of-customer",
+      "category": "customer_pain",
+      "claim": "Production coding-agent telemetry across Oct 24\u2013Nov 22, 2026 shows 23.1% of Claude coding bills go to rebuilding prompt caches expired during developer pauses due to Claude's default 5-minute TTL (vs. 9.3% on GPT with a 30-minute TTL).",
+      "numeric_values": [
+        {
+          "label": "claude_bill_share_cache_rebuild",
+          "value": 23.1,
+          "unit": "percent"
+        },
+        {
+          "label": "gpt_bill_share_cache_rebuild",
+          "value": 9.3,
+          "unit": "percent"
+        }
+      ],
+      "source_url": "https://www.requesty.ai/blog/claude-5-minute-prompt-cache",
+      "source_title": "Claude 5-minute prompt cache vs GPT 30-minute cache: the cost of pauses",
+      "source_domain": "requesty.ai",
+      "source_type": "blog",
+      "source_tier": 2,
+      "published_date": "2026-12-01",
+      "accessed_date": "2026-12-02",
+      "excerpt": "across 30 days of coding-agent traffic (october 24 to november 22, 2026), 23.1% of the total claude bill across claude code, opencode, codex, pi, and kilo went to rebuilding prompt caches",
+      "freshness_basis": "published_date",
+      "freshness_status": "current",
+      "http_status": 200,
+      "excerpt_match": "matched",
+      "denylist_hit": false,
+      "laundered_source_hit": false,
+      "verification_status": "verified",
+      "confidence": "medium",
+      "verifier_notes": "Confirmed primary gateway telemetry blog (Requesty, 2026-12-01, current, excerpt matched). Note sample reflects Requesty proxy coding-agent traffic rather than all enterprise deployments.",
+      "id": "E40"
+    },
+    {
+      "role": "voice-of-customer",
+      "category": "customer_pain",
+      "claim": "Across 1,358 developers tracking local Claude Code logs with ccusage, median API-equivalent spend is $1,612/month and 86% exceed Anthropic's $150\u2013$250/month enterprise guidance, with the top 10% driving 56% of spend.",
+      "numeric_values": [
+        {
+          "label": "median_api_equivalent_spend",
+          "value": 1612,
+          "unit": "USD/month"
+        },
+        {
+          "label": "share_exceeding_250_usd",
+          "value": 86,
+          "unit": "percent"
+        },
+        {
+          "label": "sample_developers",
+          "value": 1358,
+          "unit": "developers"
+        }
+      ],
+      "source_url": "https://www.viberank.app/blog/how-much-does-claude-code-cost",
+      "source_title": "Claude Code Pricing (2026): Plans vs What Devs Really Spend",
+      "source_domain": "viberank.app",
+      "source_type": "blog",
+      "source_tier": 2,
+      "published_date": "2026-12-01",
+      "accessed_date": "2026-12-02",
+      "excerpt": "Anthropic reports $150-$250 per developer per month. Across 1,358 developers who measure their own usage, the median is $1,612/month and 86% exceed $250.",
+      "freshness_basis": "published_date",
+      "freshness_status": "current",
+      "http_status": 200,
+      "excerpt_match": "not_found",
+      "denylist_hit": false,
+      "laundered_source_hit": false,
+      "verification_status": "rejected",
+      "confidence": "low",
+      "verifier_notes": "Rejected: excerpt_match is not_found on HTTP 200 response. Additionally, fresh search shows Viberank ccusage leaderboard data is heavily right-skewed (p10 $185/mo to p99 $49,083/mo) due to self-selected CLI power-user bias.",
+      "id": "E41"
+    },
+    {
+      "role": "voice-of-customer",
+      "category": "customer_pain",
+      "claim": "Claude Code users report hitting 5-hour usage limits rapidly during multi-subagent review/rework loops (159.2M cache-read tokens in one 5-hour window) without automated warnings or human support escalation.",
+      "numeric_values": [
+        {
+          "label": "cache_read_tokens_in_5h",
+          "value": 159222795,
+          "unit": "tokens"
+        }
+      ],
+      "source_url": "https://github.com/anthropics/claude-code/issues/113339",
+      "source_title": "Max plan usage limit hit within hours: long sessions with subagents burn 159M cache-read tokens in 5 h",
+      "source_domain": "github.com",
+      "source_type": "community",
+      "source_tier": 1,
+      "published_date": "2026-12-01",
+      "accessed_date": "2026-12-02",
+      "excerpt": "For several months my usage limit has run out within hours of normal work. I measured one 5-hour window (1 Dec 2026, 15:51-20:51 IST)",
+      "freshness_basis": "published_date",
+      "freshness_status": "current",
+      "http_status": 200,
+      "excerpt_match": "matched",
+      "denylist_hit": false,
+      "laundered_source_hit": false,
+      "verification_status": "verified",
+      "confidence": "medium",
+      "verifier_notes": "Confirmed primary GitHub issue telemetry log (2026-12-01, current, excerpt matched). Single-user edge case demonstrating subagent cache-token spikes.",
+      "id": "E42"
+    },
+    {
+      "role": "voice-of-customer",
+      "category": "customer_pain",
+      "claim": "GitHub Copilot practitioners report sharp unpredictability in monthly credit burn, citing a single repository question consuming 35% of monthly premium credits and pushing users to offload drafting to M365 Copilot or local models.",
+      "numeric_values": [
+        {
+          "label": "single_chat_credit_burn",
+          "value": 35,
+          "unit": "percent"
+        }
+      ],
+      "source_url": "https://news.ycombinator.com/item?id=50429407",
+      "source_title": "I'm not convinced the AI bubble exists (HN comment 50429407)",
+      "source_domain": "news.ycombinator.com",
+      "source_type": "community",
+      "source_tier": 1,
+      "published_date": "2026-11-09",
+      "accessed_date": "2026-12-02",
+      "excerpt": "35% of my monthly premium credits gone before the one chat completes.",
+      "freshness_basis": "published_date",
+      "freshness_status": "current",
+      "http_status": 200,
+      "excerpt_match": "matched",
+      "denylist_hit": false,
+      "laundered_source_hit": false,
+      "verification_status": "verified",
+      "confidence": "medium",
+      "verifier_notes": "Confirmed HN practitioner report (2026-11-09, current, excerpt matched). Single-user anecdote illustrating large-context credit burn.",
+      "id": "E43"
+    },
+    {
+      "role": "voice-of-customer",
+      "category": "customer_pain",
+      "claim": "Under GitHub Copilot's transition to token-based AI Credits, basic autocomplete fits within included seat allowances ($19 Business / $39 Enterprise), while heavy agentic workflows and advanced models risk uncontrolled consumption without FinOps governance.",
+      "numeric_values": [
+        {
+          "label": "copilot_business_seat_price",
+          "value": 19,
+          "unit": "USD/user/month"
+        },
+        {
+          "label": "copilot_enterprise_seat_price",
+          "value": 39,
+          "unit": "USD/user/month"
+        }
+      ],
+      "source_url": "https://www.eficode.com/insights/blog/turning-github-copilot-usage-based-billing-into-a-competitive-advantage",
+      "source_title": "Turning GitHub Copilot usage-based billing into a competitive advantage",
+      "source_domain": "eficode.com",
+      "source_type": "blog",
+      "source_tier": 2,
+      "published_date": "2026-09-22",
+      "accessed_date": "2026-12-02",
+      "excerpt": "basic copilot usage may continue to fit within included credits, while heavier use of advanced models, large context, and agentic workflows may require closer monitoring and governance.",
+      "freshness_basis": "published_date",
+      "freshness_status": "recent",
+      "http_status": 200,
+      "excerpt_match": "matched",
+      "denylist_hit": false,
+      "laundered_source_hit": false,
+      "verification_status": "verified",
+      "confidence": "medium",
+      "verifier_notes": "Confirmed consultancy blog analysis (Eficode, 2026-09-22, recent, excerpt matched); aligns with official Copilot pricing E01/E02/E04.",
+      "id": "E44"
+    },
+    {
+      "role": "voice-of-customer",
+      "category": "customer_pain",
+      "claim": "Practitioners report that AI coding agents shift the engineering bottleneck to code review while eroding human code ownership and reviewer qualification.",
+      "numeric_values": [],
+      "source_url": "https://news.ycombinator.com/item?id=50538303",
+      "source_title": "Harvard researchers find AI coding agents shifted the bottleneck to code review (HN comment 50539629)",
+      "source_domain": "news.ycombinator.com",
+      "source_type": "community",
+      "source_tier": 1,
+      "published_date": "2026-11-17",
+      "accessed_date": "2026-12-02",
+      "excerpt": "The problem is that when nobody writes code or feels ownership over it anymore, nobody will be qualified to or really interested in doing the code reviews.",
+      "freshness_basis": "published_date",
+      "freshness_status": "current",
+      "http_status": 200,
+      "excerpt_match": "matched",
+      "denylist_hit": false,
+      "laundered_source_hit": false,
+      "verification_status": "verified",
+      "confidence": "medium",
+      "verifier_notes": "Confirmed HN practitioner commentary (2026-11-17, current, excerpt matched); corroborated by LinearB counter-evidence showing longer AI PR review queues.",
+      "id": "E45"
+    },
+    {
+      "role": "voice-of-customer",
+      "category": "customer_pain",
+      "claim": "Heavy agentic coding users (~5-6 concurrent agents, ~$3,000/month token spend) warn that unsupervised agents produce over-architected, unreadable code without strict human architectural taste and review.",
+      "numeric_values": [],
+      "source_url": "https://ben.stolovitz.com/posts/how-use-ai-oct-2026/",
+      "source_title": "How I use AI (Oct 2026)",
+      "source_domain": "ben.stolovitz.com",
+      "source_type": "blog",
+      "source_tier": 1,
+      "published_date": "2026-10-31",
+      "accessed_date": "2026-12-02",
+      "excerpt": "left to run on their own, agents will build poorly-functioning, over-architected, unreadable, self-congratulatory piles of slop.",
+      "freshness_basis": "published_date",
+      "freshness_status": "recent",
+      "http_status": 200,
+      "excerpt_match": "matched",
+      "denylist_hit": false,
+      "laundered_source_hit": false,
+      "verification_status": "verified",
+      "confidence": "medium",
+      "verifier_notes": "Confirmed independent engineering blog (2026-10-31, recent, excerpt matched).",
+      "id": "E46"
+    },
+    {
+      "role": "voice-of-customer",
+      "category": "customer_pain",
+      "claim": "Practitioners express skepticism over monorepo change-volume metrics (2,500 to >30,000 changes/day at Anthropic) and report that coaxing Claude Code into stable production code still introduces frequent small bugs.",
+      "numeric_values": [],
+      "source_url": "https://news.ycombinator.com/item?id=50116568",
+      "source_title": "How the Claude Code team does code review (HN comment 50116699)",
+      "source_domain": "news.ycombinator.com",
+      "source_type": "community",
+      "source_tier": 1,
+      "published_date": "2026-10-16",
+      "accessed_date": "2026-12-02",
+      "excerpt": "My own attempts to coax it into coding anything stable just ends up with loads of small bugs",
+      "freshness_basis": "published_date",
+      "freshness_status": "recent",
+      "http_status": 200,
+      "excerpt_match": "matched",
+      "denylist_hit": false,
+      "laundered_source_hit": false,
+      "verification_status": "verified",
+      "confidence": "medium",
+      "verifier_notes": "Confirmed HN practitioner commentary (2026-10-16, recent, excerpt matched).",
+      "id": "E47"
+    },
+    {
+      "role": "voice-of-customer",
+      "category": "customer_pain",
+      "claim": "Claude Code practitioners complain of workflow-breaking product changes shipped without notice, enabled by default without opt-out controls or documentation (such as injecting session links into commit messages and auto-compacting sessions).",
+      "numeric_values": [],
+      "source_url": "https://news.ycombinator.com/item?id=50116568",
+      "source_title": "How the Claude Code team does code review (HN comment 50117154)",
+      "source_domain": "news.ycombinator.com",
+      "source_type": "community",
+      "source_tier": 1,
+      "published_date": "2026-10-16",
+      "accessed_date": "2026-12-02",
+      "excerpt": "These are the people who regularly ship changes that affect people's workflows directly without notice, enabled by default and even without the ability to turn them off until later versions",
+      "freshness_basis": "published_date",
+      "freshness_status": "recent",
+      "http_status": 200,
+      "excerpt_match": "matched",
+      "denylist_hit": false,
+      "laundered_source_hit": false,
+      "verification_status": "verified",
+      "confidence": "medium",
+      "verifier_notes": "Confirmed HN practitioner commentary (2026-10-16, recent, excerpt matched).",
+      "id": "E48"
+    },
+    {
+      "role": "voice-of-customer",
+      "category": "customer_pain",
+      "claim": "Claude Code VS Code/Windows users documented a ~2.5x jump in context growth per user message (29k to 75k tokens across 88 sessions) in Opus 5.5, forcing much more frequent session compaction.",
+      "numeric_values": [
+        {
+          "label": "context_growth_before",
+          "value": 29000,
+          "unit": "tokens/message"
+        },
+        {
+          "label": "context_growth_after",
+          "value": 75000,
+          "unit": "tokens/message"
+        }
+      ],
+      "source_url": "https://github.com/anthropics/claude-code/issues/112194",
+      "source_title": "[MODEL] Opus 5.5 context fills ~2.5x faster per user message since 2026-11-23 ~18:20 UTC",
+      "source_domain": "github.com",
+      "source_type": "community",
+      "source_tier": 1,
+      "published_date": "2026-11-25",
+      "accessed_date": "2026-12-02",
+      "excerpt": "Opus 5.5 batches many more tool calls per step and reads much larger chunks per command. Context fills far faster and I have to compact much more often.",
+      "freshness_basis": "published_date",
+      "freshness_status": "current",
+      "http_status": 200,
+      "excerpt_match": "matched",
+      "denylist_hit": false,
+      "laundered_source_hit": false,
+      "verification_status": "verified",
+      "confidence": "medium",
+      "verifier_notes": "Confirmed primary GitHub issue report (2026-11-25, current, excerpt matched). Single-user 88-session measurement.",
+      "id": "E49"
+    },
+    {
+      "role": "voice-of-customer",
+      "category": "procurement",
+      "claim": "Practitioners highlight that Zero Data Retention (ZDR) is distinct from no-training assurances and that neither OpenAI Codex nor Claude provides ZDR by default outside enterprise plans.",
+      "numeric_values": [],
+      "source_url": "https://news.ycombinator.com/item?id=50535885",
+      "source_title": "MAI Code 2 and Code 2 Flash (HN comment 50701444)",
+      "source_domain": "news.ycombinator.com",
+      "source_type": "community",
+      "source_tier": 1,
+      "published_date": "2026-11-30",
+      "accessed_date": "2026-12-02",
+      "excerpt": "ZDR is different from not training on your data. Codex and Claude defo dont have that by default, you need the enterprise plans for it.",
+      "freshness_basis": "published_date",
+      "freshness_status": "current",
+      "http_status": 200,
+      "excerpt_match": "matched",
+      "denylist_hit": false,
+      "laundered_source_hit": false,
+      "verification_status": "verified",
+      "confidence": "medium",
+      "verifier_notes": "Confirmed HN practitioner commentary (2026-11-30, current, excerpt matched); corroborated by official Anthropic ZDR scope in E80.",
+      "id": "E50"
+    },
+    {
+      "role": "voice-of-customer",
+      "category": "procurement",
+      "claim": "German practitioner GDPR audits of Claude Code warn that default feedback commands and telemetry can transmit client conversations in bug reports for five-year retention unless explicitly disabled.",
+      "numeric_values": [
+        {
+          "label": "bug_report_retention_years",
+          "value": 5,
+          "unit": "years"
+        }
+      ],
+      "source_url": "https://www.antonioblago.com/blog/claude-code-privacy-gdpr",
+      "source_title": "Claude Code Privacy and GDPR: A Practical Guide 2026",
+      "source_domain": "antonioblago.com",
+      "source_type": "blog",
+      "source_tier": 1,
+      "published_date": "2026-11-01",
+      "accessed_date": "2026-12-02",
+      "excerpt": "Switching off feedback commands and telemetry prevents accidental bug reports from sending entire client conversations to Anthropic where they would be kept for five years.",
+      "freshness_basis": "published_date",
+      "freshness_status": "recent",
+      "http_status": 200,
+      "excerpt_match": "matched",
+      "denylist_hit": false,
+      "laundered_source_hit": false,
+      "verification_status": "verified",
+      "confidence": "medium",
+      "verifier_notes": "Confirmed independent German GDPR review (2026-11-01, recent, excerpt matched).",
+      "id": "E51"
+    },
+    {
+      "role": "voice-of-customer",
+      "category": "procurement",
+      "claim": "EU GDPR reviews emphasize that commercial Team/Enterprise/API plans include automatic DPAs and default training exclusion, whereas consumer Free/Pro/Max accounts (even when running Claude Code) lack DPAs and permit training unless toggled off.",
+      "numeric_values": [],
+      "source_url": "https://kevinwelter.com/en/blog/claude-datenschutz-dsgvo",
+      "source_title": "Claude Privacy and GDPR: What Applies",
+      "source_domain": "kevinwelter.com",
+      "source_type": "blog",
+      "source_tier": 1,
+      "published_date": "2026-10-15",
+      "accessed_date": "2026-12-02",
+      "excerpt": "the decisive difference isn't primarily the price, it's whether you're on a consumer account or a commercial product.",
+      "freshness_basis": "published_date",
+      "freshness_status": "recent",
+      "http_status": 200,
+      "excerpt_match": "matched",
+      "denylist_hit": false,
+      "laundered_source_hit": false,
+      "verification_status": "verified",
+      "confidence": "medium",
+      "verifier_notes": "Confirmed independent EU GDPR review (2026-10-15, recent, excerpt matched).",
+      "id": "E52"
+    },
+    {
+      "role": "voice-of-customer",
+      "category": "procurement",
+      "claim": "Enterprise/Windows desktop users report Claude Code's sandbox proxy returning 403 blocked-by-allowlist errors that ignore configured allowlists and block package managers like npm and PyPI.",
+      "numeric_values": [],
+      "source_url": "https://github.com/anthropics/claude-code/issues/107324",
+      "source_title": "Sandbox: 403 Forbidden, X-Proxy-Error: blocked-by-allowlist, allowlist ignored, even package manager fails",
+      "source_domain": "github.com",
+      "source_type": "community",
+      "source_tier": 1,
+      "published_date": "2026-11-04",
+      "accessed_date": "2026-12-02",
+      "excerpt": "The Claude Desktop sandbox (Linux VM used for folder access) cannot reach anything outside, even though the required domains are allowlisted or unrestricted access is enabled.",
+      "freshness_basis": "published_date",
+      "freshness_status": "current",
+      "http_status": 200,
+      "excerpt_match": "matched",
+      "denylist_hit": false,
+      "laundered_source_hit": false,
+      "verification_status": "verified",
+      "confidence": "medium",
+      "verifier_notes": "Confirmed primary GitHub issue bug report (2026-11-04, current, excerpt matched).",
+      "id": "E53"
+    },
+    {
+      "role": "voice-of-customer",
+      "category": "procurement",
+      "claim": "Practitioners report that despite executive rhetoric, many Fortune 500 enterprises maintain blanket AI bans over data-leakage concerns, leaving entire engineering teams without approved AI coding tools.",
+      "numeric_values": [],
+      "source_url": "https://news.ycombinator.com/item?id=50427294",
+      "source_title": "I'm not convinced the AI bubble exists (HN comment 50427294)",
+      "source_domain": "news.ycombinator.com",
+      "source_type": "community",
+      "source_tier": 1,
+      "published_date": "2026-11-09",
+      "accessed_date": "2026-12-02",
+      "excerpt": "A lot of orgs are concerned about data leakage and just have a blanket AI ban.",
+      "freshness_basis": "published_date",
+      "freshness_status": "current",
+      "http_status": 200,
+      "excerpt_match": "matched",
+      "denylist_hit": false,
+      "laundered_source_hit": false,
+      "verification_status": "verified",
+      "confidence": "medium",
+      "verifier_notes": "Confirmed HN practitioner commentary (2026-11-09, current, excerpt matched). Qualitative sentiment without quantitative enterprise incidence rate.",
+      "id": "E54"
+    },
+    {
+      "role": "voice-of-customer",
+      "category": "customer_pain",
+      "claim": "Cursor's Nov 30, 2026 rebrand to Grok Build alongside IDE interface abandonment and buggy agent-window migration triggered immediate developer frustration and migration requests.",
+      "numeric_values": [],
+      "source_url": "https://news.ycombinator.com/item?id=50703885",
+      "source_title": "Today, Cursor Becomes Grok Build (HN comment 50707297)",
+      "source_domain": "news.ycombinator.com",
+      "source_type": "community",
+      "source_tier": 1,
+      "published_date": "2026-11-30",
+      "accessed_date": "2026-12-02",
+      "excerpt": "The whole app honestly feels like it's mid-migration. They abandoned the IDE interface, and are in progress of rebuilding the agent window (but the beta version is buggy).",
+      "freshness_basis": "published_date",
+      "freshness_status": "current",
+      "http_status": 200,
+      "excerpt_match": "matched",
+      "denylist_hit": false,
+      "laundered_source_hit": false,
+      "verification_status": "verified",
+      "confidence": "medium",
+      "verifier_notes": "Confirmed HN practitioner commentary on Nov 30 Grok Build rebrand (2026-11-30, current, excerpt matched).",
+      "id": "E55"
+    },
+    {
+      "role": "voice-of-customer",
+      "category": "customer_pain",
+      "claim": "Longtime JetBrains customers report confusion and abandonment ahead of 2027 price hikes due to repeated AI product churn (AI Assistant, Junie, standalone Air, then folding Air back into IDEs) and API-only Anthropic support.",
+      "numeric_values": [],
+      "source_url": "https://news.ycombinator.com/item?id=50702138",
+      "source_title": "JetBrains raises IDE prices starting February 2027 (HN comment 50707286)",
+      "source_domain": "news.ycombinator.com",
+      "source_type": "community",
+      "source_tier": 1,
+      "published_date": "2026-11-30",
+      "accessed_date": "2026-12-02",
+      "excerpt": "Most recently I downloaded Air (from JetBrains) and started setting it up before I found it would only work with API tokens for Anthropic which was a deal breaker.",
+      "freshness_basis": "published_date",
+      "freshness_status": "current",
+      "http_status": 200,
+      "excerpt_match": "not_found",
+      "denylist_hit": false,
+      "laundered_source_hit": false,
+      "verification_status": "rejected",
+      "confidence": "low",
+      "verifier_notes": "Rejected: excerpt_match is not_found on HTTP 200 HN thread page (comment 50707286 absent from fetched HTML).",
+      "id": "E56"
+    },
+    {
+      "role": "voice-of-customer",
+      "category": "customer_pain",
+      "claim": "Decade-long JetBrains users describe their AI product strategy as rudderless and laggy relative to competitors in response to announced February 2027 subscription price increases.",
+      "numeric_values": [],
+      "source_url": "https://news.ycombinator.com/item?id=50702120",
+      "source_title": "JetBrains Subscription Prices Will Increase on February 1, 2027 (HN comment 50714268)",
+      "source_domain": "news.ycombinator.com",
+      "source_type": "community",
+      "source_tier": 1,
+      "published_date": "2026-12-01",
+      "accessed_date": "2026-12-02",
+      "excerpt": "I don't have the time, energy, or patience to deal with their laggy products and them lagging behind the competition.",
+      "freshness_basis": "published_date",
+      "freshness_status": "current",
+      "http_status": 200,
+      "excerpt_match": "matched",
+      "denylist_hit": false,
+      "laundered_source_hit": false,
+      "verification_status": "verified",
+      "confidence": "medium",
+      "verifier_notes": "Confirmed HN practitioner commentary (2026-12-01, current, excerpt matched).",
+      "id": "E57"
+    },
+    {
+      "role": "voice-of-customer",
+      "category": "procurement",
+      "claim": "Counter-signal: Practitioners argue GitHub Copilot remains the enterprise default because Microsoft is deeply intertwined across procurement, identity, and governance in large risk-averse organizations.",
+      "numeric_values": [],
+      "source_url": "https://news.ycombinator.com/item?id=50553843",
+      "source_title": "Anthropic prices initial public offering (HN comment 50557796)",
+      "source_domain": "news.ycombinator.com",
+      "source_type": "community",
+      "source_tier": 1,
+      "published_date": "2026-11-19",
+      "accessed_date": "2026-12-02",
+      "excerpt": "It's not going to happen at an enterprise level, Microsoft is so intertwined within every part of any large risk-averse organisation that copilot will be the default.",
+      "freshness_basis": "published_date",
+      "freshness_status": "current",
+      "http_status": 200,
+      "excerpt_match": "matched",
+      "denylist_hit": false,
+      "laundered_source_hit": false,
+      "verification_status": "verified",
+      "confidence": "medium",
+      "verifier_notes": "Confirmed HN practitioner counter-signal (2026-11-19, current, excerpt matched).",
+      "id": "E58"
+    },
+    {
+      "role": "voice-of-customer",
+      "category": "procurement",
+      "claim": "Counter-signal: Enterprises without volume API discounts from Anthropic report being better served by GitHub Copilot because it bundles both Anthropic and OpenAI models under a single enterprise contract.",
+      "numeric_values": [],
+      "source_url": "https://news.ycombinator.com/item?id=50535885",
+      "source_title": "MAI Code 2 and Code 2 Flash (HN comment 50537111)",
+      "source_domain": "news.ycombinator.com",
+      "source_type": "community",
+      "source_tier": 1,
+      "published_date": "2026-11-17",
+      "accessed_date": "2026-12-02",
+      "excerpt": "If you're an enterprise and not getting a discount on API pricing from Anthropic you're better served by Github Copilot, which has both Anthropic and OpenAI models.",
+      "freshness_basis": "published_date",
+      "freshness_status": "current",
+      "http_status": 200,
+      "excerpt_match": "matched",
+      "denylist_hit": false,
+      "laundered_source_hit": false,
+      "verification_status": "verified",
+      "confidence": "medium",
+      "verifier_notes": "Confirmed HN practitioner counter-signal (2026-11-17, current, excerpt matched).",
+      "id": "E59"
+    },
+    {
+      "role": "voice-of-customer",
+      "category": "customer_pain",
+      "claim": "Incumbent lock-in friction: VS Code users report Microsoft threatening to deprecate the local agent harness in favor of the GitHub Copilot harness even before granular diff-review parity is reached.",
+      "numeric_values": [],
+      "source_url": "https://news.ycombinator.com/item?id=50628689",
+      "source_title": "LLM agents work for their parent companies, not for you (HN comment 50628689)",
+      "source_domain": "news.ycombinator.com",
+      "source_type": "community",
+      "source_tier": 1,
+      "published_date": "2026-11-24",
+      "accessed_date": "2026-12-02",
+      "excerpt": "A recent example is VSCode threatening to deprecate the local harness early next year. The Copilot harness is not yet at feature parity, in particular its review mode",
+      "freshness_basis": "published_date",
+      "freshness_status": "current",
+      "http_status": 200,
+      "excerpt_match": "matched",
+      "denylist_hit": false,
+      "laundered_source_hit": false,
+      "verification_status": "verified",
+      "confidence": "medium",
+      "verifier_notes": "Confirmed HN practitioner commentary (2026-11-24, current, excerpt matched).",
+      "id": "E60"
+    },
+    {
+      "role": "voice-of-customer",
+      "category": "procurement",
+      "claim": "Counter-signal: Security-focused practitioners running coding agents praise Cursor's credential-isolation architecture as strongest for execution security, though noting weaker privacy positioning.",
+      "numeric_values": [],
+      "source_url": "https://news.ycombinator.com/item?id=50526152",
+      "source_title": "Running coding agents without handing them my credentials (HN comment 50558508)",
+      "source_domain": "news.ycombinator.com",
+      "source_type": "community",
+      "source_tier": 1,
+      "published_date": "2026-11-19",
+      "accessed_date": "2026-12-02",
+      "excerpt": "The devil is indeed in the details, which is why I'm very fond of Cursor's approach. Probably the best overall if you care a lot about security and not a lot about privacy.",
+      "freshness_basis": "published_date",
+      "freshness_status": "current",
+      "http_status": 200,
+      "excerpt_match": "matched",
+      "denylist_hit": false,
+      "laundered_source_hit": false,
+      "verification_status": "verified",
+      "confidence": "medium",
+      "verifier_notes": "Confirmed HN practitioner counter-signal (2026-11-19, current, excerpt matched).",
+      "id": "E61"
+    },
+    {
+      "role": "market-sizing",
+      "category": "market_size",
+      "claim": "US Software Developers (SOC 15-1252.00) totaled 1,717,800 employees in 2025 with a median annual wage of $135,980 and 95,300 annual projected job openings (2025-2035), per U.S. Department of Labor O*NET / BLS data.",
+      "numeric_values": [
+        {
+          "label": "us_software_developers_2025",
+          "value": 1717800,
+          "unit": "employees"
+        },
+        {
+          "label": "us_software_developers_median_wage",
+          "value": 135980,
+          "unit": "USD/year"
+        },
+        {
+          "label": "us_software_developers_annual_openings",
+          "value": 95300,
+          "unit": "openings/year"
+        }
+      ],
+      "source_url": "https://www.onetonline.org/link/summary/15-1252.00",
+      "source_title": "O*NET OnLine: 15-1252.00 - Software Developers (U.S. Department of Labor)",
+      "source_domain": "onetonline.org",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": "2026-10-06",
+      "accessed_date": "2026-12-02",
+      "excerpt": "employment (2025) 1,717,800 employees projected growth (2025-2035) much faster than average (7% or higher) projected job openings (2025-2035) 95,300",
+      "freshness_basis": "published_date",
+      "freshness_status": "recent",
+      "http_status": 200,
+      "excerpt_match": "matched",
+      "denylist_hit": false,
+      "laundered_source_hit": false,
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed on official U.S. DOL O*NET / BLS SOC 15-1252.00 (published 2026-10-06, recent, excerpt matched). Note strict SOC definition excludes QA, web developers, and IT support, and covers all firm sizes.",
+      "id": "E62"
+    },
+    {
+      "role": "market-sizing",
+      "category": "market_size",
+      "claim": "In 2025, 10.45 million people were employed as ICT specialists across the European Union, representing 5.0% of all employed people (+2.6% YoY growth from 2024).",
+      "numeric_values": [
+        {
+          "label": "eu_ict_specialists_2025",
+          "value": 10450000,
+          "unit": "employees"
+        },
+        {
+          "label": "eu_ict_share_of_employment",
+          "value": 5.0,
+          "unit": "percent"
+        }
+      ],
+      "source_url": "https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20260527-2",
+      "source_title": "Eurostat: Number of ICT specialists in the EU continues to grow",
+      "source_domain": "ec.europa.eu",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": "2026-05-27",
+      "accessed_date": "2026-12-02",
+      "excerpt": "in 2025, 10.45 million people were employed as information and communication technology (ict) specialists across the eu , representing 5.0% of all employed people .",
+      "freshness_basis": "published_date",
+      "freshness_status": "historical",
+      "http_status": 200,
+      "excerpt_match": "matched",
+      "denylist_hit": false,
+      "laundered_source_hit": false,
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Historical background only (2026-05). Official 2025 Eurostat annual EU-27 ICT specialist labor-force baseline (excerpt matched). Note broad ICT umbrella includes non-developer IT roles; exact software developer subset is a gap.",
+      "id": "E63"
+    },
+    {
+      "role": "market-sizing",
+      "category": "market_size",
+      "claim": "GitHub Octoverse 2026 reports over 225 million developer accounts globally as of September 2026, led by the United States (38.3 million), with Germany (6.30 million) and France (4.75 million) ranking among the top 10 countries globally.",
+      "numeric_values": [
+        {
+          "label": "github_global_developers_2026",
+          "value": 225000000,
+          "unit": "accounts"
+        },
+        {
+          "label": "github_us_developers_2026",
+          "value": 38300000,
+          "unit": "accounts"
+        },
+        {
+          "label": "github_germany_developers_2026",
+          "value": 6300000,
+          "unit": "accounts"
+        },
+        {
+          "label": "github_france_developers_2026",
+          "value": 4750000,
+          "unit": "accounts"
+        }
+      ],
+      "source_url": "https://github.blog/news-insights/octoverse/octoverse-commits-pushes-reach-new-highs-in-2026-as-developers-build-with-agents/",
+      "source_title": "GitHub Octoverse 2026: Commits, pushes, reach new highs in 2026 as developers build with agents",
+      "source_domain": "github.blog",
+      "source_type": "analyst",
+      "source_tier": 2,
+      "published_date": "2026-10-28",
+      "accessed_date": "2026-12-02",
+      "excerpt": "country total number of developers on github in sept. 2026 united states 38.3 m india 32.0 m china 12.4 m brazil 10.2 m japan 7.15 m united kingdom 6.47 m indonesia 6.34 m germany 6.30 m russia 5.07 m france 4.75 m",
+      "freshness_basis": "published_date",
+      "freshness_status": "recent",
+      "http_status": 200,
+      "excerpt_match": "matched",
+      "denylist_hit": false,
+      "laundered_source_hit": false,
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed primary GitHub Octoverse 2026 report (published 2026-10-28, recent, excerpt matched). Platform accounts include hobbyists, students, and duplicates\u2014not employed enterprise seats.",
+      "id": "E64"
+    },
+    {
+      "role": "market-sizing",
+      "category": "adoption",
+      "claim": "Eurostat enterprise AI data (isoc_eb_ai) shows 55.03% of large EU enterprises (250+ employees) used AI technologies in 2025, compared with 30.36% of medium enterprises (50-249 employees) and 17.0% of small enterprises (10-49 employees).",
+      "numeric_values": [
+        {
+          "label": "eu_large_enterprise_ai_adoption_2025",
+          "value": 55.03,
+          "unit": "percent"
+        },
+        {
+          "label": "eu_medium_enterprise_ai_adoption_2025",
+          "value": 30.36,
+          "unit": "percent"
+        },
+        {
+          "label": "eu_small_enterprise_ai_adoption_2025",
+          "value": 17.0,
+          "unit": "percent"
+        }
+      ],
+      "source_url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Use_of_artificial_intelligence_in_enterprises",
+      "source_title": "Eurostat Statistics Explained: Use of artificial intelligence in enterprises",
+      "source_domain": "ec.europa.eu",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": "2026-11-04",
+      "accessed_date": "2026-12-02",
+      "excerpt": "in 2025, 17% of small enterprises, 30.36% of medium enterprises and 55.03% of large enterprises used ai.",
+      "freshness_basis": "published_date",
+      "freshness_status": "current",
+      "http_status": 200,
+      "excerpt_match": "matched",
+      "denylist_hit": false,
+      "laundered_source_hit": false,
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed on official Eurostat Statistics Explained (published 2026-11-04, current, excerpt matched; 2025 enterprise AI survey).",
+      "id": "E65"
+    },
+    {
+      "role": "market-sizing",
+      "category": "adoption",
+      "claim": "In 2025, EU AI adoption was highest in the Information and Communication sector (62.52% of enterprises) and Professional, Scientific and Technical services (40.43%).",
+      "numeric_values": [
+        {
+          "label": "eu_ict_sector_ai_adoption_2025",
+          "value": 62.52,
+          "unit": "percent"
+        },
+        {
+          "label": "eu_prof_services_ai_adoption_2025",
+          "value": 40.43,
+          "unit": "percent"
+        }
+      ],
+      "source_url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Use_of_artificial_intelligence_in_enterprises",
+      "source_title": "Eurostat Statistics Explained: Use of artificial intelligence in enterprises",
+      "source_domain": "ec.europa.eu",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": "2026-11-04",
+      "accessed_date": "2026-12-02",
+      "excerpt": "in 2025, the information and communication sector (with 62.52%) and professional, scientific and technical service activities (with 40.43%) stood out with the highest share of enterprises that used ai.",
+      "freshness_basis": "published_date",
+      "freshness_status": "current",
+      "http_status": 200,
+      "excerpt_match": "matched",
+      "denylist_hit": false,
+      "laundered_source_hit": false,
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed on official Eurostat Statistics Explained (published 2026-11-04, current, excerpt matched).",
+      "id": "E66"
+    },
+    {
+      "role": "market-sizing",
+      "category": "adoption",
+      "claim": "Among large EU enterprises (250+ employees) in 2025, 31.68% used AI technologies generating written or spoken language or programming codes, second only to text mining (35.04%).",
+      "numeric_values": [
+        {
+          "label": "eu_large_enterprise_codegen_nlg_2025",
+          "value": 31.68,
+          "unit": "percent"
+        },
+        {
+          "label": "eu_large_enterprise_text_mining_2025",
+          "value": 35.04,
+          "unit": "percent"
+        }
+      ],
+      "source_url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Use_of_artificial_intelligence_in_enterprises",
+      "source_title": "Eurostat Statistics Explained: Use of artificial intelligence in enterprises",
+      "source_domain": "ec.europa.eu",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": "2026-11-04",
+      "accessed_date": "2026-12-02",
+      "excerpt": "in particular large enterprises, where ai technologies performing analysis of written language (text mining) were the most used technologies with 35.04%, followed by ai technologies generating written or spoken language or programming codes (31.68%).",
+      "freshness_basis": "published_date",
+      "freshness_status": "current",
+      "http_status": 200,
+      "excerpt_match": "matched",
+      "denylist_hit": false,
+      "laundered_source_hit": false,
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed on official Eurostat Statistics Explained (published 2026-11-04, current, excerpt matched). Note category combines written/spoken language generation with programming code generation.",
+      "id": "E67"
+    },
+    {
+      "role": "market-sizing",
+      "category": "adoption",
+      "claim": "Stack Overflow Developer Survey 2026 (n=17,464) finds 83% of developers use at least one AI tool at work, with 65.9% using AI coding assistants or coding agents (73.0% of those users daily) and 26.2% using AI agents/automated workflows.",
+      "numeric_values": [
+        {
+          "label": "so26_any_ai_tool_usage",
+          "value": 83.0,
+          "unit": "percent"
+        },
+        {
+          "label": "so26_ai_coding_assistants_usage",
+          "value": 65.9,
+          "unit": "percent"
+        },
+        {
+          "label": "so26_coding_assistant_daily_users",
+          "value": 73.0,
+          "unit": "percent"
+        }
+      ],
+      "source_url": "https://survey.stackoverflow.co/2026/ai/data",
+      "source_title": "Stack Overflow Developer Survey 2026: AI Data",
+      "source_domain": "survey.stackoverflow.co",
+      "source_type": "analyst",
+      "source_tier": 2,
+      "published_date": "2026-12-01",
+      "accessed_date": "2026-12-02",
+      "excerpt": "83% use at least one ai tool. coding assistants (66%) and general chat tools (63%) dominate; agents/workflows reach 26%.",
+      "freshness_basis": "published_date",
+      "freshness_status": "current",
+      "http_status": 200,
+      "excerpt_match": "matched",
+      "denylist_hit": false,
+      "laundered_source_hit": false,
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed primary Stack Overflow Developer Survey 2026 (published 2026-12-01, current, excerpt matched). Reflects individual survey respondents rather than enterprise-wide seat utilization.",
+      "id": "E68"
+    },
+    {
+      "role": "market-sizing",
+      "category": "adoption",
+      "claim": "Among AI coding agent/assistant users in Stack Overflow Developer Survey 2026 (n=12,255), Claude Code leads past-year usage at 65.5%, followed by GitHub Copilot (58.7%), OpenAI Codex (29.5%), and Cursor (25.5%).",
+      "numeric_values": [
+        {
+          "label": "so26_claude_code_share",
+          "value": 65.5,
+          "unit": "percent"
+        },
+        {
+          "label": "so26_github_copilot_share",
+          "value": 58.7,
+          "unit": "percent"
+        },
+        {
+          "label": "so26_openai_codex_share",
+          "value": 29.5,
+          "unit": "percent"
+        },
+        {
+          "label": "so26_cursor_share",
+          "value": 25.5,
+          "unit": "percent"
+        }
+      ],
+      "source_url": "https://survey.stackoverflow.co/2026/ai/data",
+      "source_title": "Stack Overflow Developer Survey 2026: AI Data",
+      "source_domain": "survey.stackoverflow.co",
+      "source_type": "analyst",
+      "source_tier": 2,
+      "published_date": "2026-12-01",
+      "accessed_date": "2026-12-02",
+      "excerpt": "claude code (66%) and github copilot (59%) are the clear leaders.",
+      "freshness_basis": "published_date",
+      "freshness_status": "current",
+      "http_status": 200,
+      "excerpt_match": "matched",
+      "denylist_hit": false,
+      "laundered_source_hit": false,
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed primary Stack Overflow Developer Survey 2026 (published 2026-12-01, current, excerpt matched). Survey share diverges from paid enterprise revenue/seat share (E76, E84, E85); logged in conflicts.",
+      "id": "E69"
+    },
+    {
+      "role": "market-sizing",
+      "category": "adoption",
+      "claim": "Stack Overflow Developer Survey 2026 (n=12,637) reports 51.4% of organizations have standardized on one (18.6%) or a few (32.8%) approved AI tools/models, while 29.8% remain decentralized/experimenting and 4.3% build internal tools.",
+      "numeric_values": [
+        {
+          "label": "so26_org_standardized_approved_tools",
+          "value": 51.4,
+          "unit": "percent"
+        },
+        {
+          "label": "so26_org_decentralized_experimenting",
+          "value": 29.8,
+          "unit": "percent"
+        }
+      ],
+      "source_url": "https://survey.stackoverflow.co/2026/ai/data",
+      "source_title": "Stack Overflow Developer Survey 2026: AI Data",
+      "source_domain": "survey.stackoverflow.co",
+      "source_type": "analyst",
+      "source_tier": 2,
+      "published_date": "2026-12-01",
+      "accessed_date": "2026-12-02",
+      "excerpt": "half of organizations have standardized on one or a few approved tools, while 30% are decentralized or actively experimenting. only 4% are building internal tools/models.",
+      "freshness_basis": "published_date",
+      "freshness_status": "current",
+      "http_status": 200,
+      "excerpt_match": "matched",
+      "denylist_hit": false,
+      "laundered_source_hit": false,
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed primary Stack Overflow Developer Survey 2026 (published 2026-12-01, current, excerpt matched).",
+      "id": "E70"
+    },
+    {
+      "role": "market-sizing",
+      "category": "adoption",
+      "claim": "Organizational AI governance lags developer adoption in Stack Overflow Developer Survey 2026 (n=13,167): AI use is optional and individual-led for 29.7% of respondents, while only 24.0% report approved tools and guidance.",
+      "numeric_values": [
+        {
+          "label": "so26_org_optional_individual_led",
+          "value": 29.7,
+          "unit": "percent"
+        },
+        {
+          "label": "so26_org_approved_tools_and_guidance",
+          "value": 24.0,
+          "unit": "percent"
+        }
+      ],
+      "source_url": "https://survey.stackoverflow.co/2026/ai/data",
+      "source_title": "Stack Overflow Developer Survey 2026: AI Data",
+      "source_domain": "survey.stackoverflow.co",
+      "source_type": "analyst",
+      "source_tier": 2,
+      "published_date": "2026-12-01",
+      "accessed_date": "2026-12-02",
+      "excerpt": "organizational maturity is uneven. ai is optional and individual-led for 30%; only 24% report approved tools and guidance.",
+      "freshness_basis": "published_date",
+      "freshness_status": "current",
+      "http_status": 200,
+      "excerpt_match": "matched",
+      "denylist_hit": false,
+      "laundered_source_hit": false,
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed primary Stack Overflow Developer Survey 2026 (published 2026-12-01, current, excerpt matched). Highlights enterprise governance gap vs individual adoption.",
+      "id": "E71"
+    },
+    {
+      "role": "market-sizing",
+      "category": "adoption",
+      "claim": "Developer trust remains a primary adoption bottleneck in Stack Overflow Developer Survey 2026 (n=14,304): 48.0% trust AI output only when they can easily verify it, and only 6.6% trust it for important work decisions.",
+      "numeric_values": [
+        {
+          "label": "so26_conditional_trust_easy_verify",
+          "value": 48.0,
+          "unit": "percent"
+        },
+        {
+          "label": "so26_trust_important_decisions",
+          "value": 6.6,
+          "unit": "percent"
+        }
+      ],
+      "source_url": "https://survey.stackoverflow.co/2026/ai/data",
+      "source_title": "Stack Overflow Developer Survey 2026: AI Data",
+      "source_domain": "survey.stackoverflow.co",
+      "source_type": "analyst",
+      "source_tier": 2,
+      "published_date": "2026-12-01",
+      "accessed_date": "2026-12-02",
+      "excerpt": "trust is conditional: 48% trust ai when they can easily verify it, while only 7% trust it with important decisions.",
+      "freshness_basis": "published_date",
+      "freshness_status": "current",
+      "http_status": 200,
+      "excerpt_match": "matched",
+      "denylist_hit": false,
+      "laundered_source_hit": false,
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed primary Stack Overflow Developer Survey 2026 (published 2026-12-01, current, excerpt matched).",
+      "id": "E72"
+    },
+    {
+      "role": "market-sizing",
+      "category": "adoption",
+      "claim": "JetBrains State of Developer Ecosystem 2026 finds a sharp organization-size gap: 37% of developers at large organizations report >80% colleague AI adoption (vs. 54% at small orgs), and only 34% of tech managers at large organizations are satisfied with AI ROI (vs. over half at small orgs).",
+      "numeric_values": [
+        {
+          "label": "jetbrains26_large_org_high_saturation_share",
+          "value": 37.0,
+          "unit": "percent"
+        },
+        {
+          "label": "jetbrains26_small_org_high_saturation_share",
+          "value": 54.0,
+          "unit": "percent"
+        },
+        {
+          "label": "jetbrains26_large_org_roi_satisfaction",
+          "value": 34.0,
+          "unit": "percent"
+        }
+      ],
+      "source_url": "https://devecosystem.jetbrains.com/artificial-intelligence",
+      "source_title": "JetBrains State of Developer Ecosystem 2026: Artificial Intelligence",
+      "source_domain": "devecosystem.jetbrains.com",
+      "source_type": "analyst",
+      "source_tier": 2,
+      "published_date": "2026-11-10",
+      "accessed_date": "2026-12-02",
+      "excerpt": "more than half of tech managers at small organizations are satisfied with the roi seen from ai spending, compared to just 34% at large organizations.",
+      "freshness_basis": "published_date",
+      "freshness_status": "current",
+      "http_status": 200,
+      "excerpt_match": "matched",
+      "denylist_hit": false,
+      "laundered_source_hit": false,
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed primary JetBrains State of Developer Ecosystem 2026 (published 2026-11-10, current, excerpt matched). Corroborates large-enterprise adoption lag and ROI skepticism.",
+      "id": "E73"
+    },
+    {
+      "role": "market-sizing",
+      "category": "procurement",
+      "claim": "JetBrains State of Developer Ecosystem 2026 reports that half of developers cite data privacy and security as their company's biggest barrier to autonomous AI coding agents, with large organizations facing more governance and integration hurdles than small ones.",
+      "numeric_values": [
+        {
+          "label": "jetbrains26_privacy_security_biggest_concern",
+          "value": 50.0,
+          "unit": "percent"
+        }
+      ],
+      "source_url": "https://devecosystem.jetbrains.com/artificial-intelligence",
+      "source_title": "JetBrains State of Developer Ecosystem 2026: Artificial Intelligence",
+      "source_domain": "devecosystem.jetbrains.com",
+      "source_type": "analyst",
+      "source_tier": 2,
+      "published_date": "2026-11-10",
+      "accessed_date": "2026-12-02",
+      "excerpt": "half of developers say their company's biggest concern is data privacy and security. adoption challenges vary by organization size. smaller organizations tend to worry about the price tag, while larger ones face more governance and integration hurdles.",
+      "freshness_basis": "published_date",
+      "freshness_status": "current",
+      "http_status": 200,
+      "excerpt_match": "matched",
+      "denylist_hit": false,
+      "laundered_source_hit": false,
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed primary JetBrains State of Developer Ecosystem 2026 (published 2026-11-10, current, excerpt matched).",
+      "id": "E74"
+    },
+    {
+      "role": "market-sizing",
+      "category": "adoption",
+      "claim": "GitHub Octoverse 2026 reports that by September 2026 over 40% of GitHub pull requests started with an agent's first draft (up from 17% in March 2026) and 55% of Copilot monthly active users used agentic features (up from 35% a year earlier).",
+      "numeric_values": [
+        {
+          "label": "octoverse26_agent_started_pr_share",
+          "value": 40.0,
+          "unit": "percent"
+        },
+        {
+          "label": "octoverse26_copilot_mau_agentic_share",
+          "value": 55.0,
+          "unit": "percent"
+        }
+      ],
+      "source_url": "https://github.blog/news-insights/octoverse/octoverse-commits-pushes-reach-new-highs-in-2026-as-developers-build-with-agents/",
+      "source_title": "GitHub Octoverse 2026: Commits, pushes, reach new highs in 2026 as developers build with agents",
+      "source_domain": "github.blog",
+      "source_type": "analyst",
+      "source_tier": 2,
+      "published_date": "2026-10-28",
+      "accessed_date": "2026-12-02",
+      "excerpt": "among github copilot's monthly active users, 55% now use agentic features, up from 35% a year ago.",
+      "freshness_basis": "published_date",
+      "freshness_status": "recent",
+      "http_status": 200,
+      "excerpt_match": "matched",
+      "denylist_hit": false,
+      "laundered_source_hit": false,
+      "verification_status": "verified",
+      "confidence": "medium",
+      "verifier_notes": "Confirmed primary GitHub Octoverse 2026 report (published 2026-10-28, recent, excerpt matched). Vendor-authored report measuring agent-initiated PR drafts rather than unassisted merge quality.",
+      "id": "E75"
+    },
+    {
+      "role": "market-sizing",
+      "category": "adoption",
+      "claim": "GitHub Copilot reached 50 million total users in July 2026, over 4.7 million paid subscribers in January 2026 (+75% YoY), and nearly 140,000 paying organizations by April 2026, per Microsoft earnings disclosures compiled by SecondTalent.",
+      "numeric_values": [
+        {
+          "label": "copilot_total_users_jul2026",
+          "value": 50000000,
+          "unit": "users"
+        },
+        {
+          "label": "copilot_paid_subscribers_jan2026",
+          "value": 4700000,
+          "unit": "subscribers"
+        },
+        {
+          "label": "copilot_paying_orgs_apr2026",
+          "value": 140000,
+          "unit": "organizations"
+        }
+      ],
+      "source_url": "https://www.secondtalent.com/resources/github-copilot-statistics/",
+      "source_title": "SecondTalent: GitHub Copilot Statistics 2026: Users, Adoption, Revenue",
+      "source_domain": "secondtalent.com",
+      "source_type": "analyst",
+      "source_tier": 2,
+      "published_date": "2026-11-18",
+      "accessed_date": "2026-12-02",
+      "excerpt": "github copilot had 50 million users in july 2026 and over 4.7 million paid subscribers in january 2026, the latest totals microsoft has given.",
+      "freshness_basis": "published_date",
+      "freshness_status": "current",
+      "http_status": 200,
+      "excerpt_match": "matched",
+      "denylist_hit": false,
+      "laundered_source_hit": false,
+      "verification_status": "verified",
+      "confidence": "medium",
+      "verifier_notes": "Confirmed SecondTalent compilation (published 2026-11-18, current, excerpt matched). Origin traced via fresh search to Microsoft FY26 Q2-Q4 earnings calls (Jan, Apr, Jul 2026); global all-segment totals (50M includes Free/Student tiers).",
+      "id": "E76"
+    },
+    {
+      "role": "market-sizing",
+      "category": "procurement",
+      "claim": "Under the official EU AI Act implementation timeline, GPAI model obligations took effect 2 August 2025 and the majority of AI Act rules\u2014including Article 50 transparency obligations and national/EU enforcement\u2014entered into force on 2 August 2026, with a 2 December 2026 Article 50(2) legacy transition deadline.",
+      "numeric_values": [],
+      "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/timeline/timeline-implementation-eu-ai-act",
+      "source_title": "European Commission AI Act Service Desk: Timeline for the implementation of the EU AI Act",
+      "source_domain": "ai-act-service-desk.ec.europa.eu",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": "2026-12-01",
+      "accessed_date": "2026-12-02",
+      "excerpt": "02 aug 2026 the majority of rules of the ai act come into force and enforcement starts for applicable rules",
+      "freshness_basis": "published_date",
+      "freshness_status": "current",
+      "http_status": 200,
+      "excerpt_match": "matched",
+      "denylist_hit": false,
+      "laundered_source_hit": false,
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed on official European Commission AI Act Service Desk timeline (published 2026-12-01, current, excerpt matched). Fresh check nuance: Article 50(2) exempts source code from synthetic-content watermarking, while Article 50(1) interaction disclosure and GPAI procurement duties still apply.",
+      "id": "E77"
+    },
+    {
+      "role": "market-sizing",
+      "category": "procurement",
+      "claim": "GitHub Enterprise Cloud Copilot with Data Residency enforces US or EU regional inference, prompt/response routing, and telemetry storage, but imposes a 10% increase on AI credits consumption to cover regional endpoint costs.",
+      "numeric_values": [
+        {
+          "label": "github_data_residency_credit_surcharge",
+          "value": 10.0,
+          "unit": "percent"
+        }
+      ],
+      "source_url": "https://docs.github.com/en/enterprise-cloud@latest/admin/data-residency/github-copilot-with-data-residency",
+      "source_title": "GitHub Docs: GitHub Copilot with data residency",
+      "source_domain": "docs.github.com",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": null,
+      "accessed_date": "2026-12-02",
+      "excerpt": "copilot requests processed with this enforcement in place include a 10% increase on ai credits consumption.",
+      "freshness_basis": "published_date",
+      "freshness_status": "undated",
+      "http_status": 200,
+      "excerpt_match": "matched",
+      "denylist_hit": false,
+      "laundered_source_hit": false,
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed on live official GitHub Enterprise Cloud @latest Docs (accessed 2026-12-02, excerpt matched); undated procurement metadata is corroborated by current pricing claim E08 on the exact same URL.",
+      "id": "E78"
+    },
+    {
+      "role": "market-sizing",
+      "category": "procurement",
+      "claim": "GitHub maintains Zero Data Retention (ZDR) and no-training commitments with OpenAI, whereas newer Anthropic Claude Fable 5.x models retain prompts/outputs by default for safety classifiers unless enterprises obtain a time-bound ZDR exemption (through end of 2026) or Enterprise Frontier Safeguards (EFS).",
+      "numeric_values": [],
+      "source_url": "https://docs.github.com/en/enterprise-cloud@latest/copilot/reference/ai-models/model-hosting",
+      "source_title": "GitHub Docs: Hosting of models for GitHub Copilot",
+      "source_domain": "docs.github.com",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": null,
+      "accessed_date": "2026-12-02",
+      "excerpt": "customers can request to use claude fable 5, claude fable 5.1, or claude fable 5.2 with zero data retention (zdr) through the end of 2026 under a time-bound exemption while anthropic rolls out enterprise frontier safeguards (efs).",
+      "freshness_basis": "published_date",
+      "freshness_status": "undated",
+      "http_status": 200,
+      "excerpt_match": "matched",
+      "denylist_hit": false,
+      "laundered_source_hit": false,
+      "verification_status": "disputed",
+      "confidence": "medium",
+      "verifier_notes": "Disputed under recency/corroboration policy: undated official GitHub model-hosting doc describing a time-bound ZDR exemption ('through the end of 2026') for Claude Fable 5.x while Anthropic rolls out EFS, without a dated changelog confirming current Dec 2026 status.",
+      "id": "E79"
+    },
+    {
+      "role": "market-sizing",
+      "category": "procurement",
+      "claim": "Anthropic allows approved Claude Platform (API) and Claude Code for Enterprise customers to establish Zero Data Retention (ZDR) agreements under which inputs and outputs are not stored except as required by law or to combat misuse or harm.",
+      "numeric_values": [],
+      "source_url": "https://privacy.claude.com/en/articles/8956058-i-have-a-zero-data-retention-agreement-with-anthropic-what-products-does-it-apply-to",
+      "source_title": "Anthropic Privacy Center: Zero Data Retention Agreement Scope",
+      "source_domain": "privacy.claude.com",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": "2026-10-15",
+      "accessed_date": "2026-12-02",
+      "excerpt": "some claude platform (claude api) and claude code for enterprise customers, subject to anthropic's approval, may have arrangements under which anthropic does not store their inputs or outputs except where needed to comply with law or combat misuse or harm.",
+      "freshness_basis": "published_date",
+      "freshness_status": "recent",
+      "http_status": 200,
+      "excerpt_match": "matched",
+      "denylist_hit": false,
+      "laundered_source_hit": false,
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed on official Anthropic Privacy Center (published 2026-10-15, recent, excerpt matched).",
+      "id": "E80"
+    },
+    {
+      "role": "market-sizing",
+      "category": "procurement",
+      "claim": "Cursor (rebranded Grok Build) enforces Privacy Mode with Zero Data Retention across model providers for core editor requests, while optional Cloud Agents require storing encrypted repository copies in isolated VMs\u2014making Cloud Agents a security opt-out for strict zero-storage enterprises.",
+      "numeric_values": [],
+      "source_url": "https://docs.grok.com/build/agents-window/enterprise/privacy-and-data-governance",
+      "source_title": "Grok Build (formerly Cursor) Docs: Enterprise Privacy and Data Governance",
+      "source_domain": "docs.grok.com",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": null,
+      "accessed_date": "2026-12-02",
+      "excerpt": "cloud agents are the only feature that requires grok build to store code. unlike llm requests, cloud agents need access to your repository over time to make changes.",
+      "freshness_basis": "published_date",
+      "freshness_status": "undated",
+      "http_status": 200,
+      "excerpt_match": "matched",
+      "denylist_hit": false,
+      "laundered_source_hit": false,
+      "verification_status": "verified",
+      "confidence": "medium",
+      "verifier_notes": "Confirmed on official Grok Build Docs (accessed 2026-12-02, excerpt matched). Although published_date is null, document reflects Nov 2026 Grok Build rebrand architecture (corroborated by E09/E55).",
+      "id": "E81"
+    },
+    {
+      "role": "market-sizing",
+      "category": "procurement",
+      "claim": "In Stack Overflow Developer Survey 2026, 13.0% of developers avoid AI tools due to privacy or security concerns (n=13,857), and 14.2% reject retained AI memory entirely while 53.6% want personal-only control over AI memory (only 14.7% favor centralized org control).",
+      "numeric_values": [
+        {
+          "label": "so26_avoid_ai_privacy_security",
+          "value": 13.0,
+          "unit": "percent"
+        },
+        {
+          "label": "so26_reject_retained_ai_memory",
+          "value": 14.2,
+          "unit": "percent"
+        }
+      ],
+      "source_url": "https://survey.stackoverflow.co/2026/ai/data",
+      "source_title": "Stack Overflow Developer Survey 2026: AI Data",
+      "source_domain": "survey.stackoverflow.co",
+      "source_type": "analyst",
+      "source_tier": 2,
+      "published_date": "2026-12-01",
+      "accessed_date": "2026-12-02",
+      "excerpt": "59% intentionally avoid ai for some reason. skill loss/job replacement (17%) exceeds ethical (15%), privacy/security (13%), environmental (8%), or training concerns (3%).",
+      "freshness_basis": "published_date",
+      "freshness_status": "current",
+      "http_status": 200,
+      "excerpt_match": "matched",
+      "denylist_hit": false,
+      "laundered_source_hit": false,
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed primary Stack Overflow Developer Survey 2026 (published 2026-12-01, current, excerpt matched).",
+      "id": "E82"
+    },
+    {
+      "role": "market-sizing",
+      "category": "pricing",
+      "claim": "Official GitHub Copilot organizational pricing is $19 USD/seat/month for Copilot Business (1,900 AI credits/mo) and $39 USD/seat/month for Copilot Enterprise (3,900 AI credits/mo), plus a metered Copilot Access tier ($0 with GHEC license or $10/user/mo standalone).",
+      "numeric_values": [
+        {
+          "label": "copilot_business_monthly_usd",
+          "value": 19,
+          "unit": "USD/seat/month"
+        },
+        {
+          "label": "copilot_enterprise_monthly_usd",
+          "value": 39,
+          "unit": "USD/seat/month"
+        },
+        {
+          "label": "copilot_business_annual_usd",
+          "value": 228,
+          "unit": "USD/seat/year"
+        },
+        {
+          "label": "copilot_enterprise_annual_usd",
+          "value": 468,
+          "unit": "USD/seat/year"
+        }
+      ],
+      "source_url": "https://docs.github.com/en/copilot/get-started/plans-for-github-copilot",
+      "source_title": "GitHub Docs: Plans for GitHub Copilot",
+      "source_domain": "docs.github.com",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": null,
+      "accessed_date": "2026-12-02",
+      "excerpt": "copilot business $19 usd per granted seat per month total per user per month: 1,900 access to premium models copilot enterprise $39 usd per granted seat per month total per user per month: 3,900 priority access to premium models",
+      "freshness_basis": "accessed_date",
+      "freshness_status": "current",
+      "http_status": 200,
+      "excerpt_match": "matched",
+      "denylist_hit": false,
+      "laundered_source_hit": false,
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed on official GitHub Docs (current accessed_date 2026-12-02, excerpt matched).",
+      "id": "E83"
+    },
+    {
+      "role": "market-sizing",
+      "category": "market_size",
+      "claim": "Cursor (Anysphere) surpassed $4 billion in global annualized revenue as of early June 2026, with approximately 75% (~$2.6 billion annualized B2B revenue) generated from enterprise customers.",
+      "numeric_values": [
+        {
+          "label": "cursor_total_arr_jun2026",
+          "value": 4000000000,
+          "unit": "USD"
+        },
+        {
+          "label": "cursor_enterprise_arr_jun2026",
+          "value": 2600000000,
+          "unit": "USD"
+        },
+        {
+          "label": "cursor_enterprise_share",
+          "value": 75.0,
+          "unit": "percent"
+        }
+      ],
+      "source_url": "https://dealroom.co/news/134107-cursor-tops-4b-annualized-revenue-june-2026/",
+      "source_title": "Dealroom News: Cursor tops $4B annualized revenue",
+      "source_domain": "dealroom.co",
+      "source_type": "press",
+      "source_tier": 2,
+      "published_date": "2026-06-09",
+      "accessed_date": "2026-12-02",
+      "excerpt": "around 75% of the run-rate now comes from enterprise customers - about $2.6 billion in annualised business-to-business revenue - with the enterprise business reported to have tripled in q1 2026 versus q4 2025.",
+      "freshness_basis": "published_date",
+      "freshness_status": "historical",
+      "http_status": 200,
+      "excerpt_match": "matched",
+      "denylist_hit": false,
+      "laundered_source_hit": false,
+      "verification_status": "verified",
+      "confidence": "medium",
+      "verifier_notes": "Historical background only (2026-06). Origin traced via Dealroom/Forbes/AI Magazine reporting on Cursor's pre-SpaceX-acquisition global ARR. Note arithmetic tension in excerpt (75% of $4B is $3.0B vs ~$2.6B stated) and global all-segment scope.",
+      "id": "E84"
+    },
+    {
+      "role": "market-sizing",
+      "category": "market_size",
+      "claim": "Following SpaceX's $60 billion all-stock acquisition of Cursor (Anysphere) on August 14, 2026 (subsequently rebranded Grok Build on November 30, 2026), SpaceX booked $608 million of Cursor revenue between the August 14 close and September 30, 2026.",
+      "numeric_values": [
+        {
+          "label": "cursor_spacex_q3_partial_revenue",
+          "value": 608000000,
+          "unit": "USD"
+        },
+        {
+          "label": "cursor_acquisition_equity_value",
+          "value": 60000000000,
+          "unit": "USD"
+        }
+      ],
+      "source_url": "https://www.secondtalent.com/resources/cursor-statistics/",
+      "source_title": "SecondTalent: Cursor (Grok Build) Stats 2026: Revenue, Valuation, Users",
+      "source_domain": "secondtalent.com",
+      "source_type": "analyst",
+      "source_tier": 2,
+      "published_date": "2026-11-30",
+      "accessed_date": "2026-12-02",
+      "excerpt": "its last reported annualized revenue was above $4 billion in june 2026, and spacex booked $608 million of cursor revenue between the close and september 30.",
+      "freshness_basis": "published_date",
+      "freshness_status": "current",
+      "http_status": 200,
+      "excerpt_match": "matched",
+      "denylist_hit": false,
+      "laundered_source_hit": false,
+      "verification_status": "verified",
+      "confidence": "medium",
+      "verifier_notes": "Confirmed SecondTalent compilation (published 2026-11-30, current, excerpt matched). Origin traced via fresh search to SpaceX Q3 2026 financial reporting ($608M Cursor revenue Aug 14-Sep 30, 2026); global all-segment revenue.",
+      "id": "E85"
+    },
+    {
+      "role": "market-sizing",
+      "category": "adoption",
+      "claim": "Gartner (2026 Magic Quadrant for Enterprise AI Coding Agents) predicts that by 2028 more than 70% of enterprise software engineers will rely on AI coding agents for both synchronous and asynchronous development tasks.",
+      "numeric_values": [
+        {
+          "label": "gartner_2028_enterprise_engineer_reliance",
+          "value": 70.0,
+          "unit": "percent"
+        }
+      ],
+      "source_url": "https://github.com/resources/whitepapers/gartner-magic-quadrant-and-critical-capabilities-for-ai-code-assistants",
+      "source_title": "GitHub / Gartner: 2026 Magic Quadrant for Enterprise AI Coding Agents",
+      "source_domain": "github.com",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": "2026-05-22",
+      "accessed_date": "2026-12-02",
+      "excerpt": "gartner\u00ae predicts that by 2028, more than 70% of enterprise software engineers will rely on ai coding agents for both synchronous and asynchronous development tasks.",
+      "freshness_basis": "published_date",
+      "freshness_status": "historical",
+      "http_status": 200,
+      "excerpt_match": "matched",
+      "denylist_hit": false,
+      "laundered_source_hit": false,
+      "verification_status": "disputed",
+      "confidence": "low",
+      "verifier_notes": "Disputed: historical (2026-05-22) vendor-hosted Gartner forecast snippet with paywalled primary report. Optimistic >70% 2028 enterprise engineer reliance projection conflicts with 2026 empirical large-enterprise adoption/ROI lag (E67, E71, E73) and shelfware counter-evidence.",
+      "id": "E86"
+    }
+  ],
+  "conflicts": [
+    {
+      "topic": "Anthropic Official Enterprise Spend Average vs. Practitioner API-Rate Overages",
+      "claim_ids": [
+        "E19",
+        "E35",
+        "E36",
+        "E37",
+        "E40",
+        "E42"
+      ],
+      "explanation": "Anthropic's official guidance (E19) cites ~$13/active day and $150-$250/dev/month across enterprise deployments, whereas practitioners (E35, E36, E37, E42) document $200 burn in 2-3 days, 159.2M cache-read tokens in 5h, and enterprise access clawbacks\u2014amplified by 23.1% cache-rebuild overhead from Claude's 5-minute TTL (E40). The divergence reflects a heavily right-skewed usage distribution between light enterprise seat-holders and intensive autonomous-agent developers."
+    },
+    {
+      "topic": "US + EU Developer Population Definitions (Strict SOC vs. Broad ICT vs. Accounts)",
+      "claim_ids": [
+        "E62",
+        "E63",
+        "E64"
+      ],
+      "explanation": "BLS/O*NET SOC 15-1252 (E62) counts 1,717,800 employed US Software Developers strictly defined, Eurostat (E63) counts 10,450,000 EU-27 ICT specialists broadly defined (including IT support, infrastructure, and managers alongside developers), and GitHub Octoverse (E64) counts 38.3M US and 11.05M Germany+France developer accounts (inflated by students, hobbyists, and dormant/duplicate profiles). These figures cannot be combined without role and enterprise-headcount normalization."
+    },
+    {
+      "topic": "Enterprise Adoption Rate: Individual Standardization Surveys vs. Large-Org Lag & Shelfware",
+      "claim_ids": [
+        "E67",
+        "E68",
+        "E70",
+        "E71",
+        "E73",
+        "E86"
+      ],
+      "explanation": "Stack Overflow 2026 reports 83.0% individual AI usage (E68) and 51.4% org tool standardization (E70), and Gartner projects >70% enterprise reliance by 2028 (E86). Conversely, Stack Overflow also finds only 24.0% have approved tools and guidance (E71), Eurostat finds 31.68% of large EU enterprises (250+) use text/code-generation AI (E67), and JetBrains 2026 shows only 37% of large-org developers report >80% colleague adoption and only 34% of large-org managers are satisfied with AI ROI (E73)\u2014consistent with MIT/LinearB/ITAM shelfware and PR-review bottleneck counter-evidence."
+    },
+    {
+      "topic": "Developer Survey Tool Mindshare vs. Commercial Enterprise Revenue & Scale",
+      "claim_ids": [
+        "E69",
+        "E76",
+        "E84",
+        "E85"
+      ],
+      "explanation": "Stack Overflow 2026 (E69) places Cursor fourth at 25.5% respondent share behind Claude Code (65.5%), GitHub Copilot (58.7%), and OpenAI Codex (29.5%), whereas commercial disclosures show Cursor achieved ~$2.6B B2B ARR / >$4B total ARR in June 2026 (E84) and $608M in 47 days under SpaceX in Q3 2026 (E85), and GitHub Copilot reached >4.7M paid subscribers and ~140k paying orgs (E76). Developer survey penetration does not linearly map to enterprise contract spend or ARPU."
+    },
+    {
+      "topic": "Top-Down Global Vendor ARR vs. US + EU Enterprise Bottom-Up Seat Math",
+      "claim_ids": [
+        "E76",
+        "E83",
+        "E84",
+        "E85"
+      ],
+      "explanation": "Cursor's >$4B global ARR (E84) / $608M partial-Q3 revenue (E85) and GitHub Copilot's 4.7M paid seats (E76) capture global demand (including APAC, UK, Canada, LatAm, SMBs, and prosumers) plus consumption overages, whereas bottom-up US+EU enterprise list seat rates ($228-$468/yr in E83) exclude both non-US/EU territories and usage-based credit expansion."
+    }
+  ],
+  "evidence_gaps": [
+    {
+      "topic": "Opaque enterprise volume discounts and negotiated custom Enterprise pricing (Cursor/Grok Build, Devin, Tabnine, OpenAI Enterprise, Augment, Sourcegraph above $16K floor, JetBrains Air Enterprise)",
+      "queries_attempted": [
+        "\"enterprise volume discount\" \"GitHub Copilot\" OR \"Cursor\" OR \"Claude Enterprise\" seat pricing 2026"
+      ],
+      "recommended_manual_check": "Obtain anonymized enterprise procurement quotes or MSA redlines (500+ and 2,500+ seat bands) to measure net effective discounts, pre-committed token pool rates, and true-up terms."
+    },
+    {
+      "topic": "Actual enterprise active seat utilization and shelfware rates (WAU/DAU vs. provisioned licenses)",
+      "queries_attempted": [
+        "\"enterprise\" AI coding assistant \"shelfware\" OR \"utilization\" OR \"adoption\" lower estimate 2026"
+      ],
+      "recommended_manual_check": "Benchmark active WAU/licensed-seat ratios from enterprise FinOps / ITAM license-reclamation audits before applying ARPU assumptions to 100% of provisioned enterprise headcount."
+    },
+    {
+      "topic": "Google Antigravity / Gemini Enterprise seat pricing and JetBrains AI Enterprise credit quota",
+      "queries_attempted": [
+        "Wave 1 official page audits: cloud.google.com/products/gemini/pricing (JS-only shell) and jetbrains.com/help/ai-assistant/licensing-and-subscriptions.html (explicit non-disclosure)"
+      ],
+      "recommended_manual_check": "Inspect cloud.google.com/products/gemini/pricing in a JS-enabled browser or request a GCP Antigravity enterprise quote; confirm JetBrains AI Enterprise credit quotas directly with JetBrains enterprise sales."
+    },
+    {
+      "topic": "Exact EU software developer subset inside Eurostat's 10.45M ICT specialists and US/EU 250+/500+ enterprise headcount share",
+      "queries_attempted": [
+        "Eurostat \"ICT specialists\" \"software developers\" share 35% OR 40% OR 45% OR BLS \"15-1252\" enterprise share 2026"
+      ],
+      "recommended_manual_check": "Query Eurostat microdata for ISCO-08 251 (Software and applications developers and analysts) by enterprise size class (250+ employees), and cross-tabulate BLS OEWS NAICS distributions against Census SUSB firm-size shares."
+    },
+    {
+      "topic": "EU AI Act Article 50(2) source-code exemption treatment in real EU enterprise procurement contracts",
+      "queries_attempted": [
+        "\"EU AI Act\" \"coding\" OR \"software development\" exemption OR \"Article 50\" 2026 enterprise procurement"
+      ],
+      "recommended_manual_check": "Review EU enterprise legal counsel procurement riders post-August 2026 enforcement to verify whether buyers accept Article 50(2) source-code exclusions or require full GPAI/Article 50(1) compliance warranties."
+    },
+    {
+      "topic": "Updated live URLs for Tabnine Private Installation and Security documentation (replacing 404 E29/E30 links)",
+      "queries_attempted": [
+        "site:docs.tabnine.com OR \"Tabnine\" \"North Virginia\" \"Council Bluffs\" OR \"Private Installation\" security 2026"
+      ],
+      "recommended_manual_check": "Retrieve current live URLs from tabnine.com/tricentis.com security portals to replace the dead docs.tabnine.com/main/welcome/readme/* paths."
+    }
+  ]
+}

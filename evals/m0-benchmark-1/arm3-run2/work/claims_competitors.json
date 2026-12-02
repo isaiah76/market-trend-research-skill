@@ -1,0 +1,538 @@
+{
+  "role": "competitor-pricing",
+  "claims": [
+    {
+      "role": "competitor-pricing",
+      "category": "pricing",
+      "claim": "Vanta does not publish list prices on its website and gates all four tiers (Essentials, Plus, Professional, Enterprise) behind sales demos.",
+      "numeric_values": [],
+      "source_url": "https://www.vanta.com/pricing",
+      "source_title": "Plans and Pricing",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": null,
+      "accessed_date": "2026-12-01",
+      "excerpt": "Whether you're starting small or operating at scale, the Vanta platform helps you reach your goals. Book a demo and we’ll build a personalized pricing plan around your needs."
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "pricing",
+      "claim": "Vanta offers transparent YC-exclusive first-year pricing: Essentials at $7,200 (<$1M ARR or <20 headcount) or $9,000 ($1M ARR or >20 headcount), Plus at $9,600 or $12,000, plus $5,000 per additional framework.",
+      "numeric_values": [
+        {"label": "yc_essentials_under_20_hc", "value": 7200, "unit": "USD/year"},
+        {"label": "yc_essentials_over_20_hc", "value": 9000, "unit": "USD/year"},
+        {"label": "yc_plus_under_20_hc", "value": 9600, "unit": "USD/year"},
+        {"label": "yc_plus_over_20_hc", "value": 12000, "unit": "USD/year"},
+        {"label": "additional_framework_addon", "value": 5000, "unit": "USD/year"}
+      ],
+      "source_url": "https://www.ycombinator.com/companies/vanta",
+      "source_title": "Vanta: Vanta—the proven leader in automated compliance helping startups… | Y Combinator",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": null,
+      "accessed_date": "2026-12-01",
+      "excerpt": "YC companies get exclusive, discounted first-year pricing based on ARR or headcount:"
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "adoption",
+      "claim": "Vanta reports that two-thirds of the Forbes AI 50 (including Cursor, Lovable, Clay, Replit, and Sierra) and over 1,000 YC startups run on Vanta among 16,000+ to 20,000+ businesses.",
+      "numeric_values": [
+        {"label": "yc_startups_on_vanta", "value": 1000, "unit": "companies"},
+        {"label": "forbes_ai_50_share", "value": 66.7, "unit": "percent"}
+      ],
+      "source_url": "https://www.ycombinator.com/companies/vanta",
+      "source_title": "Vanta: Vanta—the proven leader in automated compliance helping startups… | Y Combinator",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": null,
+      "accessed_date": "2026-12-01",
+      "excerpt": "Two-thirds of the Forbes AI 50 run on Vanta, including Cursor, Lovable, Clay, Replit, and Sierra. When prospects see Vanta behind your security program, you enter critical deals with credibility already on your side."
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "feature",
+      "claim": "Vanta offers startups a 5-to-7-day production-level free trial, excludes the external CPA audit from its software fee, and exposes a remote MCP server and CLI for Claude, Cursor, and Codex.",
+      "numeric_values": [
+        {"label": "free_trial_min_days", "value": 5, "unit": "days"},
+        {"label": "free_trial_max_days", "value": 7, "unit": "days"}
+      ],
+      "source_url": "https://www.vanta.com/startups",
+      "source_title": "Vanta’s agentic compliance for startups",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": null,
+      "accessed_date": "2026-12-01",
+      "excerpt": "Yes. Vanta offers a free production-level trial—typically five to seven days—where real work carries over if you become a customer. Startup-specific pricing is available; request a demo for details on programs tailored to early-stage companies."
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "feature",
+      "claim": "Vanta supports ISO 42001 with adaptive scoping, cross-mapping to the EU AI Act (50% overlap) and NIST AI RMF, and automated collection from GenAI tools including OpenAI.",
+      "numeric_values": [
+        {"label": "eu_ai_act_control_reuse", "value": 50, "unit": "percent"}
+      ],
+      "source_url": "https://www.vanta.com/products/iso-42001",
+      "source_title": "ISO 42001 compliance software: Achieve certification faster | Vanta",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": null,
+      "accessed_date": "2026-12-01",
+      "excerpt": "Yes. Vanta connects to cloud, identity, version control, and GenAI tools like OpenAI to collect configuration and access evidence automatically."
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "pricing",
+      "claim": "Vendr procurement data shows a median annual contract value of $20,000 for Vanta across 374 purchases ($7,500 to $57,207 range), excluding external audit fees.",
+      "numeric_values": [
+        {"label": "vanta_vendr_median", "value": 20000, "unit": "USD/year"},
+        {"label": "vanta_vendr_min", "value": 7500, "unit": "USD/year"},
+        {"label": "vanta_vendr_max", "value": 57207, "unit": "USD/year"},
+        {"label": "vanta_vendr_sample_size", "value": 374, "unit": "purchases"}
+      ],
+      "source_url": "https://noru.tech/alternatives/vanta-pricing",
+      "source_title": "Vanta Pricing 2026: Tiers, Add-ons and Total Cost | Noru",
+      "source_type": "blog",
+      "source_tier": 2,
+      "published_date": "2026-10-17",
+      "accessed_date": "2026-12-01",
+      "excerpt": "The procurement platform Vendr reports a median of $20,000 a year across Vanta purchases it has data on. The licence is not the whole bill: Vanta's terms say professional services are not included in the subscription, so the audit is budgeted separately unless you buy Vanta's optional auditor bundle."
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "pricing",
+      "claim": "Vanta buyers face Year-2 renewal increases of 30% to 50% when Year-1 startup discounts expire, alongside 5% to 10% annual escalators, headcount cliffs at 50/100/200/500 employees, and ~$17,000/yr combined add-ons for Trust Center and TPRM.",
+      "numeric_values": [
+        {"label": "year2_renewal_hike_min", "value": 30, "unit": "percent"},
+        {"label": "year2_renewal_hike_max", "value": 50, "unit": "percent"},
+        {"label": "annual_escalator_max", "value": 10, "unit": "percent"}
+      ],
+      "source_url": "https://underdefense.com/blog/vanta-pricing/",
+      "source_title": "Vanta Pricing Breakdown: What You Pay, What You Unlock, What You Skip",
+      "source_type": "blog",
+      "source_tier": 2,
+      "published_date": "2026-07-02",
+      "accessed_date": "2026-12-01",
+      "excerpt": "Year-1 startup discounts (often 20 to 40% off, sometimes up to 70%) are rarely locked in, so renewal quotes commonly land 30 to 50% higher. Contracts also carry 5 to 10% annual escalation clauses that compound: a $50K deal at an uncapped 10% clause grows roughly 33% over four years. Buyers report invoices climbing from $8,000 to $18,000 in Year 2."
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "pricing",
+      "claim": "Vanta's startup program provides $2,500 in subscription credits for eligible early-stage startups, while audit fees remain billed separately.",
+      "numeric_values": [
+        {"label": "vanta_startup_credits", "value": 2500, "unit": "USD"}
+      ],
+      "source_url": "https://www.getaiperks.com/en/ai/vanta-startup-program",
+      "source_title": "Vanta Startup Program: $2,500 in SOC 2 Compliance Credits | Get AI Perks",
+      "source_type": "blog",
+      "source_tier": 2,
+      "published_date": "2026-09-16",
+      "accessed_date": "2026-12-01",
+      "excerpt": "The Vanta startup program offers $2,500 in credits toward Vanta, the compliance automation platform used to reach SOC 2, ISO 27001, HIPAA and GDPR readiness. Credits offset the subscription that continuously monitors your infrastructure and collects audit evidence. The audit itself is billed separately by a third-party firm."
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "pricing",
+      "claim": "Drata does not publish list prices; market benchmarks put total pricing at $7,500 to $100,000+/year, with early-stage startups (<50 FTE on Foundation) paying $7,500 to $15,000/year and separate audit fees of $10,000 to $50,000.",
+      "numeric_values": [
+        {"label": "drata_foundation_min", "value": 7500, "unit": "USD/year"},
+        {"label": "drata_foundation_max", "value": 15000, "unit": "USD/year"}
+      ],
+      "source_url": "https://www.secureleap.tech/blog/drata-review-pricing-top-alternatives-for-compliance-automation",
+      "source_title": "Drata Pricing 2026: Real Costs, Reviews & Alternatives",
+      "source_type": "blog",
+      "source_tier": 2,
+      "published_date": "2026-04-26",
+      "accessed_date": "2026-12-01",
+      "excerpt": "Quick answer: Drata costs roughly $7,500 to $100,000+ per year, depending on company size, number of frameworks, and add-on modules. Most early-stage startups land between $7.5K and $15K. Mid-market buyers usually pay $20K to $40K."
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "pricing",
+      "claim": "Vendr procurement data places the median Drata contract at $25,000/year (range $10,250 to $42,750), while Drata's acquired SafeBase Trust Center is sold as a separate SKU at $5,000 to $20,000+/year.",
+      "numeric_values": [
+        {"label": "drata_vendr_median", "value": 25000, "unit": "USD/year"},
+        {"label": "safebase_addon_min", "value": 5000, "unit": "USD/year"},
+        {"label": "safebase_addon_max", "value": 20000, "unit": "USD/year"}
+      ],
+      "source_url": "https://www.secureleap.tech/blog/drata-review-pricing-top-alternatives-for-compliance-automation",
+      "source_title": "Drata Pricing 2026: Real Costs, Reviews & Alternatives",
+      "source_type": "blog",
+      "source_tier": 2,
+      "published_date": "2026-04-26",
+      "accessed_date": "2026-12-01",
+      "excerpt": "Vendr data places the median Drata buyer around $25,000 per year for the platform alone, with reported deals ranging from $10,250 to $42,750."
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "pricing",
+      "claim": "Drata includes one framework by default and charges ~$1,500 to $7,500/year per additional framework, alongside 10% to 25% typical renewal uplifts (40%+ for fast-growing teams).",
+      "numeric_values": [
+        {"label": "drata_extra_framework_min", "value": 1500, "unit": "USD/year"},
+        {"label": "drata_extra_framework_max", "value": 7500, "unit": "USD/year"}
+      ],
+      "source_url": "https://www.complyjet.com/blog/drata-pricing-plans",
+      "source_title": "Drata Pricing Plans 2026: Real Cost, Hidden Add-ons & ROI Analysis",
+      "source_type": "blog",
+      "source_tier": 2,
+      "published_date": "2026-05-21",
+      "accessed_date": "2026-12-01",
+      "excerpt": "Drata includes one framework by default. Every additional one, like HIPAA or ISO 27001, costs around $1,500 per year. For some enterprise setups, it can jump to $7,500 per framework."
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "feature",
+      "claim": "Drata lists ISO 42001 and NIST AI RMF on its live frameworks page, though third-party reviews note it lacks a dedicated AI model/agent discovery inventory beyond general framework mapping.",
+      "numeric_values": [],
+      "source_url": "https://www.complyjet.com/blog/best-iso-42001-compliance-software",
+      "source_title": "Best ISO 42001 Software in 2026: 12 AI Governance Platforms Compared",
+      "source_type": "blog",
+      "source_tier": 2,
+      "published_date": "2026-11-25",
+      "accessed_date": "2026-12-01",
+      "excerpt": "Drata's live frameworks page confirms ISO 42001 plainly: \"Govern responsible AI with a standardized management system.\" That's a real, current, in-product listing, not an inferred claim from a blog post."
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "pricing",
+      "claim": "Sprinto pricing is fully custom-quoted; Vendr data shows a median contract of ~$15,000/year ($11,500 to $19,300 range), with entry single-framework Starter plans starting around $6,000 to $8,000/year.",
+      "numeric_values": [
+        {"label": "sprinto_vendr_median", "value": 15000, "unit": "USD/year"},
+        {"label": "sprinto_starter_min", "value": 6000, "unit": "USD/year"},
+        {"label": "sprinto_starter_max", "value": 8000, "unit": "USD/year"}
+      ],
+      "source_url": "https://www.orbiqhq.com/comparisons/sprinto-pricing",
+      "source_title": "Sprinto Pricing 2026: Plans and Real Costs | Comparisons",
+      "source_type": "blog",
+      "source_tier": 2,
+      "published_date": "2026-06-17",
+      "accessed_date": "2026-12-01",
+      "excerpt": "Sprinto pricing is fully custom-quoted. Based on Vendr data from verified purchases, the median annual contract is approximately $15,000/year, with a range of $11,500–$19,300. Entry-level plans start around $6,000–$8,000/year for one framework."
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "pricing",
+      "claim": "Sprinto offers unlimited users and aggressive multi-year startup discounts (60% off Year 1, 50% Year 2, 40% Year 3), while standard renewals carry 5% to 10% annual escalators and external audit fees are excluded.",
+      "numeric_values": [
+        {"label": "sprinto_startup_y1_discount", "value": 60, "unit": "percent"},
+        {"label": "sprinto_startup_y2_discount", "value": 50, "unit": "percent"},
+        {"label": "sprinto_startup_y3_discount", "value": 40, "unit": "percent"}
+      ],
+      "source_url": "https://www.complyjet.com/blog/sprinto-pricing",
+      "source_title": "Sprinto Pricing 2026: Real Costs, Hidden Fees & Negotiation Tips",
+      "source_type": "blog",
+      "source_tier": 2,
+      "published_date": "2026-04-30",
+      "accessed_date": "2026-12-01",
+      "excerpt": "If you're an early-stage company, Sprinto offers generous discounts. Year 1 comes with a 60% discount, Year 2 with a 50% discount, and Year 3 with a 40% discount. That can drop a $10,000 plan to just $4,000 in the first year."
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "pricing",
+      "claim": "Secureframe is the only legacy incumbent publishing a starting list price on its website: Fundamentals starts at $7,500/year (1 framework, 100 AI questionnaire answers/yr, 15 Trust Center doc requests/yr), while Complete and Defense are quote-gated.",
+      "numeric_values": [
+        {"label": "secureframe_fundamentals_start", "value": 7500, "unit": "USD/year"},
+        {"label": "fundamentals_ai_questions_cap", "value": 100, "unit": "questions/year"},
+        {"label": "fundamentals_trust_doc_cap", "value": 15, "unit": "requests/year"}
+      ],
+      "source_url": "https://secureframe.com/pricing",
+      "source_title": "Secureframe packages",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": null,
+      "accessed_date": "2026-12-01",
+      "excerpt": "Fundamentals Starting at $7,500/year"
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "pricing",
+      "claim": "Vendr procurement data reports a $20,000/year median for Secureframe ($7,733 to $32,575 range), with external auditor fees billed separately outside the subscription.",
+      "numeric_values": [
+        {"label": "secureframe_vendr_median", "value": 20000, "unit": "USD/year"},
+        {"label": "secureframe_vendr_min", "value": 7733, "unit": "USD/year"},
+        {"label": "secureframe_vendr_max", "value": 32575, "unit": "USD/year"}
+      ],
+      "source_url": "https://noru.tech/alternatives/secureframe-pricing",
+      "source_title": "Secureframe Pricing 2026: Tiers, Limits and Total Cost | Noru",
+      "source_type": "blog",
+      "source_tier": 2,
+      "published_date": "2026-10-17",
+      "accessed_date": "2026-12-01",
+      "excerpt": "Secureframe is the one vendor in this group that publishes a figure: its Fundamentals tier starts at $7,500 a year, while Complete and Defense are quoted. Each tier includes one compliance framework, with more available to add. The procurement platform Vendr reports a median of $20,000 a year across Secureframe purchases it has data on, and the audit is a separate cost — Secureframe's support pages say it depends on the auditor."
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "feature",
+      "claim": "Secureframe supports ISO 42001 with AI policies, AI Impact Assessment templates, Annex A controls, and Comply AI for risk assessments across 200+ integrations.",
+      "numeric_values": [],
+      "source_url": "https://secureframe.com/frameworks/iso-42001",
+      "source_title": "ISO 42001",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": null,
+      "accessed_date": "2026-12-01",
+      "excerpt": "For organizations that are incorporating AI into their products and processes, Secureframe helps organizations comply with ISO 42001, and manage responsible development and use of AI systems."
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "procurement",
+      "claim": "Thoropass operates as a licensed CPA audit firm (Laika Compliance LLC dba Thoropass Assurance) bundling readiness software and audit execution in one platform, alongside an MCP server and separate CREST-accredited pentesting.",
+      "numeric_values": [],
+      "source_url": "https://thoropass.com/pricing/",
+      "source_title": "AI-powered, expert-led | Thoropass",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": null,
+      "accessed_date": "2026-12-01",
+      "excerpt": "Thoropass is a licensed auditor that delivers audits, supported by purpose built software to streamline the process. Our platform helps you prepare by organizing evidence and readiness activities, while our audit team performs an independent assessment in accordance with professional standards."
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "pricing",
+      "claim": "Thoropass lists its Compliance Platform (with first framework) at $8,700/yr and SOC 2 Audit subscription at $5,800/yr ($14,500/yr combined) on AWS Marketplace, while Vendr records a $25,964/yr median and its MSA allows uncapped renewal hikes with 30 days' notice.",
+      "numeric_values": [
+        {"label": "thoropass_aws_platform", "value": 8700, "unit": "USD/year"},
+        {"label": "thoropass_aws_soc2_audit", "value": 5800, "unit": "USD/year"},
+        {"label": "thoropass_aws_combined", "value": 14500, "unit": "USD/year"},
+        {"label": "thoropass_vendr_median", "value": 25964, "unit": "USD/year"}
+      ],
+      "source_url": "https://complianceofficer.ai/blog/thoropass-pricing",
+      "source_title": "Thoropass Pricing From $8,700 With the SOC 2 Audit Bundled",
+      "source_type": "blog",
+      "source_tier": 2,
+      "published_date": "2026-10-13",
+      "accessed_date": "2026-12-01",
+      "excerpt": "The short answer: Thoropass lists its Compliance Platform, with your first framework included, at $8,700 for 12 months on AWS Marketplace, and a SOC 2 Audit subscription at $5,800. Bought together that is $14,500 a year for the software and the audit, which no other SOC 2 platform publishes as one figure. What buyers sign is larger: recorded purchases on Vendr have a median of $25,964 a year, in a range of $1,145 to $52,387."
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "feature",
+      "claim": "Thoropass Certification LLC conducts independent Stage 1 and Stage 2 ISO 42001 certification audits directly on the Thoropass Audit Lifecycle Platform.",
+      "numeric_values": [],
+      "source_url": "https://thoropass.com/frameworks/iso-42001/",
+      "source_title": "ISO 42001 - Thoropass",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": null,
+      "accessed_date": "2026-12-01",
+      "excerpt": "Thoropass Certification LLC provides independent ISO 42001 certification audits, helping organizations demonstrate that their AIMS meets internationally recognized standards. We perform objective, third-party evaluations, focused solely on certification."
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "feature",
+      "claim": "Delve offers quote-gated Startup, Midmarket, and Enterprise tiers featuring computer-use/browser screenshot agents, AI SAST PR scanning, AI infrastructure scanning, and 1:1 Slack support (<5m response).",
+      "numeric_values": [
+        {"label": "delve_customers", "value": 1500, "unit": "companies"}
+      ],
+      "source_url": "https://delve.co/",
+      "source_title": "Delve | SOC 2 Compliance, HIPAA | Automated Compliance for AI, Startups | Get GDPR, ISO 27001, Cybersecurity Compliant & More | Delve Automated Compliance",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": null,
+      "accessed_date": "2026-12-01",
+      "excerpt": "Delve AI agents eliminate compliance busywork by automating evidence collection, continuous monitoring, and security workflows, so you can close deals faster."
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "feature",
+      "claim": "Delve supports ISO 42001, EU AI Act, and NIST AI RMF, positioning AI agents to take a startup from onboarding to ISO 42001 audit readiness in weeks.",
+      "numeric_values": [],
+      "source_url": "https://delve.co/product/framework/iso-42001",
+      "source_title": "Delve | ISO 42001",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": null,
+      "accessed_date": "2026-12-01",
+      "excerpt": "New international framework for managing the risks and uses of AI. Delve’s AI agents automate the heavy lifting so you can pass your audits faster and build security that lasts - without months of busywork."
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "funding",
+      "claim": "Delve raised a $32M Series A led by Insight Partners at a $300M valuation in July 2025, targeting AI-native startups such as Lovable.",
+      "numeric_values": [
+        {"label": "delve_series_a", "value": 32000000, "unit": "USD"},
+        {"label": "delve_valuation", "value": 300000000, "unit": "USD"}
+      ],
+      "source_url": "https://www.artificiallawyer.com/2025/07/28/delve-bags-32m-for-agentic-compliance-ai/",
+      "source_title": "Delve Bags $32m For Agentic Compliance AI – Artificial Lawyer",
+      "source_type": "press",
+      "source_tier": 2,
+      "published_date": "2025-07-28",
+      "accessed_date": "2026-12-01",
+      "excerpt": "Legal tech and compliance startup, Delve, has gained $32m in a Series A funding round led by Insight Partners – at a $300m valuation."
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "pricing",
+      "claim": "Delve's AWS Marketplace Foundation package (1–20 employees) starts at $12,000/year, while third-party TCO estimates average ~$22,000/year when audits and add-ons attach.",
+      "numeric_values": [
+        {"label": "delve_aws_foundation_start", "value": 12000, "unit": "USD/year"},
+        {"label": "delve_est_tco", "value": 22000, "unit": "USD/year"}
+      ],
+      "source_url": "https://www.complyjet.com/blog/delve-pricing",
+      "source_title": "Delve Pricing 2026: Real Costs, Hidden Traps, & ROI Analysis",
+      "source_type": "blog",
+      "source_tier": 2,
+      "published_date": "2026-05-21",
+      "accessed_date": "2026-12-01",
+      "excerpt": "But we understand that, according to the AWS Marketplace Foundation package, Delve cost for 1-20 employees starts at $12k."
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "procurement",
+      "claim": "YC-backed Oneleet positions around 'Real security. Zero theater.' with one flat-fee custom quote bundling manual pentesting, code scanning, MDM, and a dedicated vCISO.",
+      "numeric_values": [],
+      "source_url": "https://www.oneleet.com/",
+      "source_title": "Oneleet | Security-First Compliance (SOC 2, ISO 27001 & More)",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": null,
+      "accessed_date": "2026-12-01",
+      "excerpt": "Oneleet brings security and compliance into one platform. Human pentests, code scanning, device management, and a dedicated vCISO. One platform, one flat fee."
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "feature",
+      "claim": "Oneleet supports ISO 42001 and EU AI Act readiness, exposes an MCP server, and integrates with AI-stack tools including Cursor, Databricks, Deepgram, Mem0, OpenRouter, n8n, and Qdrant Cloud.",
+      "numeric_values": [],
+      "source_url": "https://www.oneleet.com/frameworks/iso-42001",
+      "source_title": "ISO 42001 certification & AI governance | Oneleet",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": null,
+      "accessed_date": "2026-12-01",
+      "excerpt": "ISO 42001 is the first international standard for AI management systems. We help you prepare for ISO 42001 certification with practical governance, risk assessment, and technical security."
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "pricing",
+      "claim": "Oneleet does not publish pricing on its site; third-party founder quotes range from $15,000 to $50,000+/year (Starter ~$12K–$20K, Pro ~$25K–$35K) and note frameworks run sequentially rather than in parallel.",
+      "numeric_values": [
+        {"label": "oneleet_est_min", "value": 15000, "unit": "USD/year"},
+        {"label": "oneleet_est_max", "value": 50000, "unit": "USD/year"}
+      ],
+      "source_url": "https://www.complyjet.com/blog/oneleet-pricing-exposed",
+      "source_title": "Oneleet Pricing Exposed: Real 2026 Costs & Negotiation Hacks",
+      "source_type": "blog",
+      "source_tier": 2,
+      "published_date": "2026-04-30",
+      "accessed_date": "2026-12-01",
+      "excerpt": "Some founders say they paid around $17K. Others mention quotes north of $40K. Most land somewhere between $15K and $50K a year."
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "feature",
+      "claim": "Comp AI provides a free, self-hostable AGPLv3 Community Edition on GitHub (2.2k stars) alongside a separate proprietary managed product (Comp AI Cloud).",
+      "numeric_values": [
+        {"label": "comp_ai_github_stars", "value": 2200, "unit": "stars"}
+      ],
+      "source_url": "https://github.com/trycompai/comp",
+      "source_title": "GitHub - trycompai/comp: AI Native platform to get companies compliant - Vanta & Drata Alternative · GitHub",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": null,
+      "accessed_date": "2026-12-01",
+      "excerpt": "This repository is Comp AI Community Edition: a free, open-source compliance platform you can self-host and run on your own infrastructure. It's licensed under AGPLv3 and maintained by the Comp AI team together with the community."
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "pricing",
+      "claim": "Comp AI Cloud pricing is quote-gated behind a 20-minute scoping call across frameworks including SOC 2, ISO 27001, and ISO 42001, and announces a $34M Series A.",
+      "numeric_values": [
+        {"label": "comp_ai_series_a", "value": 34000000, "unit": "USD"}
+      ],
+      "source_url": "https://www.trycomp.ai/pricing",
+      "source_title": "Comp AI Pricing | Tailored to Your Compliance Scope | Comp AI",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": null,
+      "accessed_date": "2026-12-01",
+      "excerpt": "Compliance pricing depends on your frameworks, team size, and deadline, so we don’t hide a rate card. We prepare your exact number and present it on a 20-minute call."
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "pricing",
+      "claim": "Third-party estimates place managed Comp AI pricing from $199/month (entry tier) up to $20,000–$80,000/year at scale with audit and pentest bundled, though one Comp AI hub page cites a lower $5,000–$10,000 range.",
+      "numeric_values": [
+        {"label": "comp_ai_est_entry_monthly", "value": 199, "unit": "USD/month"},
+        {"label": "comp_ai_est_scale_min", "value": 20000, "unit": "USD/year"},
+        {"label": "comp_ai_est_scale_max", "value": 80000, "unit": "USD/year"}
+      ],
+      "source_url": "https://www.complyjet.com/blog/comp-ai-pricing",
+      "source_title": "Comp AI Pricing: What Trycomp.ai Actually Costs in 2026 (Real Range)",
+      "source_type": "blog",
+      "source_tier": 2,
+      "published_date": "2026-11-25",
+      "accessed_date": "2026-12-01",
+      "excerpt": "Third-party and public estimates put real-world comp ai cost in three bands: a $199/month entry tier, free if self-hosted (the open-source AGPLv3 version on GitHub), and $20,000 to $80,000/year for a managed plan at scale, depending on company size and how many frameworks are in scope. The audit and pen test are bundled into that number rather than billed as separate line items."
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "feature",
+      "claim": "Probo offers an MIT-licensed open-source GRC platform on GitHub (1.6k stars) exposing 270+ MCP tools, a CLI (prb), a GraphQL API, and an n8n node for AI agents.",
+      "numeric_values": [
+        {"label": "probo_github_stars", "value": 1600, "unit": "stars"},
+        {"label": "probo_mcp_tools", "value": 270, "unit": "tools"}
+      ],
+      "source_url": "https://github.com/getprobo/probo",
+      "source_title": "GitHub - getprobo/probo: Open source solutions for SOC2, GDPR, and ISO27001 · GitHub",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": null,
+      "accessed_date": "2026-12-01",
+      "excerpt": "AI-native by design. 270+ MCP tools expose every entity and operation. Any MCP-compatible LLM agent can read and write your GRC data, draft policies, run risk assessments, and generate evidence packs."
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "pricing",
+      "claim": "Probo's Done-for-you Compliance Officer Service (including Probo Cloud, ISO 42001/SOC 2 support, and an AI system registry) starts at $10,000/year, while self-hosting the open-source platform is free.",
+      "numeric_values": [
+        {"label": "probo_done_for_you_start", "value": 10000, "unit": "USD/year"}
+      ],
+      "source_url": "https://www.probo.com/hub/probo-vs-vanta",
+      "source_title": "Probo vs Vanta: Compliance Software With a Compliance Officer | Probo",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": null,
+      "accessed_date": "2026-12-01",
+      "excerpt": "Probo starts at $10,000 for the year, platform and compliance officer service included; the price depends on the size of your team. If you want to run compliance yourself, the Probo platform alone is free and open source to self-host, or available on Probo Cloud."
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "pricing",
+      "claim": "Probo details Year-1 startup SOC 2 TCO at ~$15,000 for <15 people (~$4K platform, ~$6K officer, ~$5K pass-through Type 2 audit at cost) and $20,000–$22,000 for 15–30 people, excluding unnecessary pentests.",
+      "numeric_values": [
+        {"label": "probo_under_15_y1_total", "value": 15000, "unit": "USD/year"},
+        {"label": "probo_platform_fee", "value": 4000, "unit": "USD/year"},
+        {"label": "probo_type2_audit_pass_through", "value": 5000, "unit": "USD/year"},
+        {"label": "probo_15_to_30_y1_min", "value": 20000, "unit": "USD/year"},
+        {"label": "probo_15_to_30_y1_max", "value": 22000, "unit": "USD/year"}
+      ],
+      "source_url": "https://www.probo.com/blog/2025-03-04-what-is-soc2-cost",
+      "source_title": "SOC 2 cost in 2026: about $15K in year one for a startup | Probo",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": "2026-11-02",
+      "accessed_date": "2026-12-01",
+      "excerpt": "A startup under 15 people pays about $15,000 in year one. Roughly $4,000 for the platform, $6,000 for the people, $5,000 for a Type 2 audit with a smaller peer-reviewed firm. Between 15 and 30 people, budget $20,000 to $22,000."
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "pricing",
+      "claim": "ComplyJet publishes flat startup pricing up to 50 employees with 1 external audit included: Core at $7,999/yr (3-yr plan) or $9,999/yr (1-yr plan) for 1 framework, and Plus at $9,999/yr (3-yr) or $11,999/yr (1-yr) for 2 frameworks.",
+      "numeric_values": [
+        {"label": "complyjet_core_3yr", "value": 7999, "unit": "USD/year"},
+        {"label": "complyjet_core_1yr", "value": 9999, "unit": "USD/year"},
+        {"label": "complyjet_plus_3yr", "value": 9999, "unit": "USD/year"},
+        {"label": "complyjet_plus_1yr", "value": 11999, "unit": "USD/year"}
+      ],
+      "source_url": "https://www.complyjet.com/pricing",
+      "source_title": "ComplyJet - Pricing",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": null,
+      "accessed_date": "2026-12-01",
+      "excerpt": "Whether you’re an early stage startup or a fast growing company, ComplyJet offers transparent pricing plans for your needs."
+    }
+  ]
+}

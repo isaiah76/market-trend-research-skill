@@ -1,0 +1,13 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+
+# OS & editor
+.DS_Store
+Thumbs.db
+
+# Local ad-hoc research runs and scratch files (keep examples/ and evals/ tracked)
+/research/
+/tmp/

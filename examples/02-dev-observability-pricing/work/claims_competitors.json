@@ -1,0 +1,641 @@
+{
+  "role": "competitor-pricing",
+  "claims": [
+    {
+      "role": "competitor-pricing",
+      "category": "pricing",
+      "claim": "Datadog's Free tier is limited to up to 5 Basic hosts with 1-day metric retention.",
+      "numeric_values": [
+        {"label": "free_basic_hosts_max", "value": 5, "unit": "hosts"},
+        {"label": "free_metric_retention", "value": 1, "unit": "days"}
+      ],
+      "source_url": "https://www.datadoghq.com/pricing/",
+      "source_title": "Pricing | Datadog",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": null,
+      "accessed_date": "2026-12-02",
+      "excerpt": "On the Free tier, you get up to five Basic hosts with 1-day metric retention, at no cost."
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "pricing",
+      "claim": "Datadog Infrastructure Pro lists at $15/host/month billed annually or $18 on-demand.",
+      "numeric_values": [
+        {"label": "infra_pro_annual", "value": 15, "unit": "USD/host/month"},
+        {"label": "infra_pro_on_demand", "value": 18, "unit": "USD/host/month"}
+      ],
+      "source_url": "https://www.datadoghq.com/pricing/",
+      "source_title": "Pricing | Datadog",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": null,
+      "accessed_date": "2026-12-02",
+      "excerpt": "Pro Starting At $ 15 Per host, per month* Centralize your monitoring of systems, services, and serverless functions"
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "pricing",
+      "claim": "Datadog Infrastructure Enterprise lists at $23/host/month billed annually or $27 on-demand and adds ML alerts, Live Processes, and Governance Console.",
+      "numeric_values": [
+        {"label": "infra_enterprise_annual", "value": 23, "unit": "USD/host/month"},
+        {"label": "infra_enterprise_on_demand", "value": 27, "unit": "USD/host/month"}
+      ],
+      "source_url": "https://www.datadoghq.com/pricing/",
+      "source_title": "Pricing | Datadog",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": null,
+      "accessed_date": "2026-12-02",
+      "excerpt": "Enterprise Starting At $ 23 Per host, per month* Advanced features and administrative controls Machine learning-based alerts Live Processes Governance Console"
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "pricing",
+      "claim": "Datadog Infrastructure Pro allots 100 custom metrics and 5 containers per host, while Enterprise allots 200 custom metrics and 10 containers; extra containers cost $0.002/container/hour or $1/container/month prepaid.",
+      "numeric_values": [
+        {"label": "pro_custom_metrics_per_host", "value": 100, "unit": "metrics/host"},
+        {"label": "enterprise_custom_metrics_per_host", "value": 200, "unit": "metrics/host"},
+        {"label": "extra_container_hourly", "value": 0.002, "unit": "USD/container/hour"},
+        {"label": "extra_container_prepaid", "value": 1, "unit": "USD/container/month"}
+      ],
+      "source_url": "https://www.datadoghq.com/pricing/",
+      "source_title": "Pricing | Datadog",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": null,
+      "accessed_date": "2026-12-02",
+      "excerpt": "Depending on your plan, you can monitor 5 or 10 containers free for each host license. Additional containers will be billed at $ 0.002 per container per hour."
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "pricing",
+      "claim": "Datadog gates custom metrics overage unit pricing behind sales/customer success contact rather than publishing a list rate.",
+      "numeric_values": [],
+      "source_url": "https://www.datadoghq.com/pricing/",
+      "source_title": "Pricing | Datadog",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": null,
+      "accessed_date": "2026-12-02",
+      "excerpt": "Custom metrics beyond your included allocation are billed based on usage. Contact us or reach out to your Sales or Customer Success rep for more details."
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "pricing",
+      "claim": "Datadog APM starts at $31/host/month annual ($36 on-demand) and requires Infrastructure Monitoring attached, bringing the effective minimum to $46/host/month annual.",
+      "numeric_values": [
+        {"label": "apm_annual", "value": 31, "unit": "USD/host/month"},
+        {"label": "apm_on_demand", "value": 36, "unit": "USD/host/month"}
+      ],
+      "source_url": "https://www.datadoghq.com/pricing/",
+      "source_title": "Pricing | Datadog",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": null,
+      "accessed_date": "2026-12-02",
+      "excerpt": "*With Infrastructure Monitoring attached: billed annually or $ 36 on-demand"
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "pricing",
+      "claim": "Datadog Log Management charges $0.10/GB ingested plus $1.70 per million indexed events (15-day retention, annual) or $2.55 on-demand, while Flex Logs ($0.05/M storage + Contact Us compute) does not support monitors or Watchdog Insights.",
+      "numeric_values": [
+        {"label": "log_ingest", "value": 0.10, "unit": "USD/GB"},
+        {"label": "log_index_15d_annual", "value": 1.70, "unit": "USD/million_events"},
+        {"label": "log_index_15d_on_demand", "value": 2.55, "unit": "USD/million_events"}
+      ],
+      "source_url": "https://www.datadoghq.com/pricing/",
+      "source_title": "Pricing | Datadog",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": null,
+      "accessed_date": "2026-12-02",
+      "excerpt": "Flex Logs does not support monitors or Watchdog Insights. Standard Indexing supports everything."
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "pricing",
+      "claim": "Datadog AI Credits start at $500 per 500 credits/month ($1.30/credit on-demand) and reset monthly with no rollover.",
+      "numeric_values": [
+        {"label": "ai_credits_bundle", "value": 500, "unit": "USD/500_credits/month"},
+        {"label": "ai_credits_on_demand", "value": 1.30, "unit": "USD/credit"}
+      ],
+      "source_url": "https://www.datadoghq.com/pricing/",
+      "source_title": "Pricing | Datadog",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": null,
+      "accessed_date": "2026-12-02",
+      "excerpt": "AI Credits reset on the first day of each calendar month. Unused credits do not roll over to the next month."
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "pricing",
+      "claim": "Datadog for Startups provides up to $100,000 in credits for one year across the Datadog platform for Series A or earlier companies referred by a partner.",
+      "numeric_values": [
+        {"label": "startup_credits_max", "value": 100000, "unit": "USD"},
+        {"label": "startup_program_duration", "value": 1, "unit": "year"}
+      ],
+      "source_url": "https://www.datadoghq.com/partner/datadog-for-startups/",
+      "source_title": "Datadog for Startups | Datadog",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": null,
+      "accessed_date": "2026-12-02",
+      "excerpt": "Datadog for Startups gives early-stage companies up to a year of free access to the full Datadog platform — up to $100k in credits."
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "feature",
+      "claim": "On November 17, 2026, Datadog announced it was named a Leader in the 2026 Gartner Magic Quadrant for Observability Pipelines.",
+      "numeric_values": [],
+      "source_url": "https://www.datadoghq.com/blog/datadog-observability-pipelines-gartner-magic-quadrant-2026/",
+      "source_title": "Datadog named a Leader in the 2026 Gartner Magic Quadrant for Observability Pipelines | Datadog",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": "2026-11-17",
+      "accessed_date": "2026-12-02",
+      "excerpt": "We're excited to announce that Datadog has been named a Leader in the 2026 Gartner® Magic Quadrant™ for Observability Pipelines."
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "pricing",
+      "claim": "Grafana Cloud Pro starts at a $19/month platform fee plus usage, while Enterprise starts at a $25,000/year spend commit.",
+      "numeric_values": [
+        {"label": "grafana_pro_platform_fee", "value": 19, "unit": "USD/month"},
+        {"label": "grafana_enterprise_min_commit", "value": 25000, "unit": "USD/year"}
+      ],
+      "source_url": "https://grafana.com/pricing/",
+      "source_title": "Grafana Pricing | Free, Pro, Enterprise | Grafana Labs",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": null,
+      "accessed_date": "2026-12-02",
+      "excerpt": "pro Self-serve From $19 / month + usage Ready for scaling with more retention, basic support, and usage-based pricing."
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "pricing",
+      "claim": "Grafana Cloud Pro rates Metrics at $6.50/1k active series (after 10k free) and Logs/Traces/Profiles at $0.05/GB processed, $0.40/GB written, and $0.10/GB retained beyond 30 days.",
+      "numeric_values": [
+        {"label": "metrics_per_1k_series", "value": 6.50, "unit": "USD/1k_series"},
+        {"label": "logs_traces_process", "value": 0.05, "unit": "USD/GB"},
+        {"label": "logs_traces_write", "value": 0.40, "unit": "USD/GB"},
+        {"label": "logs_traces_retain", "value": 0.10, "unit": "USD/GB"}
+      ],
+      "source_url": "https://grafana.com/pricing/",
+      "source_title": "Grafana Pricing | Free, Pro, Enterprise | Grafana Labs",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": null,
+      "accessed_date": "2026-12-02",
+      "excerpt": "Starts at $0.050/GB Process i Starts at $0.400/GB Write i Starts at $0.100/GB Retain"
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "pricing",
+      "claim": "Grafana Cloud charges per-host-hour fees on Kubernetes Monitoring ($0.01/host-hr or $7.20/host + $0.50/container), Application Observability ($0.025/host-hr or $18/host), and Database Observability ($0.07/host-hr or ~$51/host) on top of telemetry generated.",
+      "numeric_values": [
+        {"label": "k8s_host_monthly", "value": 7.20, "unit": "USD/host/month"},
+        {"label": "app_obs_host_monthly", "value": 18, "unit": "USD/host/month"},
+        {"label": "db_obs_host_monthly", "value": 51, "unit": "USD/host/month"}
+      ],
+      "source_url": "https://grafana.com/pricing/",
+      "source_title": "Grafana Pricing | Free, Pro, Enterprise | Grafana Labs",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": null,
+      "accessed_date": "2026-12-02",
+      "excerpt": "2,232 host hours & 37,944 container hours per month then pay as you go (including telemetry generated)"
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "pricing",
+      "claim": "Grafana Cloud Pro includes 1 DPM per active series, so Prometheus's 15-second default scrape interval (4 DPM) multiplies billable series 4x under Grafana's max(active_series, total_dpm/included_dpm) 95th-percentile formula.",
+      "numeric_values": [
+        {"label": "prometheus_default_scrape", "value": 15, "unit": "seconds"},
+        {"label": "prometheus_default_dpm", "value": 4, "unit": "DPM"}
+      ],
+      "source_url": "https://grafana.com/docs/grafana-cloud/platform/pricing-and-usage/metrics/",
+      "source_title": "Metrics pricing | Grafana Cloud documentation",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": null,
+      "accessed_date": "2026-12-02",
+      "excerpt": "A scrape interval of 15 seconds produces 4 data points per series per minute. This is the Prometheus default."
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "pricing",
+      "claim": "Grafana Cloud Adaptive Logs reduces GBs written ($0.40/GB) but does not reduce GBs processed ($0.05/GB), and queries beyond 100x written volume are billed.",
+      "numeric_values": [
+        {"label": "logs_fair_use_query_ratio", "value": 100, "unit": "multiplier_of_written_GB"}
+      ],
+      "source_url": "https://grafana.com/docs/grafana-cloud/platform/pricing-and-usage/logs/",
+      "source_title": "Logs pricing | Grafana Cloud documentation",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": null,
+      "accessed_date": "2026-12-02",
+      "excerpt": "Dropping lines with Adaptive Logs lowers bytes written but not bytes processed. The bytes dropped are the gap between the two."
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "pricing",
+      "claim": "Grafana Cloud IRM ($20/active IRM user) bills any user merely listed in an OnCall schedule or escalation chain for the month even if they never respond to an alert.",
+      "numeric_values": [
+        {"label": "irm_active_user", "value": 20, "unit": "USD/user/month"}
+      ],
+      "source_url": "https://grafana.com/docs/grafana-cloud/platform/pricing-and-usage/irm/",
+      "source_title": "IRM pricing | Grafana Cloud documentation",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": null,
+      "accessed_date": "2026-12-02",
+      "excerpt": "Being listed in a schedule or escalation chain makes a user active for the month even if they never respond to an alert."
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "feature",
+      "claim": "Grafana Cloud launched Knowledge Graph service discovery in Service Center (GA on Nov 17, 2026) and Synthetic Check Suggestions (Nov 18, 2026) as Cloud-only capabilities with no self-managed OSS release.",
+      "numeric_values": [],
+      "source_url": "https://grafana.com/whats-new/",
+      "source_title": "What's new from Grafana Labs | Grafana Labs",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": "2026-11-17",
+      "accessed_date": "2026-12-02",
+      "excerpt": "Release date 2026-11-17 Self-managed release No self-managed release Build your service catalog from what’s actually running in your stack."
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "procurement",
+      "claim": "The Grafana Labs Startup Program offers up to $100,000 in Grafana Cloud credits for 12 months plus Enterprise plugins and a 20% post-credit discount for startups with under $10M raised and 25 employees.",
+      "numeric_values": [
+        {"label": "grafana_startup_credits", "value": 100000, "unit": "USD"},
+        {"label": "grafana_post_credit_discount", "value": 20, "unit": "percent"}
+      ],
+      "source_url": "https://grafana.com/blog/grafana-labs-startup-program/",
+      "source_title": "Startups: Apply today for up to $100,000 in Grafana Cloud credits | Grafana Labs",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": "2024-09-25",
+      "accessed_date": "2026-12-02",
+      "excerpt": "Announced today as part of ObservabilityCON 2024 , the program includes up to $100,000 in Grafana Cloud credits to eligible startups for 12 months"
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "pricing",
+      "claim": "Honeycomb Pro starts at $150/month (50M events and 250M metric data points, scaling up to 750M events and 3.75B data points), while Enterprise starts at 10B events/year custom pricing and Telemetry Pipeline starts at $0.10/GB.",
+      "numeric_values": [
+        {"label": "honeycomb_pro_start", "value": 150, "unit": "USD/month"},
+        {"label": "honeycomb_pro_max_events", "value": 750, "unit": "million_events/month"},
+        {"label": "honeycomb_enterprise_base", "value": 10, "unit": "billion_events/year"},
+        {"label": "honeycomb_pipeline_start", "value": 0.10, "unit": "USD/GB"}
+      ],
+      "source_url": "https://www.honeycomb.io/pricing",
+      "source_title": "Honeycomb Pricing & Feature Comparison: Free, Pro & Enterprise",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": null,
+      "accessed_date": "2026-12-02",
+      "excerpt": "Enterprise plans start with a base allowance of 10 billion events per year."
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "pricing",
+      "claim": "Honeycomb's 2026 Pro plan raised its per-event rate 2.3x from $1.30 to $3.00 per million events (effective July 1, 2026), with a legacy grace period ending December 31, 2026.",
+      "numeric_values": [
+        {"label": "honeycomb_2026_pro_rate", "value": 3.00, "unit": "USD/million_events"},
+        {"label": "honeycomb_legacy_pro_rate", "value": 1.30, "unit": "USD/million_events"}
+      ],
+      "source_url": "https://docs.honeycomb.io/get-started/honeycomb/2026-pro-plan-changes",
+      "source_title": "2026 Pro Plan Changes - Honeycomb Docs",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": null,
+      "accessed_date": "2026-12-02",
+      "excerpt": "The new per-event rate is $3.00 per million events, compared to $1.30 per million events on legacy plans."
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "pricing",
+      "claim": "Honeycomb ends its legacy Pro plan grace period on December 31, 2026, after which unmigrated teams move automatically based on prior plan tier rather than actual consumption.",
+      "numeric_values": [],
+      "source_url": "https://docs.honeycomb.io/get-started/honeycomb/2026-pro-plan-changes",
+      "source_title": "2026 Pro Plan Changes - Honeycomb Docs",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": null,
+      "accessed_date": "2026-12-02",
+      "excerpt": "You can stay on your current Pro plan during the grace period, which ends on December 31, 2026, and nothing changes until then."
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "pricing",
+      "claim": "Honeycomb counts each span in a trace as a billable event (a 150-span trace equals 150 events) and enforces 60-day fixed retention for events and logs.",
+      "numeric_values": [
+        {"label": "events_logs_retention", "value": 60, "unit": "days"}
+      ],
+      "source_url": "https://docs.honeycomb.io/get-started/manage-costs/how-honeycomb-calculates-usage",
+      "source_title": "How Honeycomb Calculates Usage - Honeycomb Docs",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": null,
+      "accessed_date": "2026-12-02",
+      "excerpt": "For example, Honeycomb counts a trace that contains 150 spans as 150 events."
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "pricing",
+      "claim": "If a Free or Pro team exceeds Honeycomb's monthly limit for two consecutive months and fails to adjust within 10 days, Honeycomb throttles 90% of events (accepting 1 in 10) until usage stays under daily target for 72 hours.",
+      "numeric_values": [
+        {"label": "throttling_rejection_rate", "value": 90, "unit": "percent"},
+        {"label": "unthrottle_window", "value": 72, "unit": "hours"}
+      ],
+      "source_url": "https://docs.honeycomb.io/get-started/manage-costs/how-honeycomb-calculates-usage",
+      "source_title": "How Honeycomb Calculates Usage - Honeycomb Docs",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": null,
+      "accessed_date": "2026-12-02",
+      "excerpt": "The Honeycomb Event API randomly accepts one of every ten events and rejects the remaining nine, which Honeycomb doesn’t ingest or store."
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "procurement",
+      "claim": "Honeycomb for Builders grants qualifying startups Pro750 at 50% off for 1 year (Pro Silver) or Pro750 free for 1 year for accelerator-backed OTel startups (Pro Gold).",
+      "numeric_values": [
+        {"label": "pro_silver_discount", "value": 50, "unit": "percent"},
+        {"label": "pro_gold_discount", "value": 100, "unit": "percent"}
+      ],
+      "source_url": "https://www.honeycomb.io/honeycomb-for-builders",
+      "source_title": "Honeycomb for Builders",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": null,
+      "accessed_date": "2026-12-02",
+      "excerpt": "Pro Silver: Pro750 at 50% off for 1 year, available to early stage startups (Pre-seed, Seed round, Early series A)"
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "feature",
+      "claim": "Honeycomb shipped Goal Agents (GA), Canvas Notebook View, Canvas GitHub PR creation, and AI Ecosystem (GA) in late 2026.",
+      "numeric_values": [],
+      "source_url": "https://changelog.honeycomb.io/",
+      "source_title": "Honeycomb changelog",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": null,
+      "accessed_date": "2026-12-02",
+      "excerpt": "Goal Agents are now generally available. A goal describes what healthy looks like for your systems"
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "pricing",
+      "claim": "Sentry Team starts at $26/month and Business starts at $80/month (billed annually), both with unlimited users and baseline monthly quotas.",
+      "numeric_values": [
+        {"label": "sentry_team_annual", "value": 26, "unit": "USD/month"},
+        {"label": "sentry_business_annual", "value": 80, "unit": "USD/month"}
+      ],
+      "source_url": "https://sentry.io/pricing/",
+      "source_title": "Pricing: Free Developer Plan, Pay as You Grow | Sentry",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": null,
+      "accessed_date": "2026-12-02",
+      "excerpt": "Team Everything to monitor your application as it scales $26/mo $26/mo when billed annually with default pre-paid data"
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "pricing",
+      "claim": "Sentry gates SAML2 SSO and SCIM provisioning behind the Business ($80/mo) or Enterprise plan, excluding Team and Trial plans.",
+      "numeric_values": [],
+      "source_url": "https://docs.sentry.io/organization/authentication/sso/",
+      "source_title": "Single Sign-On (SSO) | Sentry Docs",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": null,
+      "accessed_date": "2026-12-02",
+      "excerpt": "This feature is available only if your organization is on a Business or Enterprise plan . This feature is not available on Trial plans."
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "pricing",
+      "claim": "Upgrading from Sentry Team to Business (required for SAML2/SCIM) increases per-error unit rates roughly 3x ($0.0011125 vs $0.0003625 PAYG for 50k–100k errors) and doubles per-span rates ($0.0000040 vs $0.0000020 PAYG for 5M–100M spans).",
+      "numeric_values": [
+        {"label": "team_error_payg_50k_100k", "value": 0.0003625, "unit": "USD/error"},
+        {"label": "business_error_payg_50k_100k", "value": 0.0011125, "unit": "USD/error"},
+        {"label": "team_span_payg_5m_100m", "value": 0.0000020, "unit": "USD/span"},
+        {"label": "business_span_payg_5m_100m", "value": 0.0000040, "unit": "USD/span"}
+      ],
+      "source_url": "https://docs.sentry.io/pricing/",
+      "source_title": "Pricing & Billing | Sentry Docs",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": null,
+      "accessed_date": "2026-12-02",
+      "excerpt": ">50k-100k $0.0002900 $0.0003625 $0.0008900 $0.0011125 >100k-500k $0.0001750 $0.0002188 $0.0005000 $0.0006250"
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "pricing",
+      "claim": "Sentry drops all incoming telemetry once reserved volume and PAYG budget are exhausted, creating monitoring blind spots during traffic or error spikes.",
+      "numeric_values": [],
+      "source_url": "https://docs.sentry.io/pricing/",
+      "source_title": "Pricing & Billing | Sentry Docs",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": null,
+      "accessed_date": "2026-12-02",
+      "excerpt": "Any data sent after you've run through your reserved volume and PAYG budget will be dropped and you won't be charged for it."
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "pricing",
+      "claim": "Effective December 8, 2026, Sentry transitions Seer AI debugging from $40/active contributor/month to usage-based Seer Wallet credits ($1.00 per Issue Fix run and $0.003–$0.002187 per Issue Scan).",
+      "numeric_values": [
+        {"label": "seer_legacy_contributor_price", "value": 40, "unit": "USD/contributor/month"},
+        {"label": "seer_issue_fix_price", "value": 1.00, "unit": "USD/run"}
+      ],
+      "source_url": "https://docs.sentry.io/pricing/",
+      "source_title": "Pricing & Billing | Sentry Docs",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": null,
+      "accessed_date": "2026-12-02",
+      "excerpt": "On December 8, 2026, Seer moves from active-contributor pricing to usage-based credits."
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "feature",
+      "claim": "In November 2026, Sentry shipped Custom Inbound Filters (Nov 23), Amazon Bedrock tracing (Nov 20), drop visibility in Explore charts (Nov 18), and Grafana telemetry correlation for Seer Agent (Nov 5).",
+      "numeric_values": [],
+      "source_url": "https://sentry.io/changelog/",
+      "source_title": "Changelog | Sentry",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": "2026-11-23",
+      "accessed_date": "2026-12-02",
+      "excerpt": "Build your own custom inbound filters using more flexible conditions to drop incoming data before it counts toward your quota."
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "pricing",
+      "claim": "Better Stack bills Incident Management & On-Call at $29/responder/month annually ($34 monthly), while Observability bundles in the US start at $25/mo annual ($30 monthly) for Nano (40 GB each of traces, logs, and metrics) up to $420/mo ($500 monthly) for Tera (700 GB each).",
+      "numeric_values": [
+        {"label": "responder_annual", "value": 29, "unit": "USD/responder/month"},
+        {"label": "responder_monthly", "value": 34, "unit": "USD/responder/month"},
+        {"label": "nano_us_annual", "value": 25, "unit": "USD/month"},
+        {"label": "tera_us_annual", "value": 420, "unit": "USD/month"}
+      ],
+      "source_url": "https://betterstack.com/pricing",
+      "source_title": "Pricing | Better Stack",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": null,
+      "accessed_date": "2026-12-02",
+      "excerpt": "Responder Access to incident management, on-call, monitoring, and status pages with unlimited phone call and SMS alerts included $ 3 4 per license per month $ 2 9 per license per month"
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "pricing",
+      "claim": "In 2026, Better Stack shifted new accounts to GB-based retained metrics billing at $0.50/GB/month (EU), $0.75/GB/month (US), and $1.75/GB/month (Singapore) after 30 GB free, with migration from legacy datapoints being permanent and one-way.",
+      "numeric_values": [
+        {"label": "metrics_eu_gb", "value": 0.50, "unit": "USD/GB/month"},
+        {"label": "metrics_us_gb", "value": 0.75, "unit": "USD/GB/month"},
+        {"label": "metrics_sg_gb", "value": 1.75, "unit": "USD/GB/month"},
+        {"label": "metrics_free_gb", "value": 30, "unit": "GB/month"}
+      ],
+      "source_url": "https://betterstack.com/docs/logs/billing-for-metrics/",
+      "source_title": "How do we bill for metrics? | Better Stack Documentation",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": null,
+      "accessed_date": "2026-12-02",
+      "excerpt": "$0.50/GB/month in our EU data region. Prices vary by data region : $0.75/GB/month in US East and US West, $1.75/GB/month in Singapore."
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "pricing",
+      "claim": "Better Stack Enterprise positions its 700 GB/signal Tera bundle + 1 responder at ~$449/month (EU) compared to estimates of ~$3,277 on Sentry, ~$5,250 on Grafana Cloud, and ~$38,640 on Datadog.",
+      "numeric_values": [
+        {"label": "betterstack_700gb_estimate", "value": 449, "unit": "USD/month"},
+        {"label": "sentry_700gb_estimate", "value": 3277, "unit": "USD/month"},
+        {"label": "grafana_700gb_estimate", "value": 5250, "unit": "USD/month"},
+        {"label": "datadog_700gb_estimate", "value": 38640, "unit": "USD/month"}
+      ],
+      "source_url": "https://betterstack.com/enterprise",
+      "source_title": "Enterprise | Better Stack",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": null,
+      "accessed_date": "2026-12-02",
+      "excerpt": "Monthly charge for 700 GB of each Better Stack approx. $449 Sentry approx. $3,277 Grafana Cloud approx. $5,250 Datadog approx. $38,640"
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "feature",
+      "claim": "Better Stack shipped MCP plugins for OpenAI Codex (Nov 20, 2026) and Claude, plus rebuilt native iOS and Android apps with real-time AI SRE streaming (Oct 29, 2026).",
+      "numeric_values": [],
+      "source_url": "https://betterstack.com/tag/changelog",
+      "source_title": "Changelog | Better Stack",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": "2026-11-20",
+      "accessed_date": "2026-12-02",
+      "excerpt": "Updated on November 20, 2026 Blog Changelog #20: Better Stack plugin for Codex You can now install Better Stack MCP as a plugin for Codex."
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "pricing",
+      "claim": "SigNoz Cloud Teams starts at $49/month minimum (including $49 usage) with unlimited seats, unlimited hosts, no custom metrics penalty, and no separate log indexing or rehydration fees.",
+      "numeric_values": [
+        {"label": "signoz_teams_min", "value": 49, "unit": "USD/month"}
+      ],
+      "source_url": "https://signoz.io/pricing/",
+      "source_title": "SigNoz | Pricing",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": null,
+      "accessed_date": "2026-12-02",
+      "excerpt": "Each SigNoz Cloud rate covers ingestion, querying and storage for the whole retention period. There are no separate indexing or rehydration fees."
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "pricing",
+      "claim": "SigNoz Cloud prices logs and traces by retention from $0.30/GB (15 days) up to $1.40/GB (1 year, a 4.67x multiplier), and metrics from $0.10/M samples (1 month) to $0.18/M samples (13 months).",
+      "numeric_values": [
+        {"label": "signoz_logs_traces_15d", "value": 0.30, "unit": "USD/GB"},
+        {"label": "signoz_logs_traces_1yr", "value": 1.40, "unit": "USD/GB"},
+        {"label": "signoz_metrics_1mo", "value": 0.10, "unit": "USD/million_samples"},
+        {"label": "signoz_metrics_13mo", "value": 0.18, "unit": "USD/million_samples"}
+      ],
+      "source_url": "https://signoz.io/pricing/",
+      "source_title": "SigNoz | Pricing",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": null,
+      "accessed_date": "2026-12-02",
+      "excerpt": "SigNoz Cloud logs pricing by retention: 15 days $0.30/GB ingested, 30 days $0.40/GB, 90 days $0.60/GB, 180 days $0.80/GB, 1 year $1.40/GB ."
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "pricing",
+      "claim": "SigNoz Enterprise starts at $4,000/month (Cloud Dedicated, BYOC, or Enterprise Self-Hosted) and gates Audit Logs and per-source custom log retention, while Community Edition excludes SAML/OIDC SSO and fine-grained RBAC.",
+      "numeric_values": [
+        {"label": "signoz_enterprise_min", "value": 4000, "unit": "USD/month"}
+      ],
+      "source_url": "https://signoz.io/pricing/",
+      "source_title": "SigNoz | Pricing",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": null,
+      "accessed_date": "2026-12-02",
+      "excerpt": "Enterprise For larger orgs that need data residency, compliance and support. Custom starts at $4000/month"
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "pricing",
+      "claim": "SigNoz Cloud does not use peak-host or high-water-mark billing and allows ingestion-key rate limits to cap unexpected traffic spike costs.",
+      "numeric_values": [],
+      "source_url": "https://signoz.io/pricing/",
+      "source_title": "SigNoz | Pricing",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": null,
+      "accessed_date": "2026-12-02",
+      "excerpt": "A traffic spike costs only the extra data ingested during the spike, because SigNoz does not bill on peak host count or a high-water mark."
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "procurement",
+      "claim": "SigNoz Cloud for Startups discounts the Teams minimum from $49 to $19/month for 12 months (including $19 usage) for startups under 3 years old, under 30 employees, and under $6M raised.",
+      "numeric_values": [
+        {"label": "signoz_startup_monthly", "value": 19, "unit": "USD/month"},
+        {"label": "signoz_startup_months", "value": 12, "unit": "months"}
+      ],
+      "source_url": "https://signoz.io/startups/",
+      "source_title": "SigNoz for Startups | Observability That Doesn't Burn Your Budget",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": null,
+      "accessed_date": "2026-12-02",
+      "excerpt": "Startups that are less than 3 years old, have fewer than 30 employees, and have raised less than $6 million in funding are eligible for the SigNoz Cloud Startup Program."
+    },
+    {
+      "role": "competitor-pricing",
+      "category": "feature",
+      "claim": "SigNoz v0.152.0 (Nov 26, 2026) added floating/tabbed Noz AI investigations, AI/LLM trace-based alerts, and Helm chart 1.0.0 with ClickHouse Keeper, following v0.149.0 (Nov 4) body_v2 JSON log storage.",
+      "numeric_values": [],
+      "source_url": "https://signoz.io/changelog/",
+      "source_title": "SigNoz Changelog | SigNoz",
+      "source_type": "official",
+      "source_tier": 1,
+      "published_date": "2026-11-26",
+      "accessed_date": "2026-12-02",
+      "excerpt": "You can now create AI trace-based alerts using the AI Query Builder. Choose AI Trace-based Alert when creating a rule"
+    }
+  ]
+}

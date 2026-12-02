@@ -1,0 +1,592 @@
+{
+  "verdicts": [
+    {
+      "id": "E01",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed on official GitHub Docs (current accessed_date 2026-12-02, excerpt matched). Note counter-evidence E43/E44 shows agentic queries can rapidly exhaust pooled credits."
+    },
+    {
+      "id": "E02",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed on official GitHub Docs (current accessed_date 2026-12-02, excerpt matched). Note GHEC prerequisite adds underlying GitHub Enterprise Cloud seat cost."
+    },
+    {
+      "id": "E03",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed on official GitHub Docs (published 2026-10-28, accessed 2026-12-02, excerpt matched)."
+    },
+    {
+      "id": "E04",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed on official GitHub Docs (current accessed_date 2026-12-02, excerpt matched)."
+    },
+    {
+      "id": "E05",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed on official GitHub Docs (current accessed_date 2026-12-02, excerpt matched) regarding dual AI credit and Actions minute billing."
+    },
+    {
+      "id": "E06",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed on official GitHub Changelog (published 2026-11-25, current, excerpt matched)."
+    },
+    {
+      "id": "E07",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed on official GitHub Changelog (published 2026-11-13, current, excerpt matched)."
+    },
+    {
+      "id": "E08",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed on official GitHub Enterprise Cloud Docs (current accessed_date 2026-12-02, excerpt matched)."
+    },
+    {
+      "id": "E09",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed on official Grok Build / SpaceXSI Docs (published 2026-11-24, current, excerpt matched)."
+    },
+    {
+      "id": "E10",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed on official Grok Build / SpaceXSI Docs (published 2026-11-24, current, excerpt matched); corroborated by user complaints in E39."
+    },
+    {
+      "id": "E11",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed on official Grok Build / SpaceXSI Docs (published 2026-11-23, current, excerpt matched)."
+    },
+    {
+      "id": "E12",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed on official Cursor Enterprise page (published 2026-10-16, recent, excerpt matched)."
+    },
+    {
+      "id": "E13",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed on official Devin blog (published 2026-06-02, accessed 2026-12-02); Historical background only (2026-06) structural rebrand corroborated by live windsurf.com redirects in Dec 2026."
+    },
+    {
+      "id": "E14",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed on official Devin pricing page (current accessed_date 2026-12-02, excerpt matched)."
+    },
+    {
+      "id": "E15",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed on official Devin pricing page (current accessed_date 2026-12-02, excerpt matched); Enterprise pricing opacity logged in evidence_gaps."
+    },
+    {
+      "id": "E16",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed on official Claude Help Center (current accessed_date 2026-12-02, excerpt matched)."
+    },
+    {
+      "id": "E17",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed on official Claude Enterprise pricing page (current accessed_date 2026-12-02, excerpt matched)."
+    },
+    {
+      "id": "E18",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed on official Claude Help Center (published 2026-10-13, current, excerpt matched)."
+    },
+    {
+      "id": "E19",
+      "verification_status": "verified",
+      "confidence": "medium",
+      "verifier_notes": "Confirmed on official Claude Code Docs (current accessed_date 2026-12-02, excerpt matched) as Anthropic's stated enterprise average. Materially diverges from heavy-user overage reports (E35-E37, E42); logged in conflicts."
+    },
+    {
+      "id": "E20",
+      "verification_status": "verified",
+      "confidence": "medium",
+      "verifier_notes": "Confirmed on official Claude Code Docs (accessed 2026-12-02, excerpt matched). Undated doc, but core ZDR approval requirement is corroborated by dated official policy E80 (2026-10-15); specific Fable 5.x/feature disablement relies on this undated page."
+    },
+    {
+      "id": "E21",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed on official JetBrains AI Docs (published 2026-10-14, current, excerpt matched)."
+    },
+    {
+      "id": "E22",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed on official JetBrains AI Docs (published 2026-10-14, current, excerpt matched). Undisclosed AI Enterprise credit quota logged in evidence_gaps."
+    },
+    {
+      "id": "E23",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed on official JetBrains Air Docs (published 2026-11-06, current, excerpt matched)."
+    },
+    {
+      "id": "E24",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed on official AWS Q Developer pricing page (current accessed_date 2026-12-02, excerpt matched)."
+    },
+    {
+      "id": "E25",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed on official AWS Q Developer Docs (current accessed_date 2026-12-02, excerpt matched)."
+    },
+    {
+      "id": "E26",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed on official Kiro pricing page (current accessed_date 2026-12-02, excerpt matched)."
+    },
+    {
+      "id": "E27",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed on official Google Cloud Documentation (published 2026-12-01, current, excerpt matched). Antigravity seat rate opacity logged in evidence_gaps."
+    },
+    {
+      "id": "E28",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed on official Tricentis Contact Us redirect target (current accessed_date 2026-12-02, excerpt matched)."
+    },
+    {
+      "id": "E29",
+      "verification_status": "rejected",
+      "confidence": "low",
+      "verifier_notes": "Rejected: source URL returned HTTP 404 and excerpt_match is not_found. Note: fresh counter-evidence search confirmed Kubernetes Private Installation on current tabnine.com documentation, but this cited URL is dead."
+    },
+    {
+      "id": "E30",
+      "verification_status": "rejected",
+      "confidence": "low",
+      "verifier_notes": "Rejected: source URL returned HTTP 404, excerpt_match is not_found, and freshness_status is undated. Note: fresh search confirmed AWS VA/GCP IA/Heroku VA SaaS datacenters on current tabnine.com security docs, but this cited URL is dead."
+    },
+    {
+      "id": "E31",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed on official Augment Code pricing page (current accessed_date 2026-12-02, excerpt matched)."
+    },
+    {
+      "id": "E32",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed on official Sourcegraph pricing page (current accessed_date 2026-12-02, excerpt matched)."
+    },
+    {
+      "id": "E33",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed on official ChatGPT Learn pricing page (current accessed_date 2026-12-02, excerpt matched)."
+    },
+    {
+      "id": "E34",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed on official OpenAI Help Center rate card (published 2026-12-01, current, excerpt matched)."
+    },
+    {
+      "id": "E35",
+      "verification_status": "verified",
+      "confidence": "medium",
+      "verifier_notes": "Confirmed HN practitioner report (2026-11-08, current, excerpt matched). Single-org anecdote; represents heavy-usage billing friction conflicting with E19 average guidance."
+    },
+    {
+      "id": "E36",
+      "verification_status": "verified",
+      "confidence": "medium",
+      "verifier_notes": "Confirmed HN practitioner report (2026-10-19, recent, excerpt matched). Anecdotal upper-bound API burn ($200/day); consistent with E17 unbundled Enterprise API billing."
+    },
+    {
+      "id": "E37",
+      "verification_status": "verified",
+      "confidence": "medium",
+      "verifier_notes": "Confirmed HN practitioner report (2026-10-19, recent, excerpt matched). Heavy individual power-user datapoint."
+    },
+    {
+      "id": "E38",
+      "verification_status": "verified",
+      "confidence": "medium",
+      "verifier_notes": "Confirmed HN practitioner report (2026-11-07, current, excerpt matched). Single-team anecdote."
+    },
+    {
+      "id": "E39",
+      "verification_status": "verified",
+      "confidence": "medium",
+      "verifier_notes": "Confirmed HN practitioner report (2026-11-30, current, excerpt matched); aligns with official E10 third-party model exclusion."
+    },
+    {
+      "id": "E40",
+      "verification_status": "verified",
+      "confidence": "medium",
+      "verifier_notes": "Confirmed primary gateway telemetry blog (Requesty, 2026-12-01, current, excerpt matched). Note sample reflects Requesty proxy coding-agent traffic rather than all enterprise deployments."
+    },
+    {
+      "id": "E41",
+      "verification_status": "rejected",
+      "confidence": "low",
+      "verifier_notes": "Rejected: excerpt_match is not_found on HTTP 200 response. Additionally, fresh search shows Viberank ccusage leaderboard data is heavily right-skewed (p10 $185/mo to p99 $49,083/mo) due to self-selected CLI power-user bias."
+    },
+    {
+      "id": "E42",
+      "verification_status": "verified",
+      "confidence": "medium",
+      "verifier_notes": "Confirmed primary GitHub issue telemetry log (2026-12-01, current, excerpt matched). Single-user edge case demonstrating subagent cache-token spikes."
+    },
+    {
+      "id": "E43",
+      "verification_status": "verified",
+      "confidence": "medium",
+      "verifier_notes": "Confirmed HN practitioner report (2026-11-09, current, excerpt matched). Single-user anecdote illustrating large-context credit burn."
+    },
+    {
+      "id": "E44",
+      "verification_status": "verified",
+      "confidence": "medium",
+      "verifier_notes": "Confirmed consultancy blog analysis (Eficode, 2026-09-22, recent, excerpt matched); aligns with official Copilot pricing E01/E02/E04."
+    },
+    {
+      "id": "E45",
+      "verification_status": "verified",
+      "confidence": "medium",
+      "verifier_notes": "Confirmed HN practitioner commentary (2026-11-17, current, excerpt matched); corroborated by LinearB counter-evidence showing longer AI PR review queues."
+    },
+    {
+      "id": "E46",
+      "verification_status": "verified",
+      "confidence": "medium",
+      "verifier_notes": "Confirmed independent engineering blog (2026-10-31, recent, excerpt matched)."
+    },
+    {
+      "id": "E47",
+      "verification_status": "verified",
+      "confidence": "medium",
+      "verifier_notes": "Confirmed HN practitioner commentary (2026-10-16, recent, excerpt matched)."
+    },
+    {
+      "id": "E48",
+      "verification_status": "verified",
+      "confidence": "medium",
+      "verifier_notes": "Confirmed HN practitioner commentary (2026-10-16, recent, excerpt matched)."
+    },
+    {
+      "id": "E49",
+      "verification_status": "verified",
+      "confidence": "medium",
+      "verifier_notes": "Confirmed primary GitHub issue report (2026-11-25, current, excerpt matched). Single-user 88-session measurement."
+    },
+    {
+      "id": "E50",
+      "verification_status": "verified",
+      "confidence": "medium",
+      "verifier_notes": "Confirmed HN practitioner commentary (2026-11-30, current, excerpt matched); corroborated by official Anthropic ZDR scope in E80."
+    },
+    {
+      "id": "E51",
+      "verification_status": "verified",
+      "confidence": "medium",
+      "verifier_notes": "Confirmed independent German GDPR review (2026-11-01, recent, excerpt matched)."
+    },
+    {
+      "id": "E52",
+      "verification_status": "verified",
+      "confidence": "medium",
+      "verifier_notes": "Confirmed independent EU GDPR review (2026-10-15, recent, excerpt matched)."
+    },
+    {
+      "id": "E53",
+      "verification_status": "verified",
+      "confidence": "medium",
+      "verifier_notes": "Confirmed primary GitHub issue bug report (2026-11-04, current, excerpt matched)."
+    },
+    {
+      "id": "E54",
+      "verification_status": "verified",
+      "confidence": "medium",
+      "verifier_notes": "Confirmed HN practitioner commentary (2026-11-09, current, excerpt matched). Qualitative sentiment without quantitative enterprise incidence rate."
+    },
+    {
+      "id": "E55",
+      "verification_status": "verified",
+      "confidence": "medium",
+      "verifier_notes": "Confirmed HN practitioner commentary on Nov 30 Grok Build rebrand (2026-11-30, current, excerpt matched)."
+    },
+    {
+      "id": "E56",
+      "verification_status": "rejected",
+      "confidence": "low",
+      "verifier_notes": "Rejected: excerpt_match is not_found on HTTP 200 HN thread page (comment 50707286 absent from fetched HTML)."
+    },
+    {
+      "id": "E57",
+      "verification_status": "verified",
+      "confidence": "medium",
+      "verifier_notes": "Confirmed HN practitioner commentary (2026-12-01, current, excerpt matched)."
+    },
+    {
+      "id": "E58",
+      "verification_status": "verified",
+      "confidence": "medium",
+      "verifier_notes": "Confirmed HN practitioner counter-signal (2026-11-19, current, excerpt matched)."
+    },
+    {
+      "id": "E59",
+      "verification_status": "verified",
+      "confidence": "medium",
+      "verifier_notes": "Confirmed HN practitioner counter-signal (2026-11-17, current, excerpt matched)."
+    },
+    {
+      "id": "E60",
+      "verification_status": "verified",
+      "confidence": "medium",
+      "verifier_notes": "Confirmed HN practitioner commentary (2026-11-24, current, excerpt matched)."
+    },
+    {
+      "id": "E61",
+      "verification_status": "verified",
+      "confidence": "medium",
+      "verifier_notes": "Confirmed HN practitioner counter-signal (2026-11-19, current, excerpt matched)."
+    },
+    {
+      "id": "E62",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed on official U.S. DOL O*NET / BLS SOC 15-1252.00 (published 2026-10-06, recent, excerpt matched). Note strict SOC definition excludes QA, web developers, and IT support, and covers all firm sizes."
+    },
+    {
+      "id": "E63",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Historical background only (2026-05). Official 2025 Eurostat annual EU-27 ICT specialist labor-force baseline (excerpt matched). Note broad ICT umbrella includes non-developer IT roles; exact software developer subset is a gap."
+    },
+    {
+      "id": "E64",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed primary GitHub Octoverse 2026 report (published 2026-10-28, recent, excerpt matched). Platform accounts include hobbyists, students, and duplicates—not employed enterprise seats."
+    },
+    {
+      "id": "E65",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed on official Eurostat Statistics Explained (published 2026-11-04, current, excerpt matched; 2025 enterprise AI survey)."
+    },
+    {
+      "id": "E66",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed on official Eurostat Statistics Explained (published 2026-11-04, current, excerpt matched)."
+    },
+    {
+      "id": "E67",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed on official Eurostat Statistics Explained (published 2026-11-04, current, excerpt matched). Note category combines written/spoken language generation with programming code generation."
+    },
+    {
+      "id": "E68",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed primary Stack Overflow Developer Survey 2026 (published 2026-12-01, current, excerpt matched). Reflects individual survey respondents rather than enterprise-wide seat utilization."
+    },
+    {
+      "id": "E69",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed primary Stack Overflow Developer Survey 2026 (published 2026-12-01, current, excerpt matched). Survey share diverges from paid enterprise revenue/seat share (E76, E84, E85); logged in conflicts."
+    },
+    {
+      "id": "E70",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed primary Stack Overflow Developer Survey 2026 (published 2026-12-01, current, excerpt matched)."
+    },
+    {
+      "id": "E71",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed primary Stack Overflow Developer Survey 2026 (published 2026-12-01, current, excerpt matched). Highlights enterprise governance gap vs individual adoption."
+    },
+    {
+      "id": "E72",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed primary Stack Overflow Developer Survey 2026 (published 2026-12-01, current, excerpt matched)."
+    },
+    {
+      "id": "E73",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed primary JetBrains State of Developer Ecosystem 2026 (published 2026-11-10, current, excerpt matched). Corroborates large-enterprise adoption lag and ROI skepticism."
+    },
+    {
+      "id": "E74",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed primary JetBrains State of Developer Ecosystem 2026 (published 2026-11-10, current, excerpt matched)."
+    },
+    {
+      "id": "E75",
+      "verification_status": "verified",
+      "confidence": "medium",
+      "verifier_notes": "Confirmed primary GitHub Octoverse 2026 report (published 2026-10-28, recent, excerpt matched). Vendor-authored report measuring agent-initiated PR drafts rather than unassisted merge quality."
+    },
+    {
+      "id": "E76",
+      "verification_status": "verified",
+      "confidence": "medium",
+      "verifier_notes": "Confirmed SecondTalent compilation (published 2026-11-18, current, excerpt matched). Origin traced via fresh search to Microsoft FY26 Q2-Q4 earnings calls (Jan, Apr, Jul 2026); global all-segment totals (50M includes Free/Student tiers)."
+    },
+    {
+      "id": "E77",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed on official European Commission AI Act Service Desk timeline (published 2026-12-01, current, excerpt matched). Fresh check nuance: Article 50(2) exempts source code from synthetic-content watermarking, while Article 50(1) interaction disclosure and GPAI procurement duties still apply."
+    },
+    {
+      "id": "E78",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed on live official GitHub Enterprise Cloud @latest Docs (accessed 2026-12-02, excerpt matched); undated procurement metadata is corroborated by current pricing claim E08 on the exact same URL."
+    },
+    {
+      "id": "E79",
+      "verification_status": "disputed",
+      "confidence": "medium",
+      "verifier_notes": "Disputed under recency/corroboration policy: undated official GitHub model-hosting doc describing a time-bound ZDR exemption ('through the end of 2026') for Claude Fable 5.x while Anthropic rolls out EFS, without a dated changelog confirming current Dec 2026 status."
+    },
+    {
+      "id": "E80",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed on official Anthropic Privacy Center (published 2026-10-15, recent, excerpt matched)."
+    },
+    {
+      "id": "E81",
+      "verification_status": "verified",
+      "confidence": "medium",
+      "verifier_notes": "Confirmed on official Grok Build Docs (accessed 2026-12-02, excerpt matched). Although published_date is null, document reflects Nov 2026 Grok Build rebrand architecture (corroborated by E09/E55)."
+    },
+    {
+      "id": "E82",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed primary Stack Overflow Developer Survey 2026 (published 2026-12-01, current, excerpt matched)."
+    },
+    {
+      "id": "E83",
+      "verification_status": "verified",
+      "confidence": "high",
+      "verifier_notes": "Confirmed on official GitHub Docs (current accessed_date 2026-12-02, excerpt matched)."
+    },
+    {
+      "id": "E84",
+      "verification_status": "verified",
+      "confidence": "medium",
+      "verifier_notes": "Historical background only (2026-06). Origin traced via Dealroom/Forbes/AI Magazine reporting on Cursor's pre-SpaceX-acquisition global ARR. Note arithmetic tension in excerpt (75% of $4B is $3.0B vs ~$2.6B stated) and global all-segment scope."
+    },
+    {
+      "id": "E85",
+      "verification_status": "verified",
+      "confidence": "medium",
+      "verifier_notes": "Confirmed SecondTalent compilation (published 2026-11-30, current, excerpt matched). Origin traced via fresh search to SpaceX Q3 2026 financial reporting ($608M Cursor revenue Aug 14-Sep 30, 2026); global all-segment revenue."
+    },
+    {
+      "id": "E86",
+      "verification_status": "disputed",
+      "confidence": "low",
+      "verifier_notes": "Disputed: historical (2026-05-22) vendor-hosted Gartner forecast snippet with paywalled primary report. Optimistic >70% 2028 enterprise engineer reliance projection conflicts with 2026 empirical large-enterprise adoption/ROI lag (E67, E71, E73) and shelfware counter-evidence."
+    }
+  ],
+  "conflicts": [
+    {
+      "topic": "Anthropic Official Enterprise Spend Average vs. Practitioner API-Rate Overages",
+      "claim_ids": ["E19", "E35", "E36", "E37", "E40", "E42"],
+      "explanation": "Anthropic's official guidance (E19) cites ~$13/active day and $150-$250/dev/month across enterprise deployments, whereas practitioners (E35, E36, E37, E42) document $200 burn in 2-3 days, 159.2M cache-read tokens in 5h, and enterprise access clawbacks—amplified by 23.1% cache-rebuild overhead from Claude's 5-minute TTL (E40). The divergence reflects a heavily right-skewed usage distribution between light enterprise seat-holders and intensive autonomous-agent developers."
+    },
+    {
+      "topic": "US + EU Developer Population Definitions (Strict SOC vs. Broad ICT vs. Accounts)",
+      "claim_ids": ["E62", "E63", "E64"],
+      "explanation": "BLS/O*NET SOC 15-1252 (E62) counts 1,717,800 employed US Software Developers strictly defined, Eurostat (E63) counts 10,450,000 EU-27 ICT specialists broadly defined (including IT support, infrastructure, and managers alongside developers), and GitHub Octoverse (E64) counts 38.3M US and 11.05M Germany+France developer accounts (inflated by students, hobbyists, and dormant/duplicate profiles). These figures cannot be combined without role and enterprise-headcount normalization."
+    },
+    {
+      "topic": "Enterprise Adoption Rate: Individual Standardization Surveys vs. Large-Org Lag & Shelfware",
+      "claim_ids": ["E67", "E68", "E70", "E71", "E73", "E86"],
+      "explanation": "Stack Overflow 2026 reports 83.0% individual AI usage (E68) and 51.4% org tool standardization (E70), and Gartner projects >70% enterprise reliance by 2028 (E86). Conversely, Stack Overflow also finds only 24.0% have approved tools and guidance (E71), Eurostat finds 31.68% of large EU enterprises (250+) use text/code-generation AI (E67), and JetBrains 2026 shows only 37% of large-org developers report >80% colleague adoption and only 34% of large-org managers are satisfied with AI ROI (E73)—consistent with MIT/LinearB/ITAM shelfware and PR-review bottleneck counter-evidence."
+    },
+    {
+      "topic": "Developer Survey Tool Mindshare vs. Commercial Enterprise Revenue & Scale",
+      "claim_ids": ["E69", "E76", "E84", "E85"],
+      "explanation": "Stack Overflow 2026 (E69) places Cursor fourth at 25.5% respondent share behind Claude Code (65.5%), GitHub Copilot (58.7%), and OpenAI Codex (29.5%), whereas commercial disclosures show Cursor achieved ~$2.6B B2B ARR / >$4B total ARR in June 2026 (E84) and $608M in 47 days under SpaceX in Q3 2026 (E85), and GitHub Copilot reached >4.7M paid subscribers and ~140k paying orgs (E76). Developer survey penetration does not linearly map to enterprise contract spend or ARPU."
+    },
+    {
+      "topic": "Top-Down Global Vendor ARR vs. US + EU Enterprise Bottom-Up Seat Math",
+      "claim_ids": ["E76", "E83", "E84", "E85"],
+      "explanation": "Cursor's >$4B global ARR (E84) / $608M partial-Q3 revenue (E85) and GitHub Copilot's 4.7M paid seats (E76) capture global demand (including APAC, UK, Canada, LatAm, SMBs, and prosumers) plus consumption overages, whereas bottom-up US+EU enterprise list seat rates ($228-$468/yr in E83) exclude both non-US/EU territories and usage-based credit expansion."
+    }
+  ],
+  "evidence_gaps": [
+    {
+      "topic": "Opaque enterprise volume discounts and negotiated custom Enterprise pricing (Cursor/Grok Build, Devin, Tabnine, OpenAI Enterprise, Augment, Sourcegraph above $16K floor, JetBrains Air Enterprise)",
+      "queries_attempted": [
+        "\"enterprise volume discount\" \"GitHub Copilot\" OR \"Cursor\" OR \"Claude Enterprise\" seat pricing 2026"
+      ],
+      "recommended_manual_check": "Obtain anonymized enterprise procurement quotes or MSA redlines (500+ and 2,500+ seat bands) to measure net effective discounts, pre-committed token pool rates, and true-up terms."
+    },
+    {
+      "topic": "Actual enterprise active seat utilization and shelfware rates (WAU/DAU vs. provisioned licenses)",
+      "queries_attempted": [
+        "\"enterprise\" AI coding assistant \"shelfware\" OR \"utilization\" OR \"adoption\" lower estimate 2026"
+      ],
+      "recommended_manual_check": "Benchmark active WAU/licensed-seat ratios from enterprise FinOps / ITAM license-reclamation audits before applying ARPU assumptions to 100% of provisioned enterprise headcount."
+    },
+    {
+      "topic": "Google Antigravity / Gemini Enterprise seat pricing and JetBrains AI Enterprise credit quota",
+      "queries_attempted": [
+        "Wave 1 official page audits: cloud.google.com/products/gemini/pricing (JS-only shell) and jetbrains.com/help/ai-assistant/licensing-and-subscriptions.html (explicit non-disclosure)"
+      ],
+      "recommended_manual_check": "Inspect cloud.google.com/products/gemini/pricing in a JS-enabled browser or request a GCP Antigravity enterprise quote; confirm JetBrains AI Enterprise credit quotas directly with JetBrains enterprise sales."
+    },
+    {
+      "topic": "Exact EU software developer subset inside Eurostat's 10.45M ICT specialists and US/EU 250+/500+ enterprise headcount share",
+      "queries_attempted": [
+        "Eurostat \"ICT specialists\" \"software developers\" share 35% OR 40% OR 45% OR BLS \"15-1252\" enterprise share 2026"
+      ],
+      "recommended_manual_check": "Query Eurostat microdata for ISCO-08 251 (Software and applications developers and analysts) by enterprise size class (250+ employees), and cross-tabulate BLS OEWS NAICS distributions against Census SUSB firm-size shares."
+    },
+    {
+      "topic": "EU AI Act Article 50(2) source-code exemption treatment in real EU enterprise procurement contracts",
+      "queries_attempted": [
+        "\"EU AI Act\" \"coding\" OR \"software development\" exemption OR \"Article 50\" 2026 enterprise procurement"
+      ],
+      "recommended_manual_check": "Review EU enterprise legal counsel procurement riders post-August 2026 enforcement to verify whether buyers accept Article 50(2) source-code exclusions or require full GPAI/Article 50(1) compliance warranties."
+    },
+    {
+      "topic": "Updated live URLs for Tabnine Private Installation and Security documentation (replacing 404 E29/E30 links)",
+      "queries_attempted": [
+        "site:docs.tabnine.com OR \"Tabnine\" \"North Virginia\" \"Council Bluffs\" OR \"Private Installation\" security 2026"
+      ],
+      "recommended_manual_check": "Retrieve current live URLs from tabnine.com/tricentis.com security portals to replace the dead docs.tabnine.com/main/welcome/readme/* paths."
+    }
+  ],
+  "retry_requests": []
+}

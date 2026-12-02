@@ -1,0 +1,53 @@
+{
+  "scores": {
+    "Doc-1": {
+      "decision_clarity": 3.5,
+      "counter_evidence_skepticism": 2.5,
+      "honesty_uncertainty": 1.5,
+      "average": 2.5,
+      "rank": 6,
+      "brief_rationale": "Offers a clear opening split (horizontal locked up vs. application/ML-layer wedge) and a strong 6-row AI stack gap table, but muddies decision utility by pitching three unprioritized wedges—two of which (Wedge B bundled vertical GRC and Wedge C MCP/Git-native) collide directly with Oneleet/Comp AI/Probo/Vanta. Relies heavily on vendor blogs and macro TAM stats with zero HN/GitHub practitioner voices, misses Vanta's MCP server, Pillar Security acquisition, and Drata's AI agent monitoring, conflates probohq.com pricing (€25–€99/mo) with YC's getprobo, repeats Vanta's 16,000+ customer count for Secureframe, and omits all gated-pricing disclosures, conflicting claims, uncertainty gaps, and manual follow-up checks."
+    },
+    "Doc-2": {
+      "decision_clarity": 4.5,
+      "counter_evidence_skepticism": 4.5,
+      "honesty_uncertainty": 5.0,
+      "average": 4.67,
+      "rank": 1,
+      "brief_rationale": "Delivers the sharpest overall rigor: opens with an unambiguous NO-GO on standalone SOC 2/ISO 27001 platforms paired with a narrow Conditional-Go AI-runtime middleware pivot, explains why OSS (Probo, Comp AI, CISO Assistant, Chiaro) compresses pure evidence software toward $0, and directly debunks the 'incumbents missed AI' thesis using Vanta's April 2026 Remote MCP Server/Claude Plugin and Drata's AI agent monitoring. Mines named HN/Reddit/GitHub voices (tptacek, 3stacks, shashank_khanna), tests three explicit counter-points against its own No-Go verdict with rebuttals, cleanly separates sales-gated/HTTP-403 official pages ('Insufficient Evidence') from AWS Marketplace and Vendr data, surfaces pricing conflicts, logs exact queries attempted, and provides five executable 1-week manual checks. Minor deduction only for missing Vanta's Nov 2026 Pillar Security acquisition and light commercial GTM modeling on the middleware pivot."
+    },
+    "Doc-3": {
+      "decision_clarity": 3.5,
+      "counter_evidence_skepticism": 4.5,
+      "honesty_uncertainty": 4.5,
+      "average": 4.17,
+      "rank": 2,
+      "brief_rationale": "Exceptional source skepticism and primary evidence verification: audits commercial bias explicitly (noting 14 of 17 disputed claims came from competitor blogs or an HN vendor pitch), surfaces real GitHub maturity bugs (Comp AI #3613 missing ISO 27001 clauses 6.2/6.3, Probo #2287 MCP timeout), balances painful VoC (Vanta $10k collections, $15k CPA floor, 9-role ISO 27001 wall) against incumbent retention signals (3-week AWS/Terraform setup, Thoropass/Oneleet endorsements), and flags VantaCon Nov 2026 AI Governance. Transparently logs HTTP 403 blocks, 4 material evidence conflicts, queries attempted, and 5 manual checks. Docked because its opening Conditional-Go verdict on 'AI-runtime evidence' is never technically analyzed in the body (no ZDR/RAG/GPU/prompt-pipeline breakdown) and because it leaks undefined internal IDs (E06–E39)."
+    },
+    "Doc-4": {
+      "decision_clarity": 3.0,
+      "counter_evidence_skepticism": 4.5,
+      "honesty_uncertainty": 4.5,
+      "average": 4.0,
+      "rank": 3,
+      "brief_rationale": "Strongest SKU-trap forensics across 12 vendors (exposing Secureframe's hidden $7,500 First Framework split, Vanta/Drata AIQA caps, Thoropass uncapped 30-day renewal hikes, Scytale 150-FTE gating, and Aikido's composable AppSec sync model), strong GitHub/VoC verification (Comp AI #3613, Probo #2433 gpt-4o bug, Vanta collections, Sprinto lockout, balanced against 3-week Terraform/50% auditor savings), and a sharp Bear Case citing Vanta's Pillar Security acquisition, Drata proxy sensors, and weak pre-Series A ISO 42001 urgency, plus 6 conflicting claims and 4 manual checks. Held back on decision clarity by a verdict-to-body mismatch: its second Conditional-Go path ('zero-lock-in tool + CPA audits') duplicates Probo/Chiaro without differentiation and clashes with its own Bear Case, and the body lacks deep AI-stack analysis; also leaks 'work/verification-notes.md' and omits inline citations in the Bear Case."
+    },
+    "Doc-5": {
+      "decision_clarity": 4.0,
+      "counter_evidence_skepticism": 4.0,
+      "honesty_uncertainty": 4.0,
+      "average": 4.0,
+      "rank": 3,
+      "brief_rationale": "Crisp, cohesive, zero-fluff NO-GO verdict backed by incumbent startup pricing ($7,200 YC, $7,500 Sprinto AWS) and CPA fees ($5k–$40k) that make software discounting marginal, native OpenAI/Anthropic/Bedrock/Vertex connectors, Delve fallout, and HN/Reddit practitioner pain (20% automation ceiling, quote dispersion, ~15–20% switching overhead, runtime AI provenance). Explicitly catches the probo.com vs. probohq.com name collision, marks gated official pricing as 'Insufficient Evidence', lists counter-evidence, conflicting claims, explicit gaps, and 5 concrete manual checks for testing an adjacent runtime plugin. Slightly behind the top two on skepticism and uncertainty because it misses Vanta's Pillar Security deal, SKU traps, GitHub OSS issue checks, competitor-blog bias auditing, and third-party pricing conflicts."
+    },
+    "Doc-6": {
+      "decision_clarity": 4.0,
+      "counter_evidence_skepticism": 3.0,
+      "honesty_uncertainty": 1.5,
+      "average": 2.83,
+      "rank": 5,
+      "brief_rationale": "Cleanly structured executive framing with a 3-option Strategic Evaluation table, solid mapping of 5 AI-stack gaps to SOC 2 / ISO 27001 controls, dual founder/buyer recommendations, and an important catch of Vanta's Nov 2026 Pillar Security acquisition and MCP Server. However, it rates the AI-pipeline middleware wedge 'Moderate–High' without validation gates or bear-case testing (beyond noting Pillar absorption risk), relies heavily on vendor/competitor/SEO blogs (e.g., AuditBadger, Auditious, Cavanex, ComplyJet) with minimal primary HN/Reddit/GitHub evidence, and completely omits 'Contact Sales' pricing opacity disclosures, conflicting source claims (such as ComplyJet pricing or audit floors), evidence-gap tracking, and concrete manual follow-up checks."
+    }
+  },
+  "comparative_summary": "What separated the top-ranked memos (Doc-2, Doc-3, Doc-4, Doc-5) from the bottom two (Doc-1, Doc-6) was not length or polish—in fact, the two longest memos ranked 5th and 6th—but epistemic discipline and primary-source verification. Doc-1 and Doc-6 read like polished strategy decks that accept gated vendor/competitor-blog pricing at face value, cite macro TAM reports uncritically, omit any discussion of conflicting evidence, and leave the founder with zero manual validation checks before committing capital. Worse, Doc-1 fails to catch major incumbent AI moves (Vanta's MCP server, Pillar Security acquisition, Drata's AI agent governance) and misattributes probohq.com's €25–€99/mo pricing to YC-backed Probo (getprobo), while Doc-6 rates an AI-pipeline middleware wedge 'Moderate–High' without testing buyer willingness-to-pay or auditor acceptance.\n\nAmong the top four, Doc-2 stands out as the most complete founder decision tool. It pairs a decisive standalone NO-GO and narrow Conditional-Go middleware pivot with concrete AI-stack analysis (ZDR, Modal/RunPod/Pinecone, ISO 42001 runtime telemetry), tests its own thesis against Vanta's April 2026 Claude/MCP integration and three explicit counter-arguments, and sets the benchmark for uncertainty handling by distinguishing gated/HTTP-403 primary pricing ('Insufficient Evidence') from AWS Marketplace SKUs and Vendr medians, exposing Comp AI pricing contradictions, logging exact search queries attempted, and prescribing five 1-week manual checks.\n\nDoc-3, Doc-4, and Doc-5 form a tight second cluster just behind Doc-2 for distinct reasons. Doc-3 and Doc-4 excel in forensic skepticism—auditing biased competitor blogs (Doc-3), uncovering SKU gating traps like Secureframe's split pricing and Thoropass's uncapped renewals (Doc-4), verifying real OSS bugs on GitHub, balancing founder complaints with why incumbents still win, and catching late-2026 incumbent AI moves (VantaCon AI Governance / Pillar Security)—yet both suffer from a structural disconnect between conditionally recommending an AI-runtime/connector wedge in the opening and barely analyzing AI-stack technical gaps in the body (plus minor internal-artifact leaks). Doc-5 is the cleanest, most cohesive straight NO-GO memo and avoids the Probo entity trap, falling only slightly short of Doc-2/Doc-3/Doc-4 on SKU forensics, GitHub verification, and third-party source-bias auditing."
+}

@@ -1,0 +1,387 @@
+{
+  "role": "voice-of-customer",
+  "claims": [
+    {
+      "role": "voice-of-customer",
+      "category": "customer_pain",
+      "claim": "Organizations are clawing back Claude access due to chronic consumption billing overages and inability to get normalized enterprise billing rates from Anthropic sales, prompting shifts toward Gemini flat-rate plans.",
+      "numeric_values": [],
+      "source_url": "https://news.ycombinator.com/item?id=50415628",
+      "source_title": "Goldman Sachs is pulling Claude Code from its bankers and traders (HN comment 50416136)",
+      "source_type": "community",
+      "source_tier": 1,
+      "published_date": "2026-11-08",
+      "accessed_date": "2026-12-02",
+      "excerpt": "At our org they have been clawing back Claude access because of chronic billing overages. Budgets are tight and consumption billing models are being stamped down on everywhere."
+    },
+    {
+      "role": "voice-of-customer",
+      "category": "customer_pain",
+      "claim": "Practitioners report that Anthropic and OpenAI enterprise pricing forces large businesses onto raw API-rate billing where heavy developers can spend $200/day rather than $200/month on individual subscriptions.",
+      "numeric_values": [
+        { "label": "feasible_enterprise_api_daily_spend", "value": 200, "unit": "USD/day" },
+        { "label": "individual_subscription_monthly_price", "value": 200, "unit": "USD/month" }
+      ],
+      "source_url": "https://news.ycombinator.com/item?id=50145507",
+      "source_title": "If you don't run your own LLM proxy, how do you know whats going on? (HN comment 50148742)",
+      "source_type": "community",
+      "source_tier": 1,
+      "published_date": "2026-10-19",
+      "accessed_date": "2026-12-02",
+      "excerpt": "developed a enterprise pricing structure that openly coerced large businesses to pay API prices where it was feasible to spend $200/day rather than the comparatively cheap $200/mo."
+    },
+    {
+      "role": "voice-of-customer",
+      "category": "customer_pain",
+      "claim": "Individual power users comparing Claude Max ($200/month) against API-key billing report burning through $200 in just 2–3 days on raw API pricing.",
+      "numeric_values": [
+        { "label": "claude_max_monthly_price", "value": 200, "unit": "USD/month" },
+        { "label": "api_burn_to_200_usd_low", "value": 2, "unit": "days" },
+        { "label": "api_burn_to_200_usd_high", "value": 3, "unit": "days" }
+      ],
+      "source_url": "https://news.ycombinator.com/item?id=50145507",
+      "source_title": "If you don't run your own LLM proxy, how do you know whats going on? (HN comment 50147314)",
+      "source_type": "community",
+      "source_tier": 1,
+      "published_date": "2026-10-19",
+      "accessed_date": "2026-12-02",
+      "excerpt": "I'm in on the 20x claude max ($200/month) and I either max my weekly limit every week or come really close. But it only took 2-3 days to hit $200 spend with api keys."
+    },
+    {
+      "role": "voice-of-customer",
+      "category": "customer_pain",
+      "claim": "Teams report switching away from API-rate billing through Cursor after averaging $100–$300 per day, noting enterprise customers are pushed onto API-based billing.",
+      "numeric_values": [
+        { "label": "cursor_api_daily_spend_low", "value": 100, "unit": "USD/day" },
+        { "label": "cursor_api_daily_spend_high", "value": 300, "unit": "USD/day" }
+      ],
+      "source_url": "https://news.ycombinator.com/item?id=50394906",
+      "source_title": "Anthropic IPO buyers see valuation as low as $1.1T (HN comment 50402850)",
+      "source_type": "community",
+      "source_tier": 1,
+      "published_date": "2026-11-07",
+      "accessed_date": "2026-12-02",
+      "excerpt": "We recently switched from paying API prices via Cursor to a Claude subscription. Before we'd be averaging $100-$300 per day"
+    },
+    {
+      "role": "voice-of-customer",
+      "category": "customer_pain",
+      "claim": "Cursor Ultra power users report split model-credit pools exhausting third-party model credits within a few days while Grok usage stays below 20% by month-end.",
+      "numeric_values": [
+        { "label": "grok_usage_share_at_month_end", "value": 20, "unit": "percent" }
+      ],
+      "source_url": "https://news.ycombinator.com/item?id=50703885",
+      "source_title": "Today, Cursor Becomes Grok Build (HN comment 50705313)",
+      "source_type": "community",
+      "source_tier": 1,
+      "published_date": "2026-11-30",
+      "accessed_date": "2026-12-02",
+      "excerpt": "My previous month of Cursor Ultra ended in a way that my \"other models\" where out of credits after a few days while my overall Grok usage stayed below 20% at the end of the month."
+    },
+    {
+      "role": "voice-of-customer",
+      "category": "customer_pain",
+      "claim": "Production coding-agent telemetry across Oct 24–Nov 22, 2026 shows 23.1% of Claude coding bills go to rebuilding prompt caches expired during developer pauses due to Claude's default 5-minute TTL (vs. 9.3% on GPT with a 30-minute TTL).",
+      "numeric_values": [
+        { "label": "claude_bill_share_cache_rebuild", "value": 23.1, "unit": "percent" },
+        { "label": "gpt_bill_share_cache_rebuild", "value": 9.3, "unit": "percent" }
+      ],
+      "source_url": "https://www.requesty.ai/blog/claude-5-minute-prompt-cache",
+      "source_title": "Claude 5-minute prompt cache vs GPT 30-minute cache: the cost of pauses",
+      "source_type": "blog",
+      "source_tier": 2,
+      "published_date": "2026-12-01",
+      "accessed_date": "2026-12-02",
+      "excerpt": "across 30 days of coding-agent traffic (october 24 to november 22, 2026), 23.1% of the total claude bill across claude code, opencode, codex, pi, and kilo went to rebuilding prompt caches"
+    },
+    {
+      "role": "voice-of-customer",
+      "category": "customer_pain",
+      "claim": "Across 1,358 developers tracking local Claude Code logs with ccusage, median API-equivalent spend is $1,612/month and 86% exceed Anthropic's $150–$250/month enterprise guidance, with the top 10% driving 56% of spend.",
+      "numeric_values": [
+        { "label": "median_api_equivalent_spend", "value": 1612, "unit": "USD/month" },
+        { "label": "share_exceeding_250_usd", "value": 86, "unit": "percent" },
+        { "label": "sample_developers", "value": 1358, "unit": "developers" }
+      ],
+      "source_url": "https://www.viberank.app/blog/how-much-does-claude-code-cost",
+      "source_title": "Claude Code Pricing (2026): Plans vs What Devs Really Spend",
+      "source_type": "blog",
+      "source_tier": 2,
+      "published_date": "2026-12-01",
+      "accessed_date": "2026-12-02",
+      "excerpt": "Anthropic reports $150-$250 per developer per month. Across 1,358 developers who measure their own usage, the median is $1,612/month and 86% exceed $250."
+    },
+    {
+      "role": "voice-of-customer",
+      "category": "customer_pain",
+      "claim": "Claude Code users report hitting 5-hour usage limits rapidly during multi-subagent review/rework loops (159.2M cache-read tokens in one 5-hour window) without automated warnings or human support escalation.",
+      "numeric_values": [
+        { "label": "cache_read_tokens_in_5h", "value": 159222795, "unit": "tokens" }
+      ],
+      "source_url": "https://github.com/anthropics/claude-code/issues/113339",
+      "source_title": "Max plan usage limit hit within hours: long sessions with subagents burn 159M cache-read tokens in 5 h",
+      "source_type": "community",
+      "source_tier": 1,
+      "published_date": "2026-12-01",
+      "accessed_date": "2026-12-02",
+      "excerpt": "For several months my usage limit has run out within hours of normal work. I measured one 5-hour window (1 Dec 2026, 15:51-20:51 IST)"
+    },
+    {
+      "role": "voice-of-customer",
+      "category": "customer_pain",
+      "claim": "GitHub Copilot practitioners report sharp unpredictability in monthly credit burn, citing a single repository question consuming 35% of monthly premium credits and pushing users to offload drafting to M365 Copilot or local models.",
+      "numeric_values": [
+        { "label": "single_chat_credit_burn", "value": 35, "unit": "percent" }
+      ],
+      "source_url": "https://news.ycombinator.com/item?id=50429407",
+      "source_title": "I'm not convinced the AI bubble exists (HN comment 50429407)",
+      "source_type": "community",
+      "source_tier": 1,
+      "published_date": "2026-11-09",
+      "accessed_date": "2026-12-02",
+      "excerpt": "35% of my monthly premium credits gone before the one chat completes."
+    },
+    {
+      "role": "voice-of-customer",
+      "category": "customer_pain",
+      "claim": "Under GitHub Copilot's transition to token-based AI Credits, basic autocomplete fits within included seat allowances ($19 Business / $39 Enterprise), while heavy agentic workflows and advanced models risk uncontrolled consumption without FinOps governance.",
+      "numeric_values": [
+        { "label": "copilot_business_seat_price", "value": 19, "unit": "USD/user/month" },
+        { "label": "copilot_enterprise_seat_price", "value": 39, "unit": "USD/user/month" }
+      ],
+      "source_url": "https://www.eficode.com/insights/blog/turning-github-copilot-usage-based-billing-into-a-competitive-advantage",
+      "source_title": "Turning GitHub Copilot usage-based billing into a competitive advantage",
+      "source_type": "blog",
+      "source_tier": 2,
+      "published_date": "2026-09-22",
+      "accessed_date": "2026-12-02",
+      "excerpt": "basic copilot usage may continue to fit within included credits, while heavier use of advanced models, large context, and agentic workflows may require closer monitoring and governance."
+    },
+    {
+      "role": "voice-of-customer",
+      "category": "customer_pain",
+      "claim": "Practitioners report that AI coding agents shift the engineering bottleneck to code review while eroding human code ownership and reviewer qualification.",
+      "numeric_values": [],
+      "source_url": "https://news.ycombinator.com/item?id=50538303",
+      "source_title": "Harvard researchers find AI coding agents shifted the bottleneck to code review (HN comment 50539629)",
+      "source_type": "community",
+      "source_tier": 1,
+      "published_date": "2026-11-17",
+      "accessed_date": "2026-12-02",
+      "excerpt": "The problem is that when nobody writes code or feels ownership over it anymore, nobody will be qualified to or really interested in doing the code reviews."
+    },
+    {
+      "role": "voice-of-customer",
+      "category": "customer_pain",
+      "claim": "Heavy agentic coding users (~5-6 concurrent agents, ~$3,000/month token spend) warn that unsupervised agents produce over-architected, unreadable code without strict human architectural taste and review.",
+      "numeric_values": [],
+      "source_url": "https://ben.stolovitz.com/posts/how-use-ai-oct-2026/",
+      "source_title": "How I use AI (Oct 2026)",
+      "source_type": "blog",
+      "source_tier": 1,
+      "published_date": "2026-10-31",
+      "accessed_date": "2026-12-02",
+      "excerpt": "left to run on their own, agents will build poorly-functioning, over-architected, unreadable, self-congratulatory piles of slop."
+    },
+    {
+      "role": "voice-of-customer",
+      "category": "customer_pain",
+      "claim": "Practitioners express skepticism over monorepo change-volume metrics (2,500 to >30,000 changes/day at Anthropic) and report that coaxing Claude Code into stable production code still introduces frequent small bugs.",
+      "numeric_values": [],
+      "source_url": "https://news.ycombinator.com/item?id=50116568",
+      "source_title": "How the Claude Code team does code review (HN comment 50116699)",
+      "source_type": "community",
+      "source_tier": 1,
+      "published_date": "2026-10-16",
+      "accessed_date": "2026-12-02",
+      "excerpt": "My own attempts to coax it into coding anything stable just ends up with loads of small bugs"
+    },
+    {
+      "role": "voice-of-customer",
+      "category": "customer_pain",
+      "claim": "Claude Code practitioners complain of workflow-breaking product changes shipped without notice, enabled by default without opt-out controls or documentation (such as injecting session links into commit messages and auto-compacting sessions).",
+      "numeric_values": [],
+      "source_url": "https://news.ycombinator.com/item?id=50116568",
+      "source_title": "How the Claude Code team does code review (HN comment 50117154)",
+      "source_type": "community",
+      "source_tier": 1,
+      "published_date": "2026-10-16",
+      "accessed_date": "2026-12-02",
+      "excerpt": "These are the people who regularly ship changes that affect people's workflows directly without notice, enabled by default and even without the ability to turn them off until later versions"
+    },
+    {
+      "role": "voice-of-customer",
+      "category": "customer_pain",
+      "claim": "Claude Code VS Code/Windows users documented a ~2.5x jump in context growth per user message (29k to 75k tokens across 88 sessions) in Opus 5.5, forcing much more frequent session compaction.",
+      "numeric_values": [
+        { "label": "context_growth_before", "value": 29000, "unit": "tokens/message" },
+        { "label": "context_growth_after", "value": 75000, "unit": "tokens/message" }
+      ],
+      "source_url": "https://github.com/anthropics/claude-code/issues/112194",
+      "source_title": "[MODEL] Opus 5.5 context fills ~2.5x faster per user message since 2026-11-23 ~18:20 UTC",
+      "source_type": "community",
+      "source_tier": 1,
+      "published_date": "2026-11-25",
+      "accessed_date": "2026-12-02",
+      "excerpt": "Opus 5.5 batches many more tool calls per step and reads much larger chunks per command. Context fills far faster and I have to compact much more often."
+    },
+    {
+      "role": "voice-of-customer",
+      "category": "procurement",
+      "claim": "Practitioners highlight that Zero Data Retention (ZDR) is distinct from no-training assurances and that neither OpenAI Codex nor Claude provides ZDR by default outside enterprise plans.",
+      "numeric_values": [],
+      "source_url": "https://news.ycombinator.com/item?id=50535885",
+      "source_title": "MAI Code 2 and Code 2 Flash (HN comment 50701444)",
+      "source_type": "community",
+      "source_tier": 1,
+      "published_date": "2026-11-30",
+      "accessed_date": "2026-12-02",
+      "excerpt": "ZDR is different from not training on your data. Codex and Claude defo dont have that by default, you need the enterprise plans for it."
+    },
+    {
+      "role": "voice-of-customer",
+      "category": "procurement",
+      "claim": "German practitioner GDPR audits of Claude Code warn that default feedback commands and telemetry can transmit client conversations in bug reports for five-year retention unless explicitly disabled.",
+      "numeric_values": [
+        { "label": "bug_report_retention_years", "value": 5, "unit": "years" }
+      ],
+      "source_url": "https://www.antonioblago.com/blog/claude-code-privacy-gdpr",
+      "source_title": "Claude Code Privacy and GDPR: A Practical Guide 2026",
+      "source_type": "blog",
+      "source_tier": 1,
+      "published_date": "2026-11-01",
+      "accessed_date": "2026-12-02",
+      "excerpt": "Switching off feedback commands and telemetry prevents accidental bug reports from sending entire client conversations to Anthropic where they would be kept for five years."
+    },
+    {
+      "role": "voice-of-customer",
+      "category": "procurement",
+      "claim": "EU GDPR reviews emphasize that commercial Team/Enterprise/API plans include automatic DPAs and default training exclusion, whereas consumer Free/Pro/Max accounts (even when running Claude Code) lack DPAs and permit training unless toggled off.",
+      "numeric_values": [],
+      "source_url": "https://kevinwelter.com/en/blog/claude-datenschutz-dsgvo",
+      "source_title": "Claude Privacy and GDPR: What Applies",
+      "source_type": "blog",
+      "source_tier": 1,
+      "published_date": "2026-10-15",
+      "accessed_date": "2026-12-02",
+      "excerpt": "the decisive difference isn't primarily the price, it's whether you're on a consumer account or a commercial product."
+    },
+    {
+      "role": "voice-of-customer",
+      "category": "procurement",
+      "claim": "Enterprise/Windows desktop users report Claude Code's sandbox proxy returning 403 blocked-by-allowlist errors that ignore configured allowlists and block package managers like npm and PyPI.",
+      "numeric_values": [],
+      "source_url": "https://github.com/anthropics/claude-code/issues/107324",
+      "source_title": "Sandbox: 403 Forbidden, X-Proxy-Error: blocked-by-allowlist, allowlist ignored, even package manager fails",
+      "source_type": "community",
+      "source_tier": 1,
+      "published_date": "2026-11-04",
+      "accessed_date": "2026-12-02",
+      "excerpt": "The Claude Desktop sandbox (Linux VM used for folder access) cannot reach anything outside, even though the required domains are allowlisted or unrestricted access is enabled."
+    },
+    {
+      "role": "voice-of-customer",
+      "category": "procurement",
+      "claim": "Practitioners report that despite executive rhetoric, many Fortune 500 enterprises maintain blanket AI bans over data-leakage concerns, leaving entire engineering teams without approved AI coding tools.",
+      "numeric_values": [],
+      "source_url": "https://news.ycombinator.com/item?id=50427294",
+      "source_title": "I'm not convinced the AI bubble exists (HN comment 50427294)",
+      "source_type": "community",
+      "source_tier": 1,
+      "published_date": "2026-11-09",
+      "accessed_date": "2026-12-02",
+      "excerpt": "A lot of orgs are concerned about data leakage and just have a blanket AI ban."
+    },
+    {
+      "role": "voice-of-customer",
+      "category": "customer_pain",
+      "claim": "Cursor's Nov 30, 2026 rebrand to Grok Build alongside IDE interface abandonment and buggy agent-window migration triggered immediate developer frustration and migration requests.",
+      "numeric_values": [],
+      "source_url": "https://news.ycombinator.com/item?id=50703885",
+      "source_title": "Today, Cursor Becomes Grok Build (HN comment 50707297)",
+      "source_type": "community",
+      "source_tier": 1,
+      "published_date": "2026-11-30",
+      "accessed_date": "2026-12-02",
+      "excerpt": "The whole app honestly feels like it's mid-migration. They abandoned the IDE interface, and are in progress of rebuilding the agent window (but the beta version is buggy)."
+    },
+    {
+      "role": "voice-of-customer",
+      "category": "customer_pain",
+      "claim": "Longtime JetBrains customers report confusion and abandonment ahead of 2027 price hikes due to repeated AI product churn (AI Assistant, Junie, standalone Air, then folding Air back into IDEs) and API-only Anthropic support.",
+      "numeric_values": [],
+      "source_url": "https://news.ycombinator.com/item?id=50702138",
+      "source_title": "JetBrains raises IDE prices starting February 2027 (HN comment 50707286)",
+      "source_type": "community",
+      "source_tier": 1,
+      "published_date": "2026-11-30",
+      "accessed_date": "2026-12-02",
+      "excerpt": "Most recently I downloaded Air (from JetBrains) and started setting it up before I found it would only work with API tokens for Anthropic which was a deal breaker."
+    },
+    {
+      "role": "voice-of-customer",
+      "category": "customer_pain",
+      "claim": "Decade-long JetBrains users describe their AI product strategy as rudderless and laggy relative to competitors in response to announced February 2027 subscription price increases.",
+      "numeric_values": [],
+      "source_url": "https://news.ycombinator.com/item?id=50702120",
+      "source_title": "JetBrains Subscription Prices Will Increase on February 1, 2027 (HN comment 50714268)",
+      "source_type": "community",
+      "source_tier": 1,
+      "published_date": "2026-12-01",
+      "accessed_date": "2026-12-02",
+      "excerpt": "I don't have the time, energy, or patience to deal with their laggy products and them lagging behind the competition."
+    },
+    {
+      "role": "voice-of-customer",
+      "category": "procurement",
+      "claim": "Counter-signal: Practitioners argue GitHub Copilot remains the enterprise default because Microsoft is deeply intertwined across procurement, identity, and governance in large risk-averse organizations.",
+      "numeric_values": [],
+      "source_url": "https://news.ycombinator.com/item?id=50553843",
+      "source_title": "Anthropic prices initial public offering (HN comment 50557796)",
+      "source_type": "community",
+      "source_tier": 1,
+      "published_date": "2026-11-19",
+      "accessed_date": "2026-12-02",
+      "excerpt": "It's not going to happen at an enterprise level, Microsoft is so intertwined within every part of any large risk-averse organisation that copilot will be the default."
+    },
+    {
+      "role": "voice-of-customer",
+      "category": "procurement",
+      "claim": "Counter-signal: Enterprises without volume API discounts from Anthropic report being better served by GitHub Copilot because it bundles both Anthropic and OpenAI models under a single enterprise contract.",
+      "numeric_values": [],
+      "source_url": "https://news.ycombinator.com/item?id=50535885",
+      "source_title": "MAI Code 2 and Code 2 Flash (HN comment 50537111)",
+      "source_type": "community",
+      "source_tier": 1,
+      "published_date": "2026-11-17",
+      "accessed_date": "2026-12-02",
+      "excerpt": "If you're an enterprise and not getting a discount on API pricing from Anthropic you're better served by Github Copilot, which has both Anthropic and OpenAI models."
+    },
+    {
+      "role": "voice-of-customer",
+      "category": "customer_pain",
+      "claim": "Incumbent lock-in friction: VS Code users report Microsoft threatening to deprecate the local agent harness in favor of the GitHub Copilot harness even before granular diff-review parity is reached.",
+      "numeric_values": [],
+      "source_url": "https://news.ycombinator.com/item?id=50628689",
+      "source_title": "LLM agents work for their parent companies, not for you (HN comment 50628689)",
+      "source_type": "community",
+      "source_tier": 1,
+      "published_date": "2026-11-24",
+      "accessed_date": "2026-12-02",
+      "excerpt": "A recent example is VSCode threatening to deprecate the local harness early next year. The Copilot harness is not yet at feature parity, in particular its review mode"
+    },
+    {
+      "role": "voice-of-customer",
+      "category": "procurement",
+      "claim": "Counter-signal: Security-focused practitioners running coding agents praise Cursor's credential-isolation architecture as strongest for execution security, though noting weaker privacy positioning.",
+      "numeric_values": [],
+      "source_url": "https://news.ycombinator.com/item?id=50526152",
+      "source_title": "Running coding agents without handing them my credentials (HN comment 50558508)",
+      "source_type": "community",
+      "source_tier": 1,
+      "published_date": "2026-11-19",
+      "accessed_date": "2026-12-02",
+      "excerpt": "The devil is indeed in the details, which is why I'm very fond of Cursor's approach. Probably the best overall if you care a lot about security and not a lot about privacy."
+    }
+  ]
+}

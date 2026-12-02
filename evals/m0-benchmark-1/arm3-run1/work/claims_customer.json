@@ -1,0 +1,447 @@
+{
+  "role": "voice-of-customer",
+  "claims": [
+    {
+      "role": "voice-of-customer",
+      "category": "customer_pain",
+      "claim": "An early-stage startup founder reported that after deprioritizing SOC 2 and not logging into Vanta for 10 months, Vanta refused to cancel or postpone their auto-renewing contract at renewal and sent them to collections for another $10,000 annual platform fee.",
+      "numeric_values": [
+        {
+          "label": "Vanta annual renewal platform fee",
+          "value": 10000,
+          "unit": "USD/year"
+        },
+        {
+          "label": "inactive period prior to renewal",
+          "value": 10,
+          "unit": "months"
+        }
+      ],
+      "source_url": "https://news.ycombinator.com/item?id=47462896",
+      "source_title": "I had a pretty poor experience as a startup on Vanta. Maybe this is my own ignor... | Hacker News",
+      "source_type": "community",
+      "source_tier": 1,
+      "published_date": "2026-03-21",
+      "accessed_date": "2026-12-01",
+      "excerpt": "We never touched Vanta for 10 months before this, we never got SOC-2 (it was deprioritized). Not a single login in 10 months. Nevertheless, they said it was: too late to opt out, that it can't be canceled or postponed, and then kept emailing us endlessly and sending to collections to pay them another $10K platform fee for the next year (more than we had in the company bank account)."
+    },
+    {
+      "role": "voice-of-customer",
+      "category": "customer_pain",
+      "claim": "A small startup using Sprinto for ~1 year reported that during renewal, a payment technicality led Sprinto's finance team to disable their account for 24-48 hours, after which Sprinto refused termination for convenience and threatened legal action over the ~$4,000 annual contract.",
+      "numeric_values": [
+        {
+          "label": "Sprinto disputed annual contract",
+          "value": 4000,
+          "unit": "USD/year"
+        }
+      ],
+      "source_url": "https://news.ycombinator.com/item?id=46170713",
+      "source_title": "Tell HN: Being bullied by an Indian compliance automation platform | Hacker News",
+      "source_type": "community",
+      "source_tier": 1,
+      "published_date": "2025-12-06",
+      "accessed_date": "2026-12-01",
+      "excerpt": "However, their team now tells us termination for convenience is not allowed according to their terms of service and that we have to pay the full year contract regardless of whether we use it or not. We believe we terminated due to breach of trust. They have also threaten us to take legal action if we do not pay in next 7 days."
+    },
+    {
+      "role": "voice-of-customer",
+      "category": "customer_pain",
+      "claim": "A developer who built a self-hosted SOC 2 tool observed seed-stage startups attempting SOC 2 in spreadsheets because Vanta and Drata cost $10,000-$15,000 per year before teams have product-market fit.",
+      "numeric_values": [
+        {
+          "label": "Vanta and Drata annual cost low",
+          "value": 10000,
+          "unit": "USD/year"
+        },
+        {
+          "label": "Vanta and Drata annual cost high",
+          "value": 15000,
+          "unit": "USD/year"
+        }
+      ],
+      "source_url": "https://news.ycombinator.com/item?id=48732917",
+      "source_title": "Show HN: Scorifya Controls, a self-hosted SoC 2 tool with RFC 3161 timestamps | Hacker News",
+      "source_type": "community",
+      "source_tier": 1,
+      "published_date": "2026-06-30",
+      "accessed_date": "2026-12-01",
+      "excerpt": "I built this after watching seed-stage teams attempt SOC 2 in spreadsheets because Vanta and Drata cost $10,000–$15,000 a year before they had product-market fit."
+    },
+    {
+      "role": "voice-of-customer",
+      "category": "customer_pain",
+      "claim": "A compliance tool builder observed small teams getting excited about SOC 2 and then walking away once they see total costs of $15,000+ for the platform, $20,000+ for consultants, and $15,000+ for auditors.",
+      "numeric_values": [
+        {
+          "label": "compliance platform cost floor",
+          "value": 15000,
+          "unit": "USD"
+        },
+        {
+          "label": "consultant cost floor",
+          "value": 20000,
+          "unit": "USD"
+        },
+        {
+          "label": "auditor cost floor",
+          "value": 15000,
+          "unit": "USD"
+        }
+      ],
+      "source_url": "https://news.ycombinator.com/item?id=46310901",
+      "source_title": "Honestly, great questions - this is either good exercise for me or actionab... | Hacker News",
+      "source_type": "community",
+      "source_tier": 1,
+      "published_date": "2025-12-18",
+      "accessed_date": "2026-12-01",
+      "excerpt": "I've watched too many small teams get excited about SOC 2, then ghost once they see the total cost - $15k+ for the platform, $20k+ for consultants, $15k+ for auditors. I want the barrier low enough that smaller businesses can actually get certified and compete with bigger players."
+    },
+    {
+      "role": "voice-of-customer",
+      "category": "procurement",
+      "claim": "A practitioner building a lower-cost compliance tool noted that Vanta and Drata's auditor referral relationships feel borderline conflicted because Vanta pays hundreds of dollars per referral.",
+      "numeric_values": [],
+      "source_url": "https://news.ycombinator.com/item?id=46310901",
+      "source_title": "Honestly, great questions - this is either good exercise for me or actionab... | Hacker News",
+      "source_type": "community",
+      "source_tier": 1,
+      "published_date": "2025-12-18",
+      "accessed_date": "2026-12-01",
+      "excerpt": "Vanta/Drata's auditor relationships are... let's say on the edge of conflicted? I don't want to go that route. And at $250/month I can't play the referral game anyway (Vanta pays hundreds per referral - that math doesn't work for me)."
+    },
+    {
+      "role": "voice-of-customer",
+      "category": "procurement",
+      "claim": "A solo founder who completed SOC 2 twice estimated total first-time cost around a $20,000 ballpark, while noting Vanta recommends partner auditors who typically cut their fees in half because Vanta handles half the prep work.",
+      "numeric_values": [
+        {
+          "label": "total SOC 2 cost ballpark",
+          "value": 20000,
+          "unit": "USD"
+        }
+      ],
+      "source_url": "https://news.ycombinator.com/item?id=48165463",
+      "source_title": "I’m normally a “to each his own” guy but have to say I strongly disagree wi... | Hacker News",
+      "source_type": "community",
+      "source_tier": 1,
+      "published_date": "2026-05-17",
+      "accessed_date": "2026-12-01",
+      "excerpt": "I doubt you could get it under $20k but that’s the ballpark. Personally I’d recommend Vanta which will hold your hand through at least half the process. And Vanta support will recommend auditors who typically cut their rate in half because Vanta does so much of the work."
+    },
+    {
+      "role": "voice-of-customer",
+      "category": "customer_pain",
+      "claim": "A practitioner who configured Drata, Vanta, and Oneleet over a decade reported that manual screenshot collection remains a major pain point in what feels like a performative compliance process.",
+      "numeric_values": [],
+      "source_url": "https://news.ycombinator.com/item?id=49172683",
+      "source_title": "It's great to see SOC2 going in this direction. I've had to set up all kind... | Hacker News",
+      "source_type": "community",
+      "source_tier": 1,
+      "published_date": "2026-08-04",
+      "accessed_date": "2026-12-01",
+      "excerpt": "I've had to set up all kinds of compliance automation over the past decade (mainly Drata, Vanta, Oneleet), but at the end of the day it's a huge pain grabbing screenshots for what feels like a very performative process."
+    },
+    {
+      "role": "voice-of-customer",
+      "category": "customer_pain",
+      "claim": "A security practitioner warned that Vanta pushes inexperienced teams to implement unnecessary engineering controls for SOC 2, locking them into defending those controls to Type II auditors if they later try to remove them.",
+      "numeric_values": [],
+      "source_url": "https://news.ycombinator.com/item?id=48150981",
+      "source_title": "I like the people at Vanta just fine but it really squicks me out to see pe... | Hacker News",
+      "source_type": "community",
+      "source_tier": 1,
+      "published_date": "2026-05-15",
+      "accessed_date": "2026-12-01",
+      "excerpt": "The problem is, Vanta will ask (suggest? come perilously close to demand?) you do a lot of engineering work that is absolutely not necessary for a SOC2 attestation. Worse still: whatever controls you attest in your SOC2, you're practically locked into. If Vanta has you set up some cloud detection capability, and it turns out as you mature your security organization that it wasn't necessary or even useful, you have a fight on your hands with your Type II auditor about why you stopped doing it."
+    },
+    {
+      "role": "voice-of-customer",
+      "category": "customer_pain",
+      "claim": "The same security practitioner argued that the insidious expense of Drata and Vanta is not the software or audit sticker price, but the unnecessary engineering work they lead startups to build.",
+      "numeric_values": [],
+      "source_url": "https://news.ycombinator.com/item?id=48153448",
+      "source_title": "I have an extended take on things like Drata and Vanta elsewhere in the thr... | Hacker News",
+      "source_type": "community",
+      "source_tier": 1,
+      "published_date": "2026-05-15",
+      "accessed_date": "2026-12-01",
+      "excerpt": "I think they're great if you know what you're doing, but dangerous if you don't: the expenses they incur are insidious, because they're not the sticker price of the software or the audit, but rather the unnecessary engineering they lead you to do."
+    },
+    {
+      "role": "voice-of-customer",
+      "category": "customer_pain",
+      "claim": "Practitioners report compliance automation often lacks sufficient coverage for proving complete deletion of churned customer data, capturing branch-rule change audit logs, proving live PR self-approval blocks, and evidencing penetration and production DR tests.",
+      "numeric_values": [],
+      "source_url": "https://news.ycombinator.com/item?id=47642266",
+      "source_title": "A startup might have trouble with, and might not have enough automation for... | Hacker News",
+      "source_type": "community",
+      "source_tier": 1,
+      "published_date": "2026-04-04",
+      "accessed_date": "2026-12-01",
+      "excerpt": "A startup might have trouble with, and might not have enough automation for: - proving churned customer data was deleted completely and within the agreed-on period of time - - not enough to have a record - - auditors will ask you to prove the data is not laying around"
+    },
+    {
+      "role": "voice-of-customer",
+      "category": "customer_pain",
+      "claim": "A founder who completed ISO 27001 and SOC 2 Type I warned that understanding controls is only ~10% of the work because each high-level control breaks into ~15 sub-controls requiring versioned historical evidence, risk treatment plans, and a System Description narrative.",
+      "numeric_values": [
+        {
+          "label": "share of work in understanding controls",
+          "value": 10,
+          "unit": "percent"
+        },
+        {
+          "label": "sub-controls per access control example",
+          "value": 15,
+          "unit": "sub-controls"
+        }
+      ],
+      "source_url": "https://news.ycombinator.com/item?id=46729951",
+      "source_title": "Understanding what a control actually means is the first \"aha\" moment. And ... | Hacker News",
+      "source_type": "community",
+      "source_tier": 1,
+      "published_date": "2026-01-23",
+      "accessed_date": "2026-12-01",
+      "excerpt": "Then you realize that's maybe 10% of the work. Each control needs sub-controls (because \"Access Control\" is actually 15 different things). Those sub-controls need evidence. That evidence needs to be versioned (auditors love asking \"show me this policy as it existed 6 months ago\")."
+    },
+    {
+      "role": "voice-of-customer",
+      "category": "procurement",
+      "claim": "A startup buyer evaluating Vanta renewal versus Probo noted that despite Vanta's sales pitch of doing the heavy lifting, in practice Vanta acts as an interface where the startup team still does the heavy lifting.",
+      "numeric_values": [],
+      "source_url": "https://news.ycombinator.com/item?id=44430090",
+      "source_title": "Totally agree, this is the battle we have - Vanta was sold as doing a lot o... | Hacker News",
+      "source_type": "community",
+      "source_tier": 1,
+      "published_date": "2025-07-01",
+      "accessed_date": "2026-12-01",
+      "excerpt": "Totally agree, this is the battle we have - Vanta was sold as doing a lot of the heavy lifting, but really it's an interface for you to do the heavy lifting. Probo is being sold to us as managed which is attractive, but I have zero proof of it. Seems similar to how Vanta was initially sold to us..."
+    },
+    {
+      "role": "voice-of-customer",
+      "category": "customer_pain",
+      "claim": "A practitioner argued that Vanta's risk modeling and compliance workflows deliver poor security ROI unless a team goes out of its way beyond the tool's defaults.",
+      "numeric_values": [],
+      "source_url": "https://news.ycombinator.com/item?id=47612964",
+      "source_title": "If your goal is to maximize your posture against cyber threats, spending yo... | Hacker News",
+      "source_type": "community",
+      "source_tier": 1,
+      "published_date": "2026-04-02",
+      "accessed_date": "2026-12-01",
+      "excerpt": "If your goal is to maximize your posture against cyber threats, spending your time on SOC 2 compliance with Vanta (or similar) is a waste of time if you consider the amount of time spent compared to security gained. It's incredibly easy to get SOC 2 audited and still have terrible security."
+    },
+    {
+      "role": "voice-of-customer",
+      "category": "customer_pain",
+      "claim": "An engineer open-sourced an evidence-first ISMS tool (Keen) for teams that cannot justify Drata/Vanta pricing, reject keeping evidence in a vendor walled garden, and want direct audit-log ingestion rather than annual screenshot uploads.",
+      "numeric_values": [],
+      "source_url": "https://news.ycombinator.com/item?id=50695999",
+      "source_title": "Show HN: Keen, the Key Evidence Engine (Open Source ISMS/GRC Tool) | Hacker News",
+      "source_type": "community",
+      "source_tier": 1,
+      "published_date": "2026-11-30",
+      "accessed_date": "2026-12-01",
+      "excerpt": "It's a bit of a bland topic, but Keen (the Key Evidence ENgine) is for organisations that need ISO 27001, SOC 2, Cyber Essentials or similar but can't justify the cost of the commercial platforms (Drata, Vanta etc), don't want their compliance evidence kept in someone else's walled garden, and want a deeper integration with the raw day-to-day data that 'lives and breathes' the goals of their ISMS."
+    },
+    {
+      "role": "voice-of-customer",
+      "category": "customer_pain",
+      "claim": "A GitHub issue filed on open-source challenger Comp AI (trycompai/comp) revealed its ISO 27001:2022 framework omitted mandatory clauses 6.2 and 6.3, used catch-all controls across 119 requirements, and mis-mapped Annex A controls, making coverage look complete when only 3 of 26 clauses and 61 of 93 Annex A controls had specific mappings.",
+      "numeric_values": [
+        {
+          "label": "total ISO 27001 clauses",
+          "value": 26,
+          "unit": "clauses"
+        },
+        {
+          "label": "specifically mapped clauses",
+          "value": 3,
+          "unit": "clauses"
+        },
+        {
+          "label": "total Annex A controls",
+          "value": 93,
+          "unit": "controls"
+        },
+        {
+          "label": "specifically mapped Annex A controls",
+          "value": 61,
+          "unit": "controls"
+        }
+      ],
+      "source_url": "https://github.com/trycompai/comp/issues/3613",
+      "source_title": "ISO 27001:2022 framework – missing clauses 6.2/6.3 and incorrect control mappings · Issue #3613 · trycompai/comp · GitHub",
+      "source_type": "community",
+      "source_tier": 1,
+      "published_date": "2026-11-10",
+      "accessed_date": "2026-12-01",
+      "excerpt": "Excluding these three, only 3 of 26 clauses (4.3, 4.4, 5.2) and 61 of 93 Annex A controls have a specific control mapped. This makes coverage look complete when it is not."
+    },
+    {
+      "role": "voice-of-customer",
+      "category": "customer_pain",
+      "claim": "A GitHub issue on open-source AI-native challenger Probo (getprobo/probo) flagged that self-hosted agents for third-party vetting and evidence descriptions silently fall back to gpt-4o (scheduled for OpenAI shutdown on 14 Jan 2027) and ignore the Helm modelName override.",
+      "numeric_values": [],
+      "source_url": "https://github.com/getprobo/probo/issues/2433",
+      "source_title": "Self-hosted agents default to gpt-4o, which OpenAI lists for shutdown on 14 Jan 2027 · Issue #2433 · getprobo/probo · GitHub",
+      "source_type": "community",
+      "source_tier": 1,
+      "published_date": "2026-11-26",
+      "accessed_date": "2026-12-01",
+      "excerpt": "OpenAI's deprecations page lists GPT-4o ( gpt-4o-2024-08-06 , gpt-4o-2024-11-20 ) for shutdown on 14 Jan 2027, with gpt-6-luna as the recommended replacement"
+    },
+    {
+      "role": "voice-of-customer",
+      "category": "customer_pain",
+      "claim": "Analysis of leaked Delve SOC 2 reports found 487 of 494 reports shared the same auditor license number (PAC-FIRM-LIC-47383), identical section page numbering, and 220+ 'No exceptions noted' lines per report, exposing credibility risks in hyper-automated startup compliance.",
+      "numeric_values": [
+        {
+          "label": "reports sharing same auditor license",
+          "value": 487,
+          "unit": "reports"
+        },
+        {
+          "label": "total analyzed reports",
+          "value": 494,
+          "unit": "reports"
+        }
+      ],
+      "source_url": "https://news.ycombinator.com/item?id=47481743",
+      "source_title": "We analyzed the leaked Delve audit reports and found some wild patterns: - ... | Hacker News",
+      "source_type": "community",
+      "source_tier": 1,
+      "published_date": "2026-03-22",
+      "accessed_date": "2026-12-01",
+      "excerpt": "The same auditor license number (PAC-FIRM-LIC-47383) appears in 487 out of 494 reports"
+    },
+    {
+      "role": "voice-of-customer",
+      "category": "customer_pain",
+      "claim": "Following the Delve scandal affecting 494 companies, micro-SaaS founders warn that enterprise buyers increasingly scrutinize and distrust startup SOC 2 PDFs as potentially fabricated.",
+      "numeric_values": [
+        {
+          "label": "companies impacted in Delve scandal",
+          "value": 494,
+          "unit": "companies"
+        }
+      ],
+      "source_url": "https://dev.to/cristian_iridon_286794874/the-delve-scandal-proved-soc-2-is-broken-heres-what-micro-saas-founders-should-do-instead-2d7",
+      "source_title": "The Delve Scandal Proved SOC 2 Is Broken — Here's What Micro-SaaS Founders Should Do Instead - DEV Community",
+      "source_type": "blog",
+      "source_tier": 2,
+      "published_date": "2026-05-28",
+      "accessed_date": "2026-12-01",
+      "excerpt": "If you're a micro-SaaS founder trying to close your first enterprise deal, this should terrify you. Not because SOC 2 is suddenly harder. But because the Delve fallout means enterprise buyers are about to treat every SOC 2 report like a forged passport."
+    },
+    {
+      "role": "voice-of-customer",
+      "category": "procurement",
+      "claim": "A YC W22 founder evaluating Probo against Vanta declined to switch to an unknown challenger because upmarket buyers specifically ask who handled your SOC 2 and already recognize Vanta and the major incumbents.",
+      "numeric_values": [],
+      "source_url": "https://news.ycombinator.com/item?id=44538394",
+      "source_title": "Founder here, we went through YC w22. I don't know Probo and have never hea... | Hacker News",
+      "source_type": "community",
+      "source_tier": 1,
+      "published_date": "2025-07-12",
+      "accessed_date": "2026-12-01",
+      "excerpt": "Founder here, we went through YC w22. I don't know Probo and have never heard of it until just now but same as Goofy_Coyote I wouldn’t risk compliance with a company that's relatively unknown. Mostly because in our experience upmarket customers do ask who did you soc 2, and have usually heard of Vanta or one of the other big guys"
+    },
+    {
+      "role": "voice-of-customer",
+      "category": "procurement",
+      "claim": "A technical consultant confirmed that enterprise buyers enforce SOC 2 as a hard procurement gate (e.g., selecting Strapi solely because it was SOC 2 compliant) while noting Vanta reduces compliance to a mechanical checkbox workflow alongside Slack-based auditor coaching.",
+      "numeric_values": [],
+      "source_url": "https://news.ycombinator.com/item?id=48153191",
+      "source_title": "Even though I agree SOC2 in practice is of dubious security value, I do thi... | Hacker News",
+      "source_type": "community",
+      "source_tier": 1,
+      "published_date": "2026-05-15",
+      "accessed_date": "2026-12-01",
+      "excerpt": "Even though I agree SOC2 in practice is of dubious security value, I do think you can lose out on sales if you don't have it. I recently had to choose among a bevy of headless CRM options for a client, and they were adamant that whatever platform we used _had_ to be SOC2 compliant. This narrowed the field significantly and ultimately we went with Strapi solely because of this requirement."
+    },
+    {
+      "role": "voice-of-customer",
+      "category": "procurement",
+      "claim": "Counter-signal: A former CTO of a 6-employee startup reported they could not imagine getting SOC 2 certified without Vanta because endless customer security assessment spreadsheets made Vanta and SOC 2 a net time-saver.",
+      "numeric_values": [
+        {
+          "label": "startup headcount",
+          "value": 6,
+          "unit": "employees"
+        }
+      ],
+      "source_url": "https://news.ycombinator.com/item?id=48150833",
+      "source_title": "My company had 6 employees, I was the CTO and I can't imagine getting SOC2 ... | Hacker News",
+      "source_type": "community",
+      "source_tier": 1,
+      "published_date": "2026-05-15",
+      "accessed_date": "2026-12-01",
+      "excerpt": "My company had 6 employees, I was the CTO and I can't imagine getting SOC2 certified without using Vanta - that was back in their early access/beta days. I had no choice - we had so many security assessments spreadsheets sent by potential customers, that getting SOC2 saved us time in the long run."
+    },
+    {
+      "role": "voice-of-customer",
+      "category": "procurement",
+      "claim": "Counter-signal: A practitioner running a standard AWS and Terraform stack reported Vanta solved their SOC 2 compliance in around 3 weeks simply by connecting AWS and tagging Terraform resources.",
+      "numeric_values": [
+        {
+          "label": "time to SOC 2 completion on Vanta",
+          "value": 3,
+          "unit": "weeks"
+        }
+      ],
+      "source_url": "https://news.ycombinator.com/item?id=48152101",
+      "source_title": "In my experience it was as simple as connecting to AWS and tagging resource... | Hacker News",
+      "source_type": "community",
+      "source_tier": 1,
+      "published_date": "2026-05-15",
+      "accessed_date": "2026-12-01",
+      "excerpt": "In my experience it was as simple as connecting to AWS and tagging resources in Terraform. I got it all done in around 3 weeks. So maybe yes, if somebody doesn’t know about SOC2 then Vanta might be getting in the way but it in my case it literally solved all my problems in a month or so"
+    },
+    {
+      "role": "voice-of-customer",
+      "category": "procurement",
+      "claim": "Counter-signal: A practitioner who completed SOC 2 reported using Drata to maintain ongoing evidence and policy documentation and described Drata as really simple and helpful to use.",
+      "numeric_values": [],
+      "source_url": "https://news.ycombinator.com/item?id=48145772",
+      "source_title": "I went through the process and while it seems it's daunting, it's just a bu... | Hacker News",
+      "source_type": "community",
+      "source_tier": 1,
+      "published_date": "2026-05-15",
+      "accessed_date": "2026-12-01",
+      "excerpt": "It's then your job to upkeep documents and evidence which can be helped with tools that have frameworks for those. We use drata and it's really simple and helpful to use."
+    },
+    {
+      "role": "voice-of-customer",
+      "category": "procurement",
+      "claim": "Counter-signal: A multi-tool YC community user recommended both Vanta and Oneleet as good quality tools (noting accessible Oneleet founders and Vanta's broad startup-to-enterprise integration coverage), while calling Secureframe and Drata legitimate peers.",
+      "numeric_values": [],
+      "source_url": "https://news.ycombinator.com/item?id=47461576",
+      "source_title": "YC has funded both Vanta and OneLeet. It's a shame they also funded a hype ... | Hacker News",
+      "source_type": "community",
+      "source_tier": 1,
+      "published_date": "2026-03-20",
+      "accessed_date": "2026-12-01",
+      "excerpt": "I would recommend both Vanta and OneLeet as good quality tools to work with, having used both. The founders of OneLeet are very accessible, and Vanta has all the integrations you would need as both a small startup and an enterprise-grade player. Secureframe and Drata are other tools in a similar class that are also legitimate."
+    },
+    {
+      "role": "voice-of-customer",
+      "category": "procurement",
+      "claim": "Counter-signal: A small founder selling to Fortune 100 buyers found Thoropass offered an affordable deal with generous hand-holding, requiring roughly 5 hours per month in year 1 and very little maintenance in subsequent years.",
+      "numeric_values": [
+        {
+          "label": "year-1 compliance effort on Thoropass",
+          "value": 5,
+          "unit": "hours/month"
+        }
+      ],
+      "source_url": "https://news.ycombinator.com/item?id=48155797",
+      "source_title": "It's easier than you might think. Not easy! But I've done it. Have Fortune ... | Hacker News",
+      "source_type": "community",
+      "source_tier": 1,
+      "published_date": "2026-05-16",
+      "accessed_date": "2026-12-01",
+      "excerpt": "I found Thoropass to be offer a deal that was affordable. You're not too small for them. Check them out."
+    }
+  ]
+}

@@ -1,0 +1,402 @@
+{
+  "role": "voice-of-customer",
+  "claims": [
+    {
+      "role": "voice-of-customer",
+      "category": "customer_pain",
+      "claim": "An early-stage startup founder reported that Vanta refused cancellation and pursued collections for a $10,000 second-year renewal fee even though the startup had never logged in for 10 months and never completed SOC 2.",
+      "numeric_values": [
+        {
+          "label": "unused_months_before_renewal",
+          "value": 10,
+          "unit": "months"
+        },
+        {
+          "label": "vanta_renewal_fee_demanded",
+          "value": 10000,
+          "unit": "USD/year"
+        }
+      ],
+      "source_url": "https://news.ycombinator.com/item?id=47444319#47462896",
+      "source_title": "HN discussion: Delve – Fake Compliance as a Service (comment 47462896)",
+      "source_type": "community",
+      "source_tier": 1,
+      "published_date": "2026-03-21",
+      "accessed_date": "2026-12-01",
+      "excerpt": "We never touched Vanta for 10 months before this, we never got SOC-2 (it was deprioritized). Not a single login in 10 months. Nevertheless, they said it was: too late to opt out, that it can't be canceled or postponed, and then kept emailing us endlessly and sending to collections to pay them another $10K platform fee for the next year (more than we had in the company bank account)."
+    },
+    {
+      "role": "voice-of-customer",
+      "category": "customer_pain",
+      "claim": "Practitioners warn that Vanta pushes startups into unnecessary engineering work that SOC 2 does not require, locking teams into maintaining those controls in subsequent Type II audits.",
+      "numeric_values": [],
+      "source_url": "https://news.ycombinator.com/item?id=48145524#48150981",
+      "source_title": "Ask HN: How to be SOC2 Type 2 compliant as a solo-entreprenuer? (comment 48150981)",
+      "source_type": "community",
+      "source_tier": 1,
+      "published_date": "2026-05-15",
+      "accessed_date": "2026-12-01",
+      "excerpt": "The problem is, Vanta will ask (suggest? come perilously close to demand?) you do a lot of engineering work that is absolutely not necessary for a SOC2 attestation. Worse still: whatever controls you attest in your SOC2, you're practically locked into."
+    },
+    {
+      "role": "voice-of-customer",
+      "category": "customer_pain",
+      "claim": "Experienced practitioners report that the hidden cost of Drata and Vanta is not their sticker price or audit fee, but the unnecessary engineering work they induce for inexperienced teams.",
+      "numeric_values": [],
+      "source_url": "https://news.ycombinator.com/item?id=48145524#48153448",
+      "source_title": "Ask HN: How to be SOC2 Type 2 compliant as a solo-entreprenuer? (comment 48153448)",
+      "source_type": "community",
+      "source_tier": 1,
+      "published_date": "2026-05-15",
+      "accessed_date": "2026-12-01",
+      "excerpt": "I think they're great if you know what you're doing, but dangerous if you don't: the expenses they incur are insidious, because they're not the sticker price of the software or the audit, but rather the unnecessary engineering they lead you to do."
+    },
+    {
+      "role": "voice-of-customer",
+      "category": "customer_pain",
+      "claim": "A practitioner reported that Vanta misses ISO 27001 requirements, ignores granular RBAC permission levels in integrations like GitHub, breaks automations on single-word policy edits, and lets policies drift out of sync with processes and evidence.",
+      "numeric_values": [],
+      "source_url": "https://news.ycombinator.com/item?id=47444319#47474244",
+      "source_title": "HN discussion: Delve – Fake Compliance as a Service (comment 47474244)",
+      "source_type": "community",
+      "source_tier": 1,
+      "published_date": "2026-03-22",
+      "accessed_date": "2026-12-01",
+      "excerpt": "Vanta misses a lot of things to cover iso27001, and clearly misunderstand this norm at times. The integrations are what makes it really useful, but elements are not correctly connected between them, or are too limited to be useful : for instance access review information tells you who is an \"admin\", but ignores the various permissions levels (e.g: on GitHub, you can be an admin of a repository) which exists on each platforms."
+    },
+    {
+      "role": "voice-of-customer",
+      "category": "customer_pain",
+      "claim": "Builders and practitioners note that Vanta and Drata supply generic placeholder templates and checklists rather than policies tailored to a startup's actual tech stack and operations.",
+      "numeric_values": [],
+      "source_url": "https://news.ycombinator.com/item?id=46307973#46310494",
+      "source_title": "Ask HN: Those making $500/month on side projects in 2025 (comment 46310494)",
+      "source_type": "community",
+      "source_tier": 1,
+      "published_date": "2025-12-18",
+      "accessed_date": "2026-12-01",
+      "excerpt": "Vanta/Drata give you templates and checklists. Humadroid starts by understanding your company - what you actually do, how you operate, your tech stack. From there, the AI generates policies that are yours, not generic docs with [COMPANY NAME] placeholders."
+    },
+    {
+      "role": "voice-of-customer",
+      "category": "customer_pain",
+      "claim": "Small startups pursuing ISO 27001 struggle with headcount-based separation-of-duties requirements (such as separate code author, code reviewer, and internal auditor across roughly 9 non-overlapping roles), forcing reliance on expensive third-party services.",
+      "numeric_values": [],
+      "source_url": "https://news.ycombinator.com/item?id=48145524#48146427",
+      "source_title": "Ask HN: How to be SOC2 Type 2 compliant as a solo-entreprenuer? (comment 48146427)",
+      "source_type": "community",
+      "source_tier": 1,
+      "published_date": "2026-05-15",
+      "accessed_date": "2026-12-01",
+      "excerpt": "I'm currently at a small startup trying to do ISO 27001. A big issue we run into is that there simply aren't enough people . For example, the processes are built around having one person who writes code, and another person who reviews the written code."
+    },
+    {
+      "role": "voice-of-customer",
+      "category": "customer_pain",
+      "claim": "A practitioner reported paying roughly $15,000 to a local audit firm for SOC 2 Type II while noting that ongoing compliance process overhead is the largest cost for small teams.",
+      "numeric_values": [
+        {
+          "label": "local_audit_firm_fee",
+          "value": 15000,
+          "unit": "USD"
+        }
+      ],
+      "source_url": "https://news.ycombinator.com/item?id=48145524#48189119",
+      "source_title": "Ask HN: How to be SOC2 Type 2 compliant as a solo-entreprenuer? (comment 48189119)",
+      "source_type": "community",
+      "source_tier": 1,
+      "published_date": "2026-05-19",
+      "accessed_date": "2026-12-01",
+      "excerpt": "We worked with a local firm and their fee was around $15k but there is ongoing verification. Also there is a process you have to follow moving forward that's probably the largest cost."
+    },
+    {
+      "role": "voice-of-customer",
+      "category": "customer_pain",
+      "claim": "Small teams frequently abandon SOC 2 after seeing stacked total costs of $15,000+ for the compliance platform, $20,000+ for consultants, and $15,000+ for auditors, while standalone $5,000-$6,000 auditors have largely been absorbed by bundled providers.",
+      "numeric_values": [
+        {
+          "label": "platform_cost_floor",
+          "value": 15000,
+          "unit": "USD"
+        },
+        {
+          "label": "consultant_cost_floor",
+          "value": 20000,
+          "unit": "USD"
+        },
+        {
+          "label": "auditor_cost_floor",
+          "value": 15000,
+          "unit": "USD"
+        }
+      ],
+      "source_url": "https://news.ycombinator.com/item?id=46307973#46310901",
+      "source_title": "Ask HN: Those making $500/month on side projects in 2025 (comment 46310901)",
+      "source_type": "community",
+      "source_tier": 1,
+      "published_date": "2025-12-18",
+      "accessed_date": "2026-12-01",
+      "excerpt": "I've watched too many small teams get excited about SOC 2, then ghost once they see the total cost - $15k+ for the platform, $20k+ for consultants, $15k+ for auditors."
+    },
+    {
+      "role": "voice-of-customer",
+      "category": "customer_pain",
+      "claim": "Practitioners report that standalone auditor expense is the primary bottleneck for small teams because budget $5,000-$6,000 auditors have largely been absorbed by security/audit service providers.",
+      "numeric_values": [
+        {
+          "label": "historical_budget_auditor_min",
+          "value": 5000,
+          "unit": "USD"
+        },
+        {
+          "label": "historical_budget_auditor_max",
+          "value": 6000,
+          "unit": "USD"
+        }
+      ],
+      "source_url": "https://news.ycombinator.com/item?id=48145524#48150894",
+      "source_title": "Ask HN: How to be SOC2 Type 2 compliant as a solo-entreprenuer? (comment 48150894)",
+      "source_type": "community",
+      "source_tier": 1,
+      "published_date": "2026-05-15",
+      "accessed_date": "2026-12-01",
+      "excerpt": "You can outsource as much as possible and minimize your surface area, those are the two approaches I have used, but the auditor expense is the biggest blocker. A few years back you could find auditors for $5-6k, but I think the security/audit service providers have eaten a lot of that market."
+    },
+    {
+      "role": "voice-of-customer",
+      "category": "procurement",
+      "claim": "Vanta and Drata retain a structural workflow moat because partner auditors work with their templates regularly and expect standardized artifacts rather than bespoke documentation.",
+      "numeric_values": [],
+      "source_url": "https://news.ycombinator.com/item?id=46307973#46310803",
+      "source_title": "Ask HN: Those making $500/month on side projects in 2025 (comment 46310803)",
+      "source_type": "community",
+      "source_tier": 1,
+      "published_date": "2025-12-18",
+      "accessed_date": "2026-12-01",
+      "excerpt": "Because Vanta/Drata have auditors they work with regularly, there's a bit of an incentive on both sides to use these templates because then it speeds up that part tremendously. I can't imagine the auditors being happy about really diving into hyper bespoke documents for every audit."
+    },
+    {
+      "role": "voice-of-customer",
+      "category": "procurement",
+      "claim": "Enterprise buyers still eliminate non-SOC 2 vendors from procurement shortlists regardless of security posture skepticism, reinforcing demand for mechanical compliance tools like Vanta.",
+      "numeric_values": [],
+      "source_url": "https://news.ycombinator.com/item?id=48145524#48153191",
+      "source_title": "Ask HN: How to be SOC2 Type 2 compliant as a solo-entreprenuer? (comment 48153191)",
+      "source_type": "community",
+      "source_tier": 1,
+      "published_date": "2026-05-15",
+      "accessed_date": "2026-12-01",
+      "excerpt": "Even though I agree SOC2 in practice is of dubious security value, I do think you can lose out on sales if you don't have it. I recently had to choose among a bevy of headless CRM options for a client, and they were adamant that whatever platform we used _had_ to be SOC2 compliant. This narrowed the field significantly and ultimately we went with Strapi solely because of this requirement."
+    },
+    {
+      "role": "voice-of-customer",
+      "category": "procurement",
+      "claim": "Counter-signal: A 6-employee startup CTO reported that Vanta was essential for passing SOC 2 and eliminating repetitive customer security assessment spreadsheets.",
+      "numeric_values": [
+        {
+          "label": "startup_headcount",
+          "value": 6,
+          "unit": "employees"
+        }
+      ],
+      "source_url": "https://news.ycombinator.com/item?id=48145524#48150833",
+      "source_title": "Ask HN: How to be SOC2 Type 2 compliant as a solo-entreprenuer? (comment 48150833)",
+      "source_type": "community",
+      "source_tier": 1,
+      "published_date": "2026-05-15",
+      "accessed_date": "2026-12-01",
+      "excerpt": "My company had 6 employees, I was the CTO and I can't imagine getting SOC2 certified without using Vanta - that was back in their early access/beta days. I had no choice - we had so many security assessments spreadsheets sent by potential customers, that getting SOC2 saved us time in the long run."
+    },
+    {
+      "role": "voice-of-customer",
+      "category": "procurement",
+      "claim": "Counter-signal: A practitioner who understood SOC 2 scope reported completing Vanta setup in roughly 3 weeks by connecting AWS and tagging Terraform resources.",
+      "numeric_values": [
+        {
+          "label": "vanta_setup_duration",
+          "value": 3,
+          "unit": "weeks"
+        }
+      ],
+      "source_url": "https://news.ycombinator.com/item?id=48145524#48152101",
+      "source_title": "Ask HN: How to be SOC2 Type 2 compliant as a solo-entreprenuer? (comment 48152101)",
+      "source_type": "community",
+      "source_tier": 1,
+      "published_date": "2026-05-15",
+      "accessed_date": "2026-12-01",
+      "excerpt": "In my experience it was as simple as connecting to AWS and tagging resources in Terraform. I got it all done in around 3 weeks. So maybe yes, if somebody doesn’t know about SOC2 then Vanta might be getting in the way but it in my case it literally solved all my problems in a month or so"
+    },
+    {
+      "role": "voice-of-customer",
+      "category": "procurement",
+      "claim": "Counter-signal: A startup practitioner selling to Fortune 100 customers reported getting an affordable deal and generous hand-holding from Thoropass (~5 hours/month in year 1) and noted Drata and Vanta remain widely trusted alongside challenger Oneleet.",
+      "numeric_values": [],
+      "source_url": "https://news.ycombinator.com/item?id=48145524#48155797",
+      "source_title": "Ask HN: How to be SOC2 Type 2 compliant as a solo-entreprenuer? (comment 48155797)",
+      "source_type": "community",
+      "source_tier": 1,
+      "published_date": "2026-05-16",
+      "accessed_date": "2026-12-01",
+      "excerpt": "I found Thoropass to be offer a deal that was affordable. You're not too small for them. Check them out."
+    },
+    {
+      "role": "voice-of-customer",
+      "category": "procurement",
+      "claim": "Counter-signal: A YC founder who used both Vanta and Oneleet recommended both platforms—citing Vanta's breadth of integrations from startup to enterprise and Oneleet's accessible founders—while noting Drata and Secureframe are in the same legitimate tier.",
+      "numeric_values": [],
+      "source_url": "https://news.ycombinator.com/item?id=47444319#47461576",
+      "source_title": "HN discussion: Delve – Fake Compliance as a Service (comment 47461576)",
+      "source_type": "community",
+      "source_tier": 1,
+      "published_date": "2026-03-20",
+      "accessed_date": "2026-12-01",
+      "excerpt": "I would recommend both Vanta and OneLeet as good quality tools to work with, having used both. The founders of OneLeet are very accessible, and Vanta has all the integrations you would need as both a small startup and an enterprise-grade player. Secureframe and Drata are other tools in a similar class that are also legitimate."
+    },
+    {
+      "role": "voice-of-customer",
+      "category": "procurement",
+      "claim": "A startup practitioner praised challenger Oneleet for candidly advising them not to purchase SOC 2 compliance before customers actually required it.",
+      "numeric_values": [],
+      "source_url": "https://news.ycombinator.com/item?id=47481729#47482141",
+      "source_title": "HN discussion: We indexed the Delve audit leak (comment 47482141)",
+      "source_type": "community",
+      "source_tier": 1,
+      "published_date": "2026-03-22",
+      "accessed_date": "2026-12-01",
+      "excerpt": "It's security theater. Friendly plug for Oneleet, who actually talked us out of getting it. We were considering getting certified, but it only really makes sense if your customers require you to have it."
+    },
+    {
+      "role": "voice-of-customer",
+      "category": "customer_pain",
+      "claim": "An analysis of 494 leaked Delve audit reports found 487 shared the same auditor license number, identical page numbering across Type II reports, and 220+ 'No exceptions noted' lines per report, severely damaging trust in AI-fast-track compliance challengers.",
+      "numeric_values": [
+        {
+          "label": "leaked_reports_with_same_auditor_license",
+          "value": 487,
+          "unit": "reports"
+        },
+        {
+          "label": "total_leaked_reports_checked",
+          "value": 494,
+          "unit": "reports"
+        }
+      ],
+      "source_url": "https://news.ycombinator.com/item?id=47481729#47481743",
+      "source_title": "We indexed the Delve audit leak: 533 reports, 455 companies, 99.8% identical (comment 47481743)",
+      "source_type": "community",
+      "source_tier": 1,
+      "published_date": "2026-03-22",
+      "accessed_date": "2026-12-01",
+      "excerpt": "- The same auditor license number (PAC-FIRM-LIC-47383) appears in 487 out of 494 reports - Every Type II report has identical page numbers: Section 4 at page 30, tests at page 59, Section 5 at page 82 - 220+ \"No exceptions noted\" per report, across every single client"
+    },
+    {
+      "role": "voice-of-customer",
+      "category": "procurement",
+      "claim": "Following the Delve leak, AI infrastructure startup LiteLLM publicly migrated its compliance stack from Delve to incumbent Vanta.",
+      "numeric_values": [],
+      "source_url": "https://news.ycombinator.com/item?id=47596739#47611415",
+      "source_title": "HN discussion: LiteLLM security incident and shift from Delve to Vanta (comment 47611415)",
+      "source_type": "community",
+      "source_tier": 1,
+      "published_date": "2026-04-02",
+      "accessed_date": "2026-12-01",
+      "excerpt": "> The incident also prompted LiteLLM to make changes to its compliance processes, including shifting from controversial startup Delve to Vanta for compliance certifications."
+    },
+    {
+      "role": "voice-of-customer",
+      "category": "customer_pain",
+      "claim": "Practitioners remain deeply skeptical of AI-automated auditing and AI penetration testing, arguing that neither CPA audit judgment nor manual pentesting can be replaced by SaaS automation.",
+      "numeric_values": [],
+      "source_url": "https://news.ycombinator.com/item?id=47444319#47467018",
+      "source_title": "HN discussion: Delve – Fake Compliance as a Service (comment 47467018)",
+      "source_type": "community",
+      "source_tier": 1,
+      "published_date": "2026-03-21",
+      "accessed_date": "2026-12-01",
+      "excerpt": "AI pentesting is just another SaaS. Delve tried to automate the CPA, you can’t automate the audit. Same goes for the penetration test."
+    },
+    {
+      "role": "voice-of-customer",
+      "category": "procurement",
+      "claim": "An ex-Deloitte CPA building AI-readable SOC 2 audit tooling noted that without hundreds of judgment calibration examples, LLMs grade compliance readiness too generously, and enterprise buyers still cannot distinguish rubber-stamped reports from rigorous audits.",
+      "numeric_values": [
+        {
+          "label": "calibration_examples_required",
+          "value": 498,
+          "unit": "examples"
+        }
+      ],
+      "source_url": "https://news.ycombinator.com/item?id=49171140#49171166",
+      "source_title": "Show HN: Ex-Deloitte auditor open-sourced the whole SOC 2 method for your AI (comment 49171166)",
+      "source_type": "community",
+      "source_tier": 1,
+      "published_date": "2026-08-04",
+      "accessed_date": "2026-12-01",
+      "excerpt": "The part that makes that work is 498 calibration examples: each one records a judgment call, the verdict an AI reached, the verdict that was correct, and why. Without those a model grades itself generously."
+    },
+    {
+      "role": "voice-of-customer",
+      "category": "customer_pain",
+      "claim": "Counter-signal against emerging open-source AI challengers: A Comp AI user/contributor reported that its ISO 27001:2022 framework was missing mandatory clauses 6.2 and 6.3 and inflated coverage via three catch-all controls.",
+      "numeric_values": [
+        {
+          "label": "iso27001_requirements_shown",
+          "value": 119,
+          "unit": "requirements"
+        }
+      ],
+      "source_url": "https://github.com/trycompai/comp/issues/3613",
+      "source_title": "GitHub Issue trycompai/comp#3613: ISO 27001:2022 framework – missing clauses 6.2/6.3 and incorrect control mappings",
+      "source_type": "community",
+      "source_tier": 1,
+      "published_date": "2026-11-10",
+      "accessed_date": "2026-12-01",
+      "excerpt": "The requirements list contains 26 clauses + 93 Annex A controls. These two mandatory ISO 27001:2022 clauses are missing:"
+    },
+    {
+      "role": "voice-of-customer",
+      "category": "customer_pain",
+      "claim": "Counter-signal against open-source challengers: Comp AI's automated GitHub 'Sanitized Inputs' check failed Go CLIs and composite GitHub Actions because it only inspected fixed package names in JS, Python, and PHP dependency files.",
+      "numeric_values": [],
+      "source_url": "https://github.com/trycompai/comp/issues/3556",
+      "source_title": "GitHub Issue trycompai/comp#3556: Sanitized Inputs check ignores Go and misclassifies non-app repositories",
+      "source_type": "community",
+      "source_tier": 1,
+      "published_date": "2026-08-16",
+      "accessed_date": "2026-12-01",
+      "excerpt": "This causes incorrect results for repositories in unsupported languages and for repositories that are not standalone applications:"
+    },
+    {
+      "role": "voice-of-customer",
+      "category": "customer_pain",
+      "claim": "Counter-signal against open-source MCP compliance tools: A self-hosted Probo user running MCP document updates with Claude hit 30-second API server write timeouts, causing 502 errors and duplicate-edit risks.",
+      "numeric_values": [
+        {
+          "label": "mcp_write_timeout",
+          "value": 30,
+          "unit": "seconds"
+        }
+      ],
+      "source_url": "https://github.com/getprobo/probo/issues/2287",
+      "source_title": "GitHub Issue getprobo/probo#2287: MCP updateDocument on large documents exceeds the API server's 30 s WriteTimeout",
+      "source_type": "community",
+      "source_tier": 1,
+      "published_date": "2026-11-10",
+      "accessed_date": "2026-12-01",
+      "excerpt": "On a self-hosted Probo (0.340.0), the MCP updateDocument tool regularly takes longer than 30 seconds on large documents."
+    },
+    {
+      "role": "voice-of-customer",
+      "category": "procurement",
+      "claim": "In the wake of the Delve scandal, developer commentary warns that enterprise buyers increasingly treat startup SOC 2 reports as 'guilty until proven innocent,' creating demand for read-only, cryptographically verifiable API evidence chains rather than human-curated screenshots.",
+      "numeric_values": [],
+      "source_url": "https://dev.to/cristian_iridon_286794874/the-delve-scandal-proved-soc-2-is-broken-heres-what-micro-saas-founders-should-do-instead-2d7",
+      "source_title": "The Delve Scandal Proved SOC 2 Is Broken — Here's What Micro-SaaS Founders Should Do Instead",
+      "source_type": "blog",
+      "source_tier": 2,
+      "published_date": "2026-05-28",
+      "accessed_date": "2026-12-01",
+      "excerpt": "Not because SOC 2 is suddenly harder. But because the Delve fallout means enterprise buyers are about to treat every SOC 2 report like a forged passport. Your real, legitimate report? It's now guilty until proven innocent."
+    }
+  ]
+}
