@@ -78,7 +78,7 @@ def _validate_numeric_values(raw_vals: Any, ctx: str) -> list[dict[str, Any]]:
             raise ValueError(f"{ctx}: numeric_values[{idx}].label must be non-empty string")
         if isinstance(item["value"], bool) or not isinstance(item["value"], (int, float)):
             raise ValueError(f"{ctx}: numeric_values[{idx}].value must be a number")
-        if not isinstance(item["unit"], str) or not isinstance(item["unit"], str) or not item["unit"].strip():
+        if not isinstance(item["unit"], str) or not item["unit"].strip():
             raise ValueError(f"{ctx}: numeric_values[{idx}].unit must be non-empty string")
         cleaned.append(
             {
