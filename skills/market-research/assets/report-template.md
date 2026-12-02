@@ -5,7 +5,7 @@ AUTHORING RULES FOR work/report_draft.md:
 2. Every prose sentence or table data row containing $, €, or % MUST carry [E#], [sizing.json], or [Assumption].
 3. Keep {{SOURCES_INDEX}} (and {{SIZING_TABLE}} if sizing.json exists) intact so verify_report.py compiles them.
 4. Target 1,500–3,000 words. Main body may ONLY cite claims with verification_status == "verified"
-   (or "disputed" strictly inside Section 6 or when paired on the same line with >=2 distinct [E#] IDs).
+   (or "disputed" strictly inside Section 6 or when paired on the same line with a "verified" [E#]).
 -->
 
 # Market Research Memo: <Topic Title>

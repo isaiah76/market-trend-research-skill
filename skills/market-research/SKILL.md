@@ -122,7 +122,7 @@ python3 "<skill_dir>/scripts/sizing_math.py" \
    - **Recency Attribution:** When citing any `historical` (>90-day) claim for structural background, tag it inline as `[Historical: YYYY-MM] [E#]`.
    - Include `{{SOURCES_INDEX}}` under `## 7. Sources Index` (and `{{SIZING_TABLE}}` under `## 5. Market Sizing & Economics` if `sizing.json` exists).
    - Every prose sentence or table data row containing **`$`, `€`, or `%`** must include `[E#]`, `[sizing.json]`, or `[Assumption]`.
-   - Only cite claims with `verification_status == "verified"` in the main body (`"disputed"` is allowed only inside Section 6 or on a line pairing ≥2 distinct `[E#]` IDs). Never cite `"rejected"`, `denylist_hit`, `laundered_source_hit`, or `excerpt_match == "not_found"` claims.
+   - Only cite claims with `verification_status == "verified"` in the main body (`"disputed"` is allowed only inside Section 6 or on a line that also cites a `"verified"` `[E#]`). Never cite `"rejected"`, `denylist_hit`, `laundered_source_hit`, or `excerpt_match == "not_found"` claims.
 3. **Compile & gate final `report.md`:**
 
 ```bash

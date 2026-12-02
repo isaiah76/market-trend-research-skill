@@ -216,9 +216,13 @@ def validate_and_compile(
             if status == "pending":
                 errors.append(f"Line {line_num}: Citation [{cid}] is still 'pending' verifier adjudication.")
                 continue
-            if status == "disputed" and not (in_gaps or len(distinct_line_ids) >= 2):
+            has_verified_partner = any(
+                other != cid and claims_by_id.get(other, {}).get("verification_status") == "verified"
+                for other in distinct_line_ids
+            )
+            if status == "disputed" and not (in_gaps or has_verified_partner):
                 errors.append(
-                    f"Line {line_num}: Disputed citation [{cid}] may only appear in Evidence Gaps or paired with >=2 distinct [E#] IDs."
+                    f"Line {line_num}: Disputed citation [{cid}] may only appear in Evidence Gaps or paired with a verified [E#] on the same line."
                 )
                 continue
             cited_ids.append(cid)
