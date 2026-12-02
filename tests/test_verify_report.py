@@ -232,6 +232,17 @@ class TestVerifyReport(unittest.TestCase):
         self.assertIn("## 2. Scope & Methodology [E01](https://www.datadoghq.com/pricing/)", compiled)
         self.assertIn("<!-- todo: drop [E99] and [E05] -->", compiled)
 
+    def test_heading_numbers_need_attribution(self) -> None:
+        evidence = self._sample_evidence()
+        bad = _make_valid_draft("### Churn hits 90% after year one\n")
+        ok, errors, _, _ = verify_report.validate_and_compile(bad, evidence)
+        self.assertFalse(ok)
+        self.assertTrue(any("Heading with $, €, or %" in e for e in errors), msg=str(errors))
+
+        good = _make_valid_draft("### Entry tier at $15.50/host [E01]\n")
+        ok2, errors2, _, _ = verify_report.validate_and_compile(good, evidence)
+        self.assertTrue(ok2, msg=f"Unexpected errors: {errors2}")
+
     def test_failure_modes_and_draft_hygiene(self) -> None:
         evidence = self._sample_evidence()
         cases = [

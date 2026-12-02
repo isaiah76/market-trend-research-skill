@@ -228,6 +228,11 @@ def validate_and_compile(
             cited_ids.append(cid)
 
         if heading_match:
+            if NUMERIC_MARKER_RE.search(stripped) and not ATTRIBUTION_RE.search(stripped):
+                snippet = stripped if len(stripped) <= 90 else stripped[:87] + "..."
+                errors.append(
+                    f"Line {line_num}: Heading with $, €, or % lacks [E#], [sizing.json], or [Assumption]: {snippet!r}"
+                )
             continue
 
         # Numeric honesty scoping
