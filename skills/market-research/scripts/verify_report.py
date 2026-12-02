@@ -7,7 +7,7 @@ Checks:
   - No hand-typed [E#](url) links in draft
   - All cited [E#] IDs exist in evidence.json and are allowed in context
   - Scoped sentence-level numeric honesty: any prose sentence or table data row
-    containing $, €, or % must include [E#], [sizing.json], or [Assumption]
+    containing $, €, £, or % must include [E#], [sizing.json], or [Assumption]
 
 On pass, deterministically injects canonical URLs, {{SIZING_TABLE}}, and {{SOURCES_INDEX}}.
 """
@@ -29,12 +29,17 @@ INTERNAL_WORK_PATH_RE = re.compile(
     r"\bwork/(?:verification-notes\.md|verdicts\.json|checked_claims\.json|report_draft\.md|claims_[a-z0-9_-]+\.json)\b",
     re.IGNORECASE,
 )
-NUMERIC_MARKER_RE = re.compile(r"[$€%]")
+NUMERIC_MARKER_RE = re.compile(r"[$€£%]")
 ATTRIBUTION_RE = re.compile(r"\[E\d+\]|\[sizing\.json\]|\[Assumption\]", re.IGNORECASE)
+HISTORICAL_TAG_RE = re.compile(r"\[Historical:\s*\d{4}-\d{2}\]", re.IGNORECASE)
 HEADING_RE = re.compile(r"^(#{1,6})\s+(.*)$")
 FENCE_RE = re.compile(r"^\s*(```|~~~)")
 TABLE_SEP_RE = re.compile(r"^\s*\|?(?:\s*:?-{3,}:?\s*\|)+\s*:?-{3,}:?\s*\|?\s*$")
-SENTENCE_SPLIT_RE = re.compile(r"(?<=[.!?])\s+(?=[A-Z0-9\"'\(\[\*\-\$€])")
+SENTENCE_SPLIT_RE = re.compile(r"(?<=[.!?])\s+(?=[A-Z0-9\"'\(\[\*\-\$€£])")
+ABBREV_END_RE = re.compile(
+    r"(?:^|[\s(\[\"'])(?:(?:[A-Za-z]\.){2,}|(?:vs|dr|mr|mrs|ms|prof|sr|jr|inc|ltd|corp|co|no|fig|est|approx|st|jan|feb|mar|apr|jun|jul|aug|sep|sept|oct|nov|dec)\.)\s*$",
+    re.IGNORECASE,
+)
 
 
 def _strip_html_comments_for_checks(lines: list[str]) -> list[tuple[int, str]]:
@@ -76,8 +81,14 @@ def _split_sentences(text: str) -> list[str]:
     stripped = text.strip()
     if not stripped:
         return []
-    parts = SENTENCE_SPLIT_RE.split(stripped)
-    return [p.strip() for p in parts if p.strip()]
+    parts = [p.strip() for p in SENTENCE_SPLIT_RE.split(stripped) if p.strip()]
+    merged: list[str] = []
+    for part in parts:
+        if merged and ABBREV_END_RE.search(merged[-1]):
+            merged[-1] = f"{merged[-1]} {part}"
+        else:
+            merged.append(part)
+    return merged
 
 
 def _format_sources_index(cited_ids: list[str], claims_by_id: dict[str, dict[str, Any]]) -> str:
@@ -120,13 +131,16 @@ def validate_and_compile(
 
     errors: list[str] = []
     cited_ids: list[str] = []
+    untagged_historical: set[str] = set()
     has_verdict_section = False
     has_gaps_section = False
     has_sources_placeholder = False
     has_sizing_placeholder = False
 
     in_fence = False
+    in_sources_index = False
     current_h2 = ""
+    prose_words = 0
 
     # Collect prose paragraph blocks for wrapped sentence checking
     paragraph_buffer: list[str] = []
@@ -143,12 +157,12 @@ def validate_and_compile(
             if NUMERIC_MARKER_RE.search(sentence) and not ATTRIBUTION_RE.search(sentence):
                 snippet = sentence if len(sentence) <= 90 else sentence[:87] + "..."
                 errors.append(
-                    f"Line {paragraph_start_line}: Sentence with $, €, or % lacks [E#], [sizing.json], or [Assumption]: {snippet!r}"
+                    f"Line {paragraph_start_line}: Sentence with $, €, £, or % lacks [E#], [sizing.json], or [Assumption]: {snippet!r}"
                 )
         paragraph_buffer = []
         paragraph_start_line = None
 
-    for line_num, line in clean_lines:
+    for idx, (line_num, line) in enumerate(clean_lines):
         if FENCE_RE.match(line):
             flush_paragraph()
             in_fence = not in_fence
@@ -160,6 +174,7 @@ def validate_and_compile(
 
         if "{{SOURCES_INDEX}}" in line:
             has_sources_placeholder = True
+            in_sources_index = True
         if "{{SIZING_TABLE}}" in line:
             has_sizing_placeholder = True
 
@@ -170,10 +185,14 @@ def validate_and_compile(
             heading_text = heading_match.group(2).strip()
             if level == 2:
                 current_h2 = heading_text
+                in_sources_index = bool(re.search(r"sources\s+index", heading_text, re.IGNORECASE))
             if _is_verdict_heading(heading_text):
                 has_verdict_section = True
             if _is_gaps_heading(heading_text):
                 has_gaps_section = True
+
+        if not in_sources_index and stripped and stripped not in {"{{SOURCES_INDEX}}", "{{SIZING_TABLE}}"} and not stripped.startswith("---"):
+            prose_words += len(stripped.split())
 
         # Check hand-typed [E#](url) links and draft hygiene leaks
         for match in HAND_TYPED_LINK_RE.finditer(line):
@@ -225,13 +244,15 @@ def validate_and_compile(
                     f"Line {line_num}: Disputed citation [{cid}] may only appear in Evidence Gaps or paired with a verified [E#] on the same line."
                 )
                 continue
+            if claim.get("freshness_status") == "historical" and not HISTORICAL_TAG_RE.search(line):
+                untagged_historical.add(cid)
             cited_ids.append(cid)
 
         if heading_match:
             if NUMERIC_MARKER_RE.search(stripped) and not ATTRIBUTION_RE.search(stripped):
                 snippet = stripped if len(stripped) <= 90 else stripped[:87] + "..."
                 errors.append(
-                    f"Line {line_num}: Heading with $, €, or % lacks [E#], [sizing.json], or [Assumption]: {snippet!r}"
+                    f"Line {line_num}: Heading with $, €, £, or % lacks [E#], [sizing.json], or [Assumption]: {snippet!r}"
                 )
             continue
 
@@ -249,14 +270,14 @@ def validate_and_compile(
         # Table rows
         if stripped.startswith("|"):
             flush_paragraph()
-            if TABLE_SEP_RE.match(stripped):
+            is_sep = bool(TABLE_SEP_RE.match(stripped))
+            is_header = idx + 1 < len(clean_lines) and bool(TABLE_SEP_RE.match(clean_lines[idx + 1][1].strip()))
+            if is_sep or is_header:
                 continue
-            # Skip table header row if next line is separator (checked safely via simple heuristic: headers rarely carry $, €, % anyway,
-            # and if a header carries %, require attribution or avoid % in headers).
             if NUMERIC_MARKER_RE.search(stripped) and not ATTRIBUTION_RE.search(stripped):
                 snippet = stripped if len(stripped) <= 90 else stripped[:87] + "..."
                 errors.append(
-                    f"Line {line_num}: Table row with $, €, or % lacks [E#], [sizing.json], or [Assumption]: {snippet!r}"
+                    f"Line {line_num}: Table row with $, €, £, or % lacks [E#], [sizing.json], or [Assumption]: {snippet!r}"
                 )
             continue
 
@@ -268,7 +289,7 @@ def validate_and_compile(
                 if NUMERIC_MARKER_RE.search(sentence) and not ATTRIBUTION_RE.search(sentence):
                     snippet = sentence if len(sentence) <= 90 else sentence[:87] + "..."
                     errors.append(
-                        f"Line {line_num}: Bullet/quote sentence with $, €, or % lacks [E#], [sizing.json], or [Assumption]: {snippet!r}"
+                        f"Line {line_num}: Bullet/quote sentence with $, €, £, or % lacks [E#], [sizing.json], or [Assumption]: {snippet!r}"
                     )
             continue
 
@@ -345,6 +366,8 @@ def validate_and_compile(
         "freshness_undated": sum(1 for cid in unique_cited if claims_by_id[cid].get("freshness_status") == "undated"),
         "recency_warning": bool(summary.get("recency_warning", False)),
         "network_check_mode": evidence.get("network_check_mode", "unchecked"),
+        "prose_words": prose_words,
+        "untagged_historical_ids": sorted(untagged_historical, key=lambda x: int(x[1:])),
     }
     return True, [], compiled_text, stats
 
@@ -402,6 +425,7 @@ def main(argv: list[str] | None = None) -> int:
     summary_lines = [
         "STATUS: PASS",
         f"Compiled report: {args.output}",
+        f"Prose words: {stats['prose_words']}",
         f"Unique citations: {stats['cited_count']} (verified={stats['cited_verified']}, disputed={stats['cited_disputed']})",
         f"Excerpt checks: matched={stats['excerpt_matched']}, unconfirmed={stats['excerpt_unconfirmed']} (network_mode={stats['network_check_mode']})",
         f"Recency (cited): current={stats['freshness_current']}, recent={stats['freshness_recent']}, historical={stats['freshness_historical']}, undated={stats['freshness_undated']}",
@@ -409,6 +433,15 @@ def main(argv: list[str] | None = None) -> int:
     if stats["recency_warning"]:
         summary_lines.append(
             "RECENCY WARNING: Fewer than 50% of dated ledger claims are <=90 days old or 0 claims are <=30 days old."
+        )
+    if stats["prose_words"] < 1500 or stats["prose_words"] > 3000:
+        summary_lines.append(
+            f"WORD COUNT WARNING: Prose length is {stats['prose_words']} words (target 1,500–3,000 excluding Sources Index)."
+        )
+    if stats["untagged_historical_ids"]:
+        summary_lines.append(
+            "HISTORICAL TAG WARNING: Cited historical (>90d) claims missing inline [Historical: YYYY-MM] tag: "
+            + ", ".join(stats["untagged_historical_ids"])
         )
     summary_lines.append(
         "Note: Automated gate confirms claim-to-source traceability, placeholder compilation, and numeric attribution; live human spot-checks establish ground truth."
