@@ -58,6 +58,7 @@ You are orchestrating a source-traceable, multi-perspective market research run.
    - **If your harness supports spawning subagents/tasks:** Launch the selected `<skill_dir>/roles/<role>.md` roles **in parallel**, passing `<run_dir>/brief.md`, `<skill_dir>/assets/evidence-schema.json`, `<skill_dir>/assets/source-denylist.json`, and mode (`deep` vs `quick`). Wait for all roles to write their outputs in `<run_dir>/work/`.
    - **Sequential fallback (no subagent spawning tool):** Execute each selected `<skill_dir>/roles/<role>.md` instruction set **one role at a time in order**, writing `work/<role>.md` and `work/claims_<role>.json` directly to disk after each pass and clearing raw page snippets before moving to the next role.
 3. **Hard compliance reminders:** Public web only. No paywall/CAPTCHA bypass, no auth-gated scraping (LinkedIn, G2, Crunchbase, Glassdoor), no PII harvesting.
+4. **Rate limits and blocks:** Fetch sequentially, never in tight parallel loops against one host. On `429` or `503`, wait at least the `Retry-After` time (or ~5 seconds if none) and retry **once**. If it still fails, or on a `403` bot block, do not route around it (no proxies, spoofed User-Agents, or mirror scrapers). Instead use an allowed alternate (the page's Wayback Machine snapshot, the site's official public API, or another primary source), or record the URL under **Unresolved Gaps** for manual checking. Known limits: SEC EDGAR allows at most 10 requests/second; the keyless Census API allows about 500 queries/day per IP.
 
 ---
 
