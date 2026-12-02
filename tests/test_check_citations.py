@@ -332,6 +332,29 @@ class TestCheckCitations(unittest.TestCase):
         got = {c["id"]: (c["http_status"], c["excerpt_match"]) for c in out["claims"]}
         self.assertEqual(got, {"E01": (200, "matched"), "E02": (200, "not_found"), "E03": (503, "unconfirmed")})
 
+    def test_binary_downloads_stay_unconfirmed(self) -> None:
+        def fake_urlopen(req, timeout):  # noqa: ANN001
+            xlsx = req.full_url.endswith(".xlsx")
+            body = (b"PK\x03\x04" + bytes(range(256)) * 40) if xlsx else (b"<p>Plain page text about pricing.</p>" * 30)
+            resp = mock.MagicMock()
+            resp.__enter__.return_value = resp
+            resp.status = 200
+            resp.headers.get_content_type.return_value = (
+                "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" if xlsx else "text/html"
+            )
+            resp.headers.get_content_charset.return_value = "utf-8"
+            resp.read.side_effect = lambda n: body[:n]
+            return resp
+
+        ledger = {"claims": [
+            _claim_template(id="E01", source_url="https://www2.census.gov/x/table.xlsx", excerpt="00,511210,02,7857"),
+            _claim_template(id="E02", source_url="https://vendor.example.com/pricing", excerpt="Missing quote"),
+        ]}
+        with mock.patch("check_citations.urllib.request.urlopen", side_effect=fake_urlopen):
+            out = check_citations.check_ledger(ledger, self.denylist, offline=False, as_of=date(2026, 12, 1))
+        got = {c["id"]: (c["http_status"], c["excerpt_match"]) for c in out["claims"]}
+        self.assertEqual(got, {"E01": (200, "unconfirmed"), "E02": (200, "not_found")})
+
     def test_rate_limit_retries_once_with_capped_retry_after(self) -> None:
         page = ("<p>Pro - Starting at \"$15 per host\", per month billed annually.</p>"
                 + "<p>Plans include dashboards, alerts and integrations.</p>" * 12).encode("utf-8")

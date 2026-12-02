@@ -56,6 +56,11 @@ HN_API_URL = "https://hn.algolia.com/api/v1/items/{}"
 HN_API_MAX_BYTES = 8 * 1024 * 1024
 # An archived page is only as fresh as its capture time, whatever its source_type says.
 WAYBACK_RE = re.compile(r"^https?://web\.archive\.org/web/(\d{4})(\d{2})(\d{2})\d*")
+# Spreadsheets, archives and PDFs can't be read as text with the stdlib, so their excerpts stay unconfirmed.
+BINARY_TYPE_PREFIXES = (
+    "application/vnd.", "application/zip", "application/pdf", "application/octet-stream",
+    "application/x-", "image/", "audio/", "video/", "font/",
+)
 DEFAULT_USER_AGENT = "Mozilla/5.0 (compatible; market-research-skill/0.1; +https://github.com/)"
 # SEC EDGAR and BLS return 403 unless the User-Agent declares a contact; the user opts in via this env var.
 CONTACT_ENV = "MARKET_RESEARCH_CONTACT"
@@ -278,6 +283,8 @@ def _fetch_url_text(
         try:
             with urllib.request.urlopen(req, timeout=timeout) as resp:
                 status = getattr(resp, "status", 200)
+                if str(resp.headers.get_content_type()).lower().startswith(BINARY_TYPE_PREFIXES):
+                    return int(status), None, False, False
                 raw_bytes = resp.read(max_bytes)
                 charset = resp.headers.get_content_charset() or "utf-8"
                 decoded = raw_bytes.decode(charset, errors="replace")
