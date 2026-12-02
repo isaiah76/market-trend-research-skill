@@ -174,7 +174,6 @@ def validate_and_compile(
                 has_verdict_section = True
             if _is_gaps_heading(heading_text):
                 has_gaps_section = True
-            continue
 
         # Check hand-typed [E#](url) links and draft hygiene leaks
         for match in HAND_TYPED_LINK_RE.finditer(line):
@@ -223,6 +222,9 @@ def validate_and_compile(
                 )
                 continue
             cited_ids.append(cid)
+
+        if heading_match:
+            continue
 
         # Numeric honesty scoping
         if not stripped:
@@ -291,6 +293,8 @@ def validate_and_compile(
     # Deterministic compilation outside fenced code blocks
     compiled_lines: list[str] = []
     in_fence = False
+    # Only gate-validated IDs get links; IDs in HTML comments stay plain text.
+    linkable_ids = set(cited_ids)
     for raw_line in raw_lines:
         if FENCE_RE.match(raw_line):
             in_fence = not in_fence
@@ -302,6 +306,8 @@ def validate_and_compile(
 
         def _replace_cite(match: re.Match[str]) -> str:
             cid = f"E{match.group(1)}"
+            if cid not in linkable_ids:
+                return match.group(0)
             url = claims_by_id[cid]["source_url"]
             return f"[{cid}]({url})"
 
