@@ -37,6 +37,18 @@ class _MockSiteHandler(BaseHTTPRequestHandler):
             self.send_header("Content-Type", "text/html; charset=utf-8")
             self.end_headers()
             self.wfile.write(body)
+        elif self.path in {"/long", "/huge", "/shell"}:
+            filler = {
+                "/long": "<p>Team plan includes SSO, audit logs and unlimited dashboards for every seat.</p>" * 10,
+                "/huge": "<p>filler pricing text</p>" * 25000,
+                "/shell": "<p>We use cookies to improve your experience. Accept all cookies.</p>",
+            }[self.path]
+            tail = "<p>Enterprise adds a dedicated support engineer.</p>"
+            body = f"<html><body>{filler}{tail}<script>app()</script></body></html>".encode("utf-8")
+            self.send_response(200)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.end_headers()
+            self.wfile.write(body)
         elif self.path == "/spa":
             body = b"<html><body><div id='root'></div><script>app()</script></body></html>"
             self.send_response(200)
@@ -201,7 +213,7 @@ class TestCheckCitations(unittest.TestCase):
                     ),
                     _claim_template(
                         id="E02",
-                        source_url=f"{base}/pricing",
+                        source_url=f"{base}/long",
                         excerpt="Completely fabricated quote that is not on the page.",
                     ),
                     _claim_template(
@@ -229,6 +241,36 @@ class TestCheckCitations(unittest.TestCase):
             self.assertEqual((c["E03"]["http_status"], c["E03"]["excerpt_match"]), (200, "unconfirmed"))
             self.assertEqual((c["E04"]["http_status"], c["E04"]["excerpt_match"]), (403, "unconfirmed"))
             self.assertEqual((c["E05"]["http_status"], c["E05"]["excerpt_match"]), (404, "not_found"))
+        finally:
+            server.shutdown()
+            server.server_close()
+
+    def test_excerpt_ellipsis_truncation_and_thin_pages(self) -> None:
+        server = HTTPServer(("127.0.0.1", 0), _MockSiteHandler)
+        port = server.server_address[1]
+        thread = threading.Thread(target=server.serve_forever, daemon=True)
+        thread.start()
+        try:
+            base = f"http://127.0.0.1:{port}"
+            cases = {
+                "E01": (f"{base}/long", "Team plan includes SSO ... a dedicated support engineer", "matched"),
+                "E02": (f"{base}/long", "Team plan includes SSO […] unlimited dashboards", "matched"),
+                "E03": (f"{base}/long", "Team plan includes SSO ... free forever", "not_found"),
+                "E04": (f"{base}/long", "dedicated support engineer ... Team plan includes SSO, audit logs and unlimited dashboards for every seat. Team plan", "not_found"),
+                "E05": (f"{base}/huge", "Enterprise adds a dedicated support engineer", "unconfirmed"),
+                "E06": (f"{base}/shell", "Enterprise adds SAML for $99", "unconfirmed"),
+                "E07": (f"{base}/shell", "Enterprise adds a dedicated support engineer", "matched"),
+                "E08": (f"{base}/pricing", "Not on this short page", "unconfirmed"),
+            }
+            ledger = {
+                "claims": [
+                    _claim_template(id=cid, source_url=url, excerpt=excerpt)
+                    for cid, (url, excerpt, _) in cases.items()
+                ]
+            }
+            out = check_citations.check_ledger(ledger, self.denylist, offline=False, as_of=date(2026, 12, 1))
+            got = {c["id"]: c["excerpt_match"] for c in out["claims"]}
+            self.assertEqual(got, {cid: exp for cid, (_, _, exp) in cases.items()})
         finally:
             server.shutdown()
             server.server_close()

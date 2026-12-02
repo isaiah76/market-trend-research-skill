@@ -48,7 +48,9 @@ BLOCK_TAGS = {
     "dt",
 }
 MAX_FETCH_BYTES = 512 * 1024
-MIN_READABLE_TEXT_CHARS = 40
+# shortcut: length heuristic for JS-rendered shells, upgrade if real pages under 500 chars get unconfirmed
+MIN_READABLE_TEXT_CHARS = 500
+ELLIPSIS_RE = re.compile(r"\s*[\[(]?\s*(?:\.\.\.|\u2026)\s*[\])]?\s*")
 NETWORK_BLOCKED_ERRNOS = {
     errno.ENETUNREACH,
     errno.EHOSTUNREACH,
@@ -133,6 +135,18 @@ def _is_blocked_domain(domain: str, blocked_domains: list[str]) -> bool:
     return False
 
 
+def _excerpt_in_page(excerpt: str, page_text: str) -> bool:
+    """True if every ellipsis-separated fragment of the normalized excerpt appears in order."""
+    fragments = [f for f in (p.strip() for p in ELLIPSIS_RE.split(_normalize_text(excerpt))) if f]
+    pos = 0
+    for frag in fragments:
+        found = page_text.find(frag, pos)
+        if found < 0:
+            return False
+        pos = found + len(frag)
+    return bool(fragments)
+
+
 def _matches_laundered_firm(text: str, firm_patterns: list[re.Pattern[str]]) -> bool:
     norm = _normalize_text(text)
     return any(pat.search(norm) for pat in firm_patterns)
@@ -175,8 +189,8 @@ def _is_network_blocked(exc: BaseException) -> bool:
     return any(hint in msg for hint in NETWORK_BLOCKED_HINTS)
 
 
-def _fetch_url_text(url: str, timeout: int) -> tuple[int | None, str | None, bool]:
-    """Fetch URL and return (http_status, normalized_visible_text_or_None, network_blocked)."""
+def _fetch_url_text(url: str, timeout: int) -> tuple[int | None, str | None, bool, bool]:
+    """Fetch URL and return (http_status, normalized_visible_text_or_None, network_blocked, truncated)."""
     req = urllib.request.Request(
         url,
         headers={
@@ -191,19 +205,15 @@ def _fetch_url_text(url: str, timeout: int) -> tuple[int | None, str | None, boo
             raw_bytes = resp.read(MAX_FETCH_BYTES)
             charset = resp.headers.get_content_charset() or "utf-8"
             decoded = raw_bytes.decode(charset, errors="replace")
-            return int(status), _extract_visible_text(decoded), False
+            return int(status), _extract_visible_text(decoded), False, len(raw_bytes) >= MAX_FETCH_BYTES
     except urllib.error.HTTPError as err:
         code = int(err.code)
         err.close()
-        return code, None, False
+        return code, None, False, False
     except urllib.error.URLError as err:
-        if _is_network_blocked(err):
-            return None, None, True
-        return None, None, False
+        return None, None, _is_network_blocked(err), False
     except (OSError, TimeoutError, http.client.HTTPException) as err:
-        if _is_network_blocked(err):
-            return None, None, True
-        return None, None, False
+        return None, None, _is_network_blocked(err), False
 
 
 def compute_summary(claims: list[dict[str, Any]], recency_floor_ratio: float = 0.5) -> dict[str, Any]:
@@ -261,7 +271,7 @@ def check_ledger(
     date_fields = denylist.get("freshness_date_fields", {})
 
     network_mode = "offline" if offline else "online"
-    url_cache: dict[str, tuple[int | None, str | None]] = {}
+    url_cache: dict[str, tuple[int | None, str | None, bool]] = {}
 
     for claim in claims:
         domain = str(claim.get("source_domain", ""))
@@ -297,29 +307,28 @@ def check_ledger(
 
         url = str(claim.get("source_url", ""))
         if url not in url_cache:
-            http_status, page_text, net_blocked = _fetch_url_text(url, timeout=timeout)
+            http_status, page_text, net_blocked, truncated = _fetch_url_text(url, timeout=timeout)
             if net_blocked:
                 network_mode = "offline_fallback"
                 claim["http_status"] = None
                 claim["excerpt_match"] = "unconfirmed"
                 continue
-            url_cache[url] = (http_status, page_text)
+            url_cache[url] = (http_status, page_text, truncated)
 
-        http_status, page_text = url_cache[url]
+        http_status, page_text, truncated = url_cache[url]
         claim["http_status"] = http_status
 
         if http_status in {404, 410}:
             claim["excerpt_match"] = "not_found"
         elif http_status is None or http_status < 200 or http_status >= 300 or page_text is None:
             claim["excerpt_match"] = "unconfirmed"
-        elif len(page_text) < MIN_READABLE_TEXT_CHARS:
+        elif _excerpt_in_page(str(claim.get("excerpt", "")), page_text):
+            claim["excerpt_match"] = "matched"
+        elif truncated or len(page_text) < MIN_READABLE_TEXT_CHARS:
+            # Too little or cut-off page text to prove absence (JS shells, >MAX_FETCH_BYTES pages).
             claim["excerpt_match"] = "unconfirmed"
         else:
-            norm_excerpt = _normalize_text(str(claim.get("excerpt", "")))
-            if norm_excerpt and norm_excerpt in page_text:
-                claim["excerpt_match"] = "matched"
-            else:
-                claim["excerpt_match"] = "not_found"
+            claim["excerpt_match"] = "not_found"
 
     updated = dict(ledger)
     updated["network_check_mode"] = network_mode
