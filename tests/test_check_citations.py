@@ -112,7 +112,7 @@ class TestCheckCitations(unittest.TestCase):
                     id="E01",
                     category="pricing",
                     source_type="official",
-                    published_date="2024-01-01",
+                    published_date=None,  # undated evergreen pricing page
                     accessed_date="2026-11-25",  # 6 days -> current
                 ),
                 _claim_template(
@@ -388,6 +388,26 @@ class TestCheckCitations(unittest.TestCase):
         self.assertEqual(got, {"E01": (200, "matched"), "E02": (429, "unconfirmed"), "E03": (403, "unconfirmed")})
         self.assertEqual([c.args[0] for c in sleep.call_args_list], [3.0, 10.0])
         self.assertEqual(calls, {"https://a.example/flaky": 2, "https://a.example/limited": 2, "https://a.example/forbidden": 1})
+
+    def test_dated_official_announcements_age_from_published_date(self) -> None:
+        ledger = {"claims": [
+            _claim_template(id="E01", category="feature", source_type="official",
+                            published_date="2026-08-04", accessed_date="2026-12-01"),
+            _claim_template(id="E02", category="pricing", source_type="official",
+                            published_date="2026-11-20", accessed_date="2026-12-01"),
+            _claim_template(id="E03", category="feature", source_type="official",
+                            published_date=None, accessed_date="2026-12-01"),
+            _claim_template(id="E04", category="pricing", source_type="official",
+                            published_date="not-a-date", accessed_date="2026-12-01"),
+        ]}
+        out = check_citations.check_ledger(ledger, self.denylist, offline=True, as_of=date(2026, 12, 1))
+        got = {c["id"]: (c["freshness_basis"], c["freshness_status"]) for c in out["claims"]}
+        self.assertEqual(got, {
+            "E01": ("published_date", "historical"),
+            "E02": ("published_date", "current"),
+            "E03": ("accessed_date", "current"),
+            "E04": ("accessed_date", "current"),
+        })
 
     def test_wayback_snapshots_dated_by_capture_time(self) -> None:
         snap = "https://web.archive.org/web/{}/https://vendor.example.com/pricing"

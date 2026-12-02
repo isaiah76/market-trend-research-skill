@@ -36,7 +36,7 @@ Research direct competitors, emerging challengers, packaging tiers, list pricing
 3. **Verbatim excerpts & split dates:**
    - For every claim, fetch the target page and copy a **verbatim 1–3 sentence `excerpt`** directly from the page text (never paraphrase inside `excerpt`).
    - Record `accessed_date` as today's ISO date (`YYYY-MM-DD`).
-   - Record `published_date` as `YYYY-MM-DD` when a date is shown (changelogs, blog announcements, third-party posts), or `null` for undated evergreen pricing/docs pages.
+   - Record `published_date` as `YYYY-MM-DD` when a date is shown (changelogs, blog announcements, third-party posts), or `null` for undated evergreen pricing/docs pages. A dated official announcement ages from its `published_date` (a launch post from four months ago is `historical`), so never put a page's creation or copyright date on a live pricing page: leave it `null` so its freshness follows `accessed_date`.
 4. **Compliance & safety:**
    - Public web pages only. Strictly **no** paywall bypass, CAPTCHA solving, authenticated scraping (LinkedIn, G2, Crunchbase, Glassdoor), or PII harvesting.
    - Never dump raw HTML or full web pages into `work/` files.

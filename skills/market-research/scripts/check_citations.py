@@ -200,6 +200,16 @@ def _matches_laundered_firm(text: str, firm_patterns: list[re.Pattern[str]]) -> 
     return any(pat.search(norm) for pat in firm_patterns)
 
 
+def _is_iso_date(value: Any) -> bool:
+    if not isinstance(value, str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", value.strip()):
+        return False
+    try:
+        date.fromisoformat(value.strip())
+    except ValueError:
+        return False
+    return True
+
+
 def _evaluate_freshness(
     claim: dict[str, Any],
     as_of: date,
@@ -219,6 +229,9 @@ def _evaluate_freshness(
     source_type = str(claim.get("source_type", ""))
     mapping = date_fields.get(category, {"official": "published_date", "other": "published_date"})
     basis_field = mapping["official"] if source_type == "official" else mapping["other"]
+    # accessed_date suits undated evergreen pages (live pricing, docs); a dated announcement ages from its date.
+    if basis_field == "accessed_date" and _is_iso_date(claim.get("published_date")):
+        basis_field = "published_date"
     raw_date = claim.get(basis_field)
     if not isinstance(raw_date, str) or not raw_date.strip():
         return basis_field, "undated"
