@@ -61,6 +61,9 @@ BINARY_TYPE_PREFIXES = (
     "application/vnd.", "application/zip", "application/pdf", "application/octet-stream",
     "application/x-", "image/", "audio/", "video/", "font/",
 )
+# Data files (e.g. the 7MB Census SUSB .txt) need no HTML parsing, so they get a larger cap than pages.
+PLAIN_TEXT_TYPES = {"text/plain", "text/csv", "text/tab-separated-values"}
+TEXT_FILE_MAX_BYTES = 32 * 1024 * 1024
 DEFAULT_USER_AGENT = "Mozilla/5.0 (compatible; market-research-skill/0.1; +https://github.com/)"
 # SEC EDGAR and BLS return 403 unless the User-Agent declares a contact; the user opts in via this env var.
 CONTACT_ENV = "MARKET_RESEARCH_CONTACT"
@@ -296,12 +299,16 @@ def _fetch_url_text(
         try:
             with urllib.request.urlopen(req, timeout=timeout) as resp:
                 status = getattr(resp, "status", 200)
-                if str(resp.headers.get_content_type()).lower().startswith(BINARY_TYPE_PREFIXES):
+                content_type = str(resp.headers.get_content_type()).lower()
+                if content_type.startswith(BINARY_TYPE_PREFIXES):
                     return int(status), None, False, False
-                raw_bytes = resp.read(max_bytes)
+                plain = content_type in PLAIN_TEXT_TYPES
+                limit = max(max_bytes, TEXT_FILE_MAX_BYTES) if plain else max_bytes
+                raw_bytes = resp.read(limit)
                 charset = resp.headers.get_content_charset() or "utf-8"
                 decoded = raw_bytes.decode(charset, errors="replace")
-                return int(status), extract(decoded), False, len(raw_bytes) >= max_bytes
+                text = _normalize_text(decoded) if plain else extract(decoded)
+                return int(status), text, False, len(raw_bytes) >= limit
         except urllib.error.HTTPError as err:
             code = int(err.code)
             wait = _retry_after_secs(err)

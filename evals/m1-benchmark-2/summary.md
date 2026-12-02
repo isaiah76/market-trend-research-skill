@@ -48,7 +48,7 @@ The Benchmark #1 rows are counts from their committed `evidence.json` files. Nei
 | The sizing prompt told agents to cite the Census table page for rows copied from a download | 4 Census claims came back `not_found` and had to be re-cited in the retry | `fix: treat binary downloads as unconfirmed` and `docs: cite Census data files directly in sizing prompt` |
 | `sizing_math.py` allowed one `source_ref` per input | The population (US + EU counts) cites only E72, not E84 to E87 | `feat: allow multiple source refs per sizing input`; re-running with `["E72", "E84", "E85", "E86", "E87"]` gives identical numbers and records all five |
 | Dated official announcements were dated by `accessed_date` | E26, E82 and E83 (vendor launches from July and August 2026) show as `current`; the fixed script marks them `historical`, and the report cites them without a `[Historical]` tag | `fix: date official announcements by published date` |
-| Very large text files are cut off at 512KB | The 7MB Census file stays `unconfirmed`; the verifier checked it by hand | Not fixed |
+| Very large text files are cut off at 512KB | The 7MB Census file stays `unconfirmed`; the verifier checked it by hand | `fix: read plain-text data files past the page cap`; a live re-check now matches all four Census rows (E84 to E87) |
 | Rule gap: the agent reached EDGAR through the harness fetch tool after a direct `403` | No User-Agent was spoofed and nothing was cited | Not fixed |
 
 ## 5. Cost

@@ -332,6 +332,32 @@ class TestCheckCitations(unittest.TestCase):
         got = {c["id"]: (c["http_status"], c["excerpt_match"]) for c in out["claims"]}
         self.assertEqual(got, {"E01": (200, "matched"), "E02": (200, "not_found"), "E03": (503, "unconfirmed")})
 
+    def test_large_plain_text_files_read_past_page_cap(self) -> None:
+        row = "00,511210,02,7857,7878,11086,G,1716428,G,5300931,G,United States,Software Publishers,02: <5"
+        filler = ("00,999999,01,1,1,1,G,1,G,1,G,United States,Filler Industry,01: Total\n" * 20000).encode("utf-8")
+
+        def fake_urlopen(req, timeout):  # noqa: ANN001
+            is_txt = req.full_url.endswith(".txt")
+            body = filler + (row.encode("utf-8") if is_txt else f"<p>{row}</p>".encode("utf-8"))
+            resp = mock.MagicMock()
+            resp.__enter__.return_value = resp
+            resp.status = 200
+            resp.headers.get_content_type.return_value = "text/plain" if is_txt else "text/html"
+            resp.headers.get_content_charset.return_value = "utf-8"
+            resp.read.side_effect = lambda n: body[:n]
+            return resp
+
+        self.assertGreater(len(filler), check_citations.MAX_FETCH_BYTES)
+        ledger = {"claims": [
+            _claim_template(id="E01", source_url="https://www2.census.gov/x/susb.txt", excerpt=row),
+            _claim_template(id="E02", source_url="https://www2.census.gov/x/susb.txt", excerpt="00,511210,02,99999"),
+            _claim_template(id="E03", source_url="https://www.census.gov/x/table.html", excerpt=row),
+        ]}
+        with mock.patch("check_citations.urllib.request.urlopen", side_effect=fake_urlopen):
+            out = check_citations.check_ledger(ledger, self.denylist, offline=False, as_of=date(2026, 12, 1))
+        got = {c["id"]: c["excerpt_match"] for c in out["claims"]}
+        self.assertEqual(got, {"E01": "matched", "E02": "not_found", "E03": "unconfirmed"})
+
     def test_binary_downloads_stay_unconfirmed(self) -> None:
         def fake_urlopen(req, timeout):  # noqa: ANN001
             xlsx = req.full_url.endswith(".xlsx")
