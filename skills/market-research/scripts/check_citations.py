@@ -17,6 +17,7 @@ import html
 from html.parser import HTMLParser
 import http.client
 import json
+import os
 from pathlib import Path
 import re
 import socket
@@ -53,6 +54,9 @@ MAX_FETCH_BYTES = 512 * 1024
 HN_ITEM_RE = re.compile(r"^https?://news\.ycombinator\.com/item\?(?:[^#]*&)?id=(\d+)")
 HN_API_URL = "https://hn.algolia.com/api/v1/items/{}"
 HN_API_MAX_BYTES = 8 * 1024 * 1024
+DEFAULT_USER_AGENT = "Mozilla/5.0 (compatible; market-research-skill/0.1; +https://github.com/)"
+# SEC EDGAR and BLS return 403 unless the User-Agent declares a contact; the user opts in via this env var.
+CONTACT_ENV = "MARKET_RESEARCH_CONTACT"
 # 429/503 get one retry after Retry-After (capped so a long cooldown can't stall the run).
 RATE_LIMIT_CODES = {429, 503}
 RETRY_AFTER_DEFAULT_SECS = 2
@@ -226,6 +230,11 @@ def _is_network_blocked(exc: BaseException) -> bool:
     return any(hint in msg for hint in NETWORK_BLOCKED_HINTS)
 
 
+def _user_agent() -> str:
+    contact = re.sub(r"[\x00-\x1f\x7f]", "", os.environ.get(CONTACT_ENV, "")).strip()
+    return f"market-research-skill/0.1 ({contact})" if contact else DEFAULT_USER_AGENT
+
+
 def _retry_after_secs(err: urllib.error.HTTPError) -> float:
     raw = (err.headers or {}).get("Retry-After", "")
     try:
@@ -246,7 +255,7 @@ def _fetch_url_text(
     req = urllib.request.Request(
         url,
         headers={
-            "User-Agent": "Mozilla/5.0 (compatible; market-research-skill/0.1; +https://github.com/)",
+            "User-Agent": _user_agent(),
             "Accept": "text/html,application/xhtml+xml,text/plain;q=0.9,*/*;q=0.8",
         },
         method="GET",

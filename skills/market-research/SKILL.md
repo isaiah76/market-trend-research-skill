@@ -82,6 +82,7 @@ python3 "<skill_dir>/scripts/check_citations.py" \
   --output "<run_dir>/work/checked_claims.json"
 ```
 *(If outbound shell networking is blocked by the harness sandbox, `check_citations.py` falls back automatically to `--offline` mode and logs `network_check_mode: "offline_fallback"`.)*
+*(SEC EDGAR and BLS pages return `403` unless the user has set `MARKET_RESEARCH_CONTACT` (a name and email for the User-Agent); those claims then stay `unconfirmed`. Never set this variable yourself or invent a contact.)*
 
 ---
 

@@ -366,6 +366,27 @@ class TestCheckCitations(unittest.TestCase):
         self.assertEqual([c.args[0] for c in sleep.call_args_list], [3.0, 10.0])
         self.assertEqual(calls, {"https://a.example/flaky": 2, "https://a.example/limited": 2, "https://a.example/forbidden": 1})
 
+    def test_user_agent_declares_contact_only_when_env_set(self) -> None:
+        with mock.patch.dict("os.environ", {}, clear=True):
+            self.assertEqual(check_citations._user_agent(), check_citations.DEFAULT_USER_AGENT)
+        with mock.patch.dict("os.environ", {"MARKET_RESEARCH_CONTACT": "  "}):
+            self.assertEqual(check_citations._user_agent(), check_citations.DEFAULT_USER_AGENT)
+        with mock.patch.dict("os.environ", {"MARKET_RESEARCH_CONTACT": "Acme research@acme.test\r\nX-Evil: 1"}):
+            ua = check_citations._user_agent()
+        self.assertEqual(ua, "market-research-skill/0.1 (Acme research@acme.testX-Evil: 1)")
+        self.assertNotIn("\n", ua)
+
+        seen: list[str] = []
+
+        def fake_urlopen(req, timeout):  # noqa: ANN001
+            seen.append(req.get_header("User-agent"))
+            raise urllib.error.HTTPError(req.full_url, 404, "Not Found", {}, io.BytesIO(b""))
+
+        with mock.patch.dict("os.environ", {"MARKET_RESEARCH_CONTACT": "research@acme.test"}), \
+                mock.patch("check_citations.urllib.request.urlopen", side_effect=fake_urlopen):
+            check_citations._fetch_url_text("https://www.sec.gov/x", 5)
+        self.assertEqual(seen, ["market-research-skill/0.1 (research@acme.test)"])
+
     def test_sandbox_network_blocked_triggers_offline_fallback(self) -> None:
         ledger = {
             "run_id": "sandbox-test",
