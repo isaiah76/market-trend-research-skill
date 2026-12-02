@@ -237,11 +237,77 @@ class TestVerifyReport(unittest.TestCase):
         bad = _make_valid_draft("### Churn hits 90% after year one\n")
         ok, errors, _, _ = verify_report.validate_and_compile(bad, evidence)
         self.assertFalse(ok)
-        self.assertTrue(any("Heading with $, €, or %" in e for e in errors), msg=str(errors))
+        self.assertTrue(any("Heading with $, €, £, or %" in e for e in errors), msg=str(errors))
 
         good = _make_valid_draft("### Entry tier at $15.50/host [E01]\n")
         ok2, errors2, _, _ = verify_report.validate_and_compile(good, evidence)
         self.assertTrue(ok2, msg=f"Unexpected errors: {errors2}")
+
+    def test_abbreviations_gbp_table_headers_word_count_and_historical_warning(self) -> None:
+        evidence = self._sample_evidence()
+        evidence["claims"].append(
+            {
+                "id": "E08",
+                "source_url": "https://example.com/old-report",
+                "source_title": "Old Report",
+                "source_type": "official",
+                "source_tier": 1,
+                "published_date": "2026-01-15",
+                "accessed_date": "2026-12-01",
+                "freshness_status": "historical",
+                "excerpt_match": "matched",
+                "denylist_hit": False,
+                "laundered_source_hit": False,
+                "verification_status": "verified",
+            }
+        )
+
+        # Abbreviations should not split mid-sentence, and table headers with % should pass
+        good_body = (
+            "Pricing starts at $50 (e.g. $50/seat) [E01]. "
+            "U.S. Software spend reached $1.2B [E01]. "
+            "UK tier costs £49/month [E01].\n\n"
+            "| Vendor | YoY Growth % |\n|---|---|\n| Acme | 15% [E01] |\n\n"
+            "Legacy baseline [E08].\n"
+        )
+        ok, errors, _, stats = verify_report.validate_and_compile(_make_valid_draft(good_body), evidence)
+        self.assertTrue(ok, msg=f"Unexpected errors: {errors}")
+        self.assertEqual(stats["untagged_historical_ids"], ["E08"])
+        self.assertLess(stats["prose_words"], 1500)
+
+        # Tagged historical citation clears untagged warning
+        tagged_body = "Legacy baseline [Historical: 2026-01] [E08].\n"
+        ok2, errors2, _, stats2 = verify_report.validate_and_compile(_make_valid_draft(tagged_body), evidence)
+        self.assertTrue(ok2, msg=f"Unexpected errors: {errors2}")
+        self.assertEqual(stats2["untagged_historical_ids"], [])
+
+        # Uncited £ must still fail, and second uncited sentence after abbreviation still fails
+        for bad_line in (
+            "UK tier costs £49/month without citation.\n",
+            "U.S. Software spend grew [E01]. Churn hit 18% without citation.\n",
+        ):
+            ok_bad, errs_bad, _, _ = verify_report.validate_and_compile(_make_valid_draft(bad_line), evidence)
+            self.assertFalse(ok_bad)
+            self.assertTrue(any("$, €, £, or %" in e for e in errs_bad), msg=str(errs_bad))
+
+        # Check verify_report.log includes Prose words, WORD COUNT WARNING, and HISTORICAL TAG WARNING
+        with tempfile.TemporaryDirectory() as tmp:
+            tdir = Path(tmp)
+            draft_p = tdir / "draft.md"
+            ev_p = tdir / "evidence.json"
+            out_p = tdir / "report.md"
+            log_p = tdir / "verify_report.log"
+            draft_p.write_text(_make_valid_draft(good_body), encoding="utf-8")
+            ev_p.write_text(json.dumps(evidence), encoding="utf-8")
+            rc = verify_report.main(
+                ["--draft", str(draft_p), "--evidence", str(ev_p), "--output", str(out_p), "--log", str(log_p)]
+            )
+            self.assertEqual(rc, 0)
+            log_text = log_p.read_text(encoding="utf-8")
+            self.assertIn("Prose words:", log_text)
+            self.assertIn("WORD COUNT WARNING:", log_text)
+            self.assertIn("HISTORICAL TAG WARNING:", log_text)
+            self.assertIn("E08", log_text)
 
     def test_failure_modes_and_draft_hygiene(self) -> None:
         evidence = self._sample_evidence()
@@ -279,7 +345,7 @@ class TestVerifyReport(unittest.TestCase):
             (
                 "Uncited table row",
                 _make_valid_draft("| Vendor | Price |\n|---|---|\n| Acme | €29/mo |\n"),
-                "Table row with $, €, or % lacks",
+                "Table row with $, €, £, or % lacks",
             ),
             (
                 "Missing {{SOURCES_INDEX}}",

@@ -55,7 +55,8 @@ You are orchestrating a source-traceable, multi-perspective market research run.
 
 1. **Detect optional MCP upgrades:** If the harness already exposes Exa/Tavily/Brave Search, Firecrawl/Jina Reader, or official Reddit/HN/GitHub MCP tools, instruct Wave 1 roles to prefer them where helpful. Never fail or ask for API keys if none exist—built-in web search/fetch is the default.
 2. **Execute selected roles:**
-   - **If your harness supports spawning subagents/tasks:** Launch the selected `<skill_dir>/roles/<role>.md` roles **in parallel**, passing `<run_dir>/brief.md`, `<skill_dir>/assets/evidence-schema.json`, `<skill_dir>/assets/source-denylist.json`, and mode (`deep` vs `quick`). Wait for all roles to write their outputs in `<run_dir>/work/`.
+   - **If your harness supports spawning subagents/tasks:** Launch the selected `<skill_dir>/roles/<role>.md` roles **in parallel**, passing `<run_dir>/brief.md` and mode (`deep` vs `quick`). Wait for all roles to write their outputs in `<run_dir>/work/`.
+   - **Model tiering (optional):** If the host harness supports per-subagent model selection, Wave 1 extraction roles may run on a faster/cheaper mid-tier model while keeping the primary model for Wave 2 (`verifier`) and Wave 3 synthesis.
    - **Sequential fallback (no subagent spawning tool):** Execute each selected `<skill_dir>/roles/<role>.md` instruction set **one role at a time in order**, writing `work/<role>.md` and `work/claims_<role>.json` directly to disk after each pass and clearing raw page snippets before moving to the next role.
 3. **Hard compliance reminders:** Public web only. No paywall/CAPTCHA bypass, no auth-gated scraping (LinkedIn, G2, Crunchbase, Glassdoor), no PII harvesting.
 4. **Rate limits and blocks:** Fetch sequentially, never in tight parallel loops against one host. On `429` or `503`, wait at least the `Retry-After` time (or ~5 seconds if none) and retry **once**. If it still fails, or on a `403` bot block, do not route around it (no proxies, spoofed User-Agents, custom headers, or mirror scrapers). One exception: if a shell request (e.g., `curl` or a script) is blocked, you may fetch the same URL **once** with the harness's own built-in web fetch tool. That is the skill's default tool and identifies itself honestly, so it is not routing around the block. If the built-in tool is also blocked, stop retrying that URL. Instead use an allowed alternate (the page's Wayback Machine snapshot, the site's official public API, or another primary source), or record the URL under **Unresolved Gaps** for manual checking. Known limits: SEC EDGAR allows at most 10 requests/second. The Census Data API (`api.census.gov`) now requires an API key, so do not use it; use `census.gov` table and release pages instead.
@@ -80,28 +81,31 @@ If `<skill_dir>/scripts/check_citations.py` exists, run it immediately after:
 python3 "<skill_dir>/scripts/check_citations.py" \
   --input "<run_dir>/work/checked_claims.json" \
   --denylist "<skill_dir>/assets/source-denylist.json" \
-  --output "<run_dir>/work/checked_claims.json"
+  --output "<run_dir>/work/checked_claims.json" \
+  --verifier-view "<run_dir>/work/verifier_view.md"
 ```
 *(If outbound shell networking is blocked by the harness sandbox, `check_citations.py` falls back automatically to `--offline` mode and logs `network_check_mode: "offline_fallback"`.)*
-*(SEC EDGAR and BLS pages return `403` unless the user has set `MARKET_RESEARCH_CONTACT` (a name and email for the User-Agent); those claims then stay `unconfirmed`. Never set this variable yourself or invent a contact.)*
+*(SEC EDGAR and BLS pages return `403` unless the user has set `MARKET_RESEARCH_CONTACT` in the shell environment or a `.env` file (a name and email for the User-Agent); those claims then stay `unconfirmed`. Never set this variable, write `.env`, or invent a contact yourself.)*
 
 ---
 
 ## 5. Wave 2 — Adversarial Verifier & Canonical Ledger Merge
 
 1. **Run `<skill_dir>/roles/verifier.md`** (as an isolated subagent if supported, or as an explicit adversarial pass reading only files on disk in sequential fallback):
-   - Reads `<run_dir>/brief.md`, `<run_dir>/work/checked_claims.json`, `<run_dir>/work/*.md`, and `<skill_dir>/assets/source-denylist.json`.
-   - Runs **≥ 3 fresh counter-evidence web searches** and traces press-quoted stats back to their origin.
-   - Writes **only** `<run_dir>/work/verdicts.json` and `<run_dir>/work/verification-notes.md`. (Verifier MUST NOT write `evidence.json`.)
+   - Reads `<run_dir>/brief.md`, `<run_dir>/work/verifier_view.md`, and Wave 1 gap notes (`<run_dir>/work/*.md`). (Does not need raw `work/checked_claims.json`, `evidence-schema.json`, or `source-denylist.json`.)
+   - Runs **≥ 3 fresh counter-evidence web searches** and traces press-quoted stats back to their origin—without re-fetching URLs already marked `excerpt_match: matched`.
+   - Writes **only** `<run_dir>/work/verdicts.json` and `<run_dir>/work/verification-notes.md` (≤ 50 lines). (Verifier MUST NOT write `evidence.json`.)
 2. **Targeted retry (`deep` mode only, max 1 loop):**
-   - If `work/verdicts.json` contains non-empty `retry_requests` and no retry has run yet, execute a focused re-search for those missing items, append/update `work/claims_*.json`, re-run Step 4, and refresh `work/verdicts.json`.
-3. **Merge canonical `evidence.json`:**
+   - If `work/verdicts.json` contains non-empty `retry_requests` and no retry has run yet, execute a focused re-search for those missing items, append/update `work/claims_*.json`, re-run Step 4, and have the verifier write a delta `<run_dir>/work/verdicts_retry.json` covering only new or changed claim IDs (unchanged IDs inherit prior verdicts via `--prior-verdicts`).
+3. **Merge canonical `evidence.json` and compact `work/evidence_digest.md`:**
 
 ```bash
 python3 "<skill_dir>/scripts/merge_evidence.py" \
   --base "<run_dir>/work/checked_claims.json" \
   --verdicts "<run_dir>/work/verdicts.json" \
+  --digest "<run_dir>/work/evidence_digest.md" \
   --output "<run_dir>/evidence.json"
+# On retry, pass: --prior-verdicts "<run_dir>/work/verdicts.json" --verdicts "<run_dir>/work/verdicts_retry.json"
 ```
 
 4. **Deterministic Sizing Math (if `sizing_inputs.json` and `<skill_dir>/scripts/sizing_math.py` exist):**
@@ -117,7 +121,7 @@ python3 "<skill_dir>/scripts/sizing_math.py" \
 
 ## 6. Wave 3 — Draft Synthesis & Hard Compilation Gate
 
-1. Read `<run_dir>/evidence.json`, optional `<run_dir>/sizing.json`, and `<skill_dir>/assets/report-template.md`.
+1. Read `<run_dir>/work/evidence_digest.md` (single compact read instead of raw `evidence.json`), optional `<run_dir>/sizing.json`, and `<skill_dir>/assets/report-template.md`.
 2. Write `<run_dir>/work/report_draft.md` (target **1,500–3,000 words excluding the Sources Index**) obeying these strict rules:
    - **Verdict-to-Body Alignment:** Never recommend a Conditional-Go niche or wedge in Section 1 unless the report body includes a dedicated technical/capability gap analysis supporting it AND tests it directly against the Bear Case in Section 6.
    - **Draft Hygiene:** Use **plain bracket IDs only** (`[E01]`, `[E04], [E07]`). **NEVER hand-type URLs in `[E#]` citations**, never write unbracketed raw ID ranges (`E06–E39`), and never mention internal pipeline filenames (`work/verification-notes.md`, `verdicts.json`, `checked_claims.json`, `claims_*.json`) in report prose.

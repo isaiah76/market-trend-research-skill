@@ -6,9 +6,11 @@ from datetime import date
 from http.server import BaseHTTPRequestHandler, HTTPServer
 import io
 import json
+import os
 from pathlib import Path
 import socket
 import sys
+import tempfile
 import threading
 import unittest
 from unittest import mock
@@ -311,6 +313,7 @@ class TestCheckCitations(unittest.TestCase):
                 resp = mock.MagicMock()
                 resp.__enter__.return_value = resp
                 resp.status = 200
+                resp.headers.get_content_type.return_value = "application/json"
                 resp.headers.get_content_charset.return_value = "utf-8"
                 resp.read.side_effect = lambda n: body[:n]
                 return resp
@@ -456,26 +459,138 @@ class TestCheckCitations(unittest.TestCase):
             "E04": ("accessed_date", "current"),
         })
 
-    def test_user_agent_declares_contact_only_when_env_set(self) -> None:
-        with mock.patch.dict("os.environ", {}, clear=True):
-            self.assertEqual(check_citations._user_agent(), check_citations.DEFAULT_USER_AGENT)
-        with mock.patch.dict("os.environ", {"MARKET_RESEARCH_CONTACT": "  "}):
-            self.assertEqual(check_citations._user_agent(), check_citations.DEFAULT_USER_AGENT)
-        with mock.patch.dict("os.environ", {"MARKET_RESEARCH_CONTACT": "Acme research@acme.test\r\nX-Evil: 1"}):
-            ua = check_citations._user_agent()
-        self.assertEqual(ua, "market-research-skill/0.1 (Acme research@acme.testX-Evil: 1)")
-        self.assertNotIn("\n", ua)
-
-        seen: list[str] = []
+    def test_structured_json_api_responses_read_past_page_cap_while_xlsx_stays_binary(self) -> None:
+        target = '"value": 420000, "geo": "EU27_2020"'
+        filler = ('"pad": "x", ' * 60000).encode("utf-8")
+        json_body = b"{" + filler + target.encode("utf-8") + b"}"
 
         def fake_urlopen(req, timeout):  # noqa: ANN001
-            seen.append(req.get_header("User-agent"))
-            raise urllib.error.HTTPError(req.full_url, 404, "Not Found", {}, io.BytesIO(b""))
+            resp = mock.MagicMock()
+            resp.__enter__.return_value = resp
+            resp.status = 200
+            resp.headers.get_content_charset.return_value = "utf-8"
+            if req.full_url.endswith("/sdmx"):
+                resp.headers.get_content_type.return_value = "application/vnd.sdmx.data+json"
+                resp.read.side_effect = lambda n: json_body[:n]
+            elif req.full_url.endswith("/json"):
+                resp.headers.get_content_type.return_value = "application/json"
+                resp.read.side_effect = lambda n: json_body[:n]
+            else:
+                resp.headers.get_content_type.return_value = (
+                    "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+                )
+                resp.read.side_effect = lambda n: b"PK\x03\x04"[:n]
+            return resp
 
-        with mock.patch.dict("os.environ", {"MARKET_RESEARCH_CONTACT": "research@acme.test"}), \
-                mock.patch("check_citations.urllib.request.urlopen", side_effect=fake_urlopen):
-            check_citations._fetch_url_text("https://www.sec.gov/x", 5)
-        self.assertEqual(seen, ["market-research-skill/0.1 (research@acme.test)"])
+        self.assertGreater(len(json_body), check_citations.MAX_FETCH_BYTES)
+        ledger = {"claims": [
+            _claim_template(id="E01", source_url="https://sdmx.oecd.org/sdmx", excerpt=target),
+            _claim_template(id="E02", source_url="https://ec.europa.eu/json", excerpt=target),
+            _claim_template(id="E03", source_url="https://sdmx.oecd.org/sdmx", excerpt='"value": 999999'),
+            _claim_template(id="E04", source_url="https://www2.census.gov/x/table.xlsx", excerpt=target),
+        ]}
+        with mock.patch("check_citations.urllib.request.urlopen", side_effect=fake_urlopen):
+            out = check_citations.check_ledger(ledger, self.denylist, offline=False, as_of=date(2026, 12, 1))
+        got = {c["id"]: c["excerpt_match"] for c in out["claims"]}
+        self.assertEqual(got, {"E01": "matched", "E02": "matched", "E03": "not_found", "E04": "unconfirmed"})
+
+    def test_denylist_and_laundered_pre_reject_across_all_categories(self) -> None:
+        ledger = {
+            "claims": [
+                _claim_template(
+                    id="E01",
+                    category="adoption",
+                    source_type="analyst",
+                    source_domain="mordorintelligence.com",
+                    published_date="2026-11-25",
+                ),
+                _claim_template(
+                    id="E02",
+                    category="feature",
+                    source_type="press",
+                    source_domain="technews.example.com",
+                    excerpt="Per Grand View Research, adoption rose 40%.",
+                    published_date="2026-11-25",
+                ),
+            ]
+        }
+        out = check_citations.check_ledger(ledger, self.denylist, offline=True, as_of=date(2026, 12, 1))
+        self.assertEqual([c["verification_status"] for c in out["claims"]], ["rejected", "rejected"])
+
+    def test_user_agent_declares_contact_only_when_env_set(self) -> None:
+        with mock.patch("check_citations._dotenv_candidates", return_value=[]):
+            with mock.patch.dict("os.environ", {}, clear=True):
+                self.assertEqual(check_citations._user_agent(), check_citations.DEFAULT_USER_AGENT)
+            with mock.patch.dict("os.environ", {"MARKET_RESEARCH_CONTACT": "  "}):
+                self.assertEqual(check_citations._user_agent(), check_citations.DEFAULT_USER_AGENT)
+            with mock.patch.dict("os.environ", {"MARKET_RESEARCH_CONTACT": "Acme research@acme.test\r\nX-Evil: 1"}):
+                ua = check_citations._user_agent()
+            self.assertEqual(ua, "market-research-skill/0.1 (Acme research@acme.testX-Evil: 1)")
+            self.assertNotIn("\n", ua)
+
+            seen: list[str] = []
+
+            def fake_urlopen(req, timeout):  # noqa: ANN001
+                seen.append(req.get_header("User-agent"))
+                raise urllib.error.HTTPError(req.full_url, 404, "Not Found", {}, io.BytesIO(b""))
+
+            with mock.patch.dict("os.environ", {"MARKET_RESEARCH_CONTACT": "research@acme.test"}), \
+                    mock.patch("check_citations.urllib.request.urlopen", side_effect=fake_urlopen):
+                check_citations._fetch_url_text("https://www.sec.gov/x", 5)
+            self.assertEqual(seen, ["market-research-skill/0.1 (research@acme.test)"])
+
+    def test_user_agent_loads_dotenv_with_env_override_and_sanitization(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            tdir = Path(tmp)
+            env_path = tdir / ".env"
+            env_path.write_text(
+                '# comment\nOTHER=1\nexport MARKET_RESEARCH_CONTACT="Dotenv User dotenv@acme.test"\n',
+                encoding="utf-8",
+            )
+            with mock.patch("check_citations._dotenv_candidates", return_value=[env_path]):
+                with mock.patch.dict("os.environ", {}, clear=True):
+                    self.assertEqual(
+                        check_citations._user_agent(),
+                        "market-research-skill/0.1 (Dotenv User dotenv@acme.test)",
+                    )
+                # Explicit shell env (even empty) takes precedence over .env
+                with mock.patch.dict("os.environ", {"MARKET_RESEARCH_CONTACT": "Shell shell@acme.test"}):
+                    self.assertEqual(
+                        check_citations._user_agent(),
+                        "market-research-skill/0.1 (Shell shell@acme.test)",
+                    )
+                with mock.patch.dict("os.environ", {"MARKET_RESEARCH_CONTACT": ""}):
+                    self.assertEqual(check_citations._user_agent(), check_citations.DEFAULT_USER_AGENT)
+
+            # Single quotes, inline comments, and --env-file CLI flag
+            custom_env = tdir / "custom.env"
+            custom_env.write_text(
+                "MARKET_RESEARCH_CONTACT=Plain plain@acme.test # inline note\n",
+                encoding="utf-8",
+            )
+            with mock.patch.dict("os.environ", {}, clear=True):
+                self.assertEqual(
+                    check_citations._user_agent(env_file=custom_env),
+                    "market-research-skill/0.1 (Plain plain@acme.test)",
+                )
+            # Missing explicit --env-file fails cleanly in main()
+            missing_env = tdir / "missing.env"
+            in_p = tdir / "in.json"
+            out_p = tdir / "out.json"
+            in_p.write_text(json.dumps({"claims": []}), encoding="utf-8")
+            rc = check_citations.main(
+                [
+                    "--input",
+                    str(in_p),
+                    "--denylist",
+                    str(DENYLIST_PATH),
+                    "--output",
+                    str(out_p),
+                    "--env-file",
+                    str(missing_env),
+                ]
+            )
+            self.assertEqual(rc, 1)
 
     def test_sandbox_network_blocked_triggers_offline_fallback(self) -> None:
         ledger = {
@@ -541,6 +656,41 @@ class TestCheckCitations(unittest.TestCase):
         self.assertEqual(out["network_check_mode"], "offline_fallback")
         self.assertEqual(m.call_count, 3)
         self.assertEqual(out["claims"][3]["excerpt_match"], "unconfirmed")
+
+    def test_cli_verifier_view_flag_writes_compact_view(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            tdir = Path(tmp)
+            in_p = tdir / "checked_claims.json"
+            out_p = tdir / "checked_claims.out.json"
+            vv_p = tdir / "verifier_view.md"
+            in_p.write_text(
+                json.dumps(
+                    {
+                        "run_id": "vv-test",
+                        "mode": "quick",
+                        "claims": [_claim_template(id="E01", source_url="https://a.example/p")],
+                    }
+                ),
+                encoding="utf-8",
+            )
+            rc = check_citations.main(
+                [
+                    "--input",
+                    str(in_p),
+                    "--denylist",
+                    str(DENYLIST_PATH),
+                    "--output",
+                    str(out_p),
+                    "--verifier-view",
+                    str(vv_p),
+                    "--offline",
+                ]
+            )
+            self.assertEqual(rc, 0)
+            vv_text = vv_p.read_text(encoding="utf-8")
+            self.assertIn("# Verifier View: vv-test", vv_text)
+            self.assertIn("**E01**", vv_text)
+            self.assertIn("https://a.example/p", vv_text)
 
 
 if __name__ == "__main__":

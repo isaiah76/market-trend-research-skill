@@ -11,3 +11,7 @@ Thumbs.db
 # Local ad-hoc research runs and scratch files (keep examples/ and evals/ tracked)
 /research/
 /tmp/
+
+# Local optional contact configuration (never commit personal contact info)
+.env
+.env.local

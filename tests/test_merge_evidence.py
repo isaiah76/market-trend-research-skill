@@ -123,6 +123,101 @@ class TestMergeEvidence(unittest.TestCase):
             with self.assertRaises(ValueError):
                 merge_evidence.ingest_claims(work_dir, work_dir / "out.json", "r1", "deep")
 
+            short_excerpt = _make_claim(excerpt="Too short.")
+            (work_dir / "claims_a.json").write_text(
+                json.dumps({"role": "competitor-pricing", "claims": [short_excerpt]}),
+                encoding="utf-8",
+            )
+            with self.assertRaises(ValueError):
+                merge_evidence.ingest_claims(work_dir, work_dir / "out.json", "r1", "deep")
+
+    def test_auto_rejects_not_found_and_validates_conflicts_gaps_and_denylist_ratio(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            work_dir = Path(tmp) / "work"
+            work_dir.mkdir(parents=True)
+            c1 = _make_claim(claim="Claim 1.", source_url="https://a.example/1")
+            c2 = _make_claim(claim="Claim 2.", source_url="https://a.example/2")
+            (work_dir / "claims_a.json").write_text(
+                json.dumps({"role": "competitor-pricing", "claims": [c1, c2]}),
+                encoding="utf-8",
+            )
+            base_path = work_dir / "checked_claims.json"
+            base = merge_evidence.ingest_claims(work_dir, base_path, "r1", "deep")
+            base["claims"][0]["freshness_status"] = "current"
+            base["claims"][0]["excerpt_match"] = "matched"
+            base["claims"][1]["freshness_status"] = "historical"
+            base["claims"][1]["excerpt_match"] = "not_found"
+            base_path.write_text(json.dumps(base), encoding="utf-8")
+
+            verdicts_path = work_dir / "verdicts.json"
+            # Valid conflicts and evidence_gaps + verifier mistakenly marks not_found E02 as verified
+            verdicts_path.write_text(
+                json.dumps(
+                    {
+                        "verdicts": [
+                            {"id": "E01", "verification_status": "verified", "confidence": "high", "verifier_notes": "Ok."},
+                            {"id": "E02", "verification_status": "verified", "confidence": "high", "verifier_notes": "Missed."},
+                        ],
+                        "conflicts": [
+                            {"topic": "Pricing tier", "claim_ids": ["E01", "E02"], "explanation": "Diverge."}
+                        ],
+                        "evidence_gaps": [
+                            {"topic": "Enterprise", "queries_attempted": ["vendor enterprise"], "recommended_manual_check": "Ask sales."}
+                        ],
+                    }
+                ),
+                encoding="utf-8",
+            )
+            denylist_path = Path(tmp) / "denylist.json"
+            denylist_path.write_text(
+                json.dumps({"recency_tiers": {"recency_floor_90d_ratio": 0.75}}),
+                encoding="utf-8",
+            )
+            out_path = Path(tmp) / "evidence.json"
+            rc = merge_evidence.main(
+                [
+                    "--base",
+                    str(base_path),
+                    "--verdicts",
+                    str(verdicts_path),
+                    "--denylist",
+                    str(denylist_path),
+                    "--output",
+                    str(out_path),
+                ]
+            )
+            self.assertEqual(rc, 0)
+            merged = json.loads(out_path.read_text(encoding="utf-8"))
+            self.assertEqual(merged["claims"][1]["verification_status"], "rejected")
+            self.assertIn("excerpt not found", merged["claims"][1]["verifier_notes"])
+            self.assertEqual(merged["summary"]["verified"], 1)
+            self.assertEqual(merged["summary"]["rejected"], 1)
+            # 1 current / 2 dated = 0.5 < 0.75 custom floor -> recency_warning True
+            self.assertTrue(merged["summary"]["recency_warning"])
+
+            # Invalid conflicts / evidence_gaps cases
+            bad_cases = [
+                ("conflict < 2 IDs", {"conflicts": [{"topic": "T", "claim_ids": ["E01"], "explanation": "X"}]}),
+                ("conflict unknown ID", {"conflicts": [{"topic": "T", "claim_ids": ["E01", "E99"], "explanation": "X"}]}),
+                ("conflict duplicate ID", {"conflicts": [{"topic": "T", "claim_ids": ["E01", "E01"], "explanation": "X"}]}),
+                ("gap non-list queries", {"evidence_gaps": [{"topic": "T", "queries_attempted": "q1", "recommended_manual_check": "M"}]}),
+                ("gap non-string query", {"evidence_gaps": [{"topic": "T", "queries_attempted": [123], "recommended_manual_check": "M"}]}),
+            ]
+            for label, override in bad_cases:
+                with self.subTest(label=label):
+                    payload = {
+                        "verdicts": [
+                            {"id": "E01", "verification_status": "verified", "confidence": "high", "verifier_notes": "Ok."},
+                            {"id": "E02", "verification_status": "rejected", "confidence": "low", "verifier_notes": "No."},
+                        ],
+                        "conflicts": [],
+                        "evidence_gaps": [],
+                    }
+                    payload.update(override)
+                    verdicts_path.write_text(json.dumps(payload), encoding="utf-8")
+                    with self.assertRaises(ValueError):
+                        merge_evidence.merge_verdicts(base_path, verdicts_path, out_path)
+
     def test_finalize_immutability_missing_verdict_forced_rejection_and_recency_summary(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             work_dir = Path(tmp) / "work"
@@ -207,6 +302,215 @@ class TestMergeEvidence(unittest.TestCase):
             self.assertEqual(merged["summary"]["rejected"], 1)
             self.assertEqual(merged["summary"]["freshness_current"], 2)
             self.assertFalse(merged["summary"]["recency_warning"])
+
+    def test_top_level_defaults_shorthand_verified_ids_delta_retry_and_digests(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            tdir = Path(tmp)
+            work_dir = tdir / "work"
+            work_dir.mkdir(parents=True)
+
+            # Top-level role and accessed_date inheritance + per-claim override
+            compact_claims = {
+                "role": "competitor-pricing",
+                "accessed_date": "2026-12-01",
+                "claims": [
+                    {
+                        "category": "pricing",
+                        "claim": "Vendor A Pro costs $15/seat/mo.",
+                        "source_url": "https://a.example/pricing",
+                        "source_title": "Pricing A",
+                        "source_type": "official",
+                        "source_tier": 1,
+                        "published_date": None,
+                        "excerpt": "Pro plan starts at $15 per seat monthly.",
+                    },
+                    {
+                        "role": "voice-of-customer",
+                        "category": "customer_pain",
+                        "claim": "Users report legacy billing spike.",
+                        "source_url": "https://news.ycombinator.com/item?id=1",
+                        "source_title": "HN Thread",
+                        "source_type": "community",
+                        "source_tier": 1,
+                        "published_date": "2026-01-10",
+                        "accessed_date": "2026-11-30",
+                        "excerpt": "Our annual renewal jumped 40% without notice.",
+                    },
+                    {
+                        "category": "pricing",
+                        "claim": "Enterprise tier is quote-only.",
+                        "source_url": "https://b.example/pricing",
+                        "source_title": "Pricing B",
+                        "source_type": "official",
+                        "source_tier": 1,
+                        "published_date": None,
+                        "excerpt": "Contact sales for custom enterprise pricing.",
+                    },
+                ],
+            }
+            (work_dir / "claims_compact.json").write_text(json.dumps(compact_claims), encoding="utf-8")
+            base_path = work_dir / "checked_claims.json"
+            ledger = merge_evidence.ingest_claims(work_dir, base_path, "compact-run", "deep")
+            self.assertEqual(ledger["claims"][0]["role"], "competitor-pricing")
+            self.assertEqual(ledger["claims"][0]["accessed_date"], "2026-12-01")
+            self.assertEqual(ledger["claims"][1]["role"], "voice-of-customer")
+            self.assertEqual(ledger["claims"][1]["accessed_date"], "2026-11-30")
+
+            # Simulate check_citations output: E01 clean matched current, E02 historical matched, E03 unconfirmed
+            ledger["network_check_mode"] = "online"
+            ledger["claims"][0]["freshness_status"] = "current"
+            ledger["claims"][0]["excerpt_match"] = "matched"
+            ledger["claims"][1]["freshness_status"] = "historical"
+            ledger["claims"][1]["excerpt_match"] = "matched"
+            ledger["claims"][2]["freshness_status"] = "current"
+            ledger["claims"][2]["excerpt_match"] = "unconfirmed"
+            base_path.write_text(json.dumps(ledger), encoding="utf-8")
+
+            # render_verifier_view omits URL on matched E01/E02, includes URL on unconfirmed E03
+            vv = merge_evidence.render_verifier_view(ledger)
+            self.assertIn("## Needs Review (2)", vv)
+            self.assertIn("## Clean Matched (eligible for verified_ids if no caveat) (1)", vv)
+            self.assertNotIn("https://a.example/pricing", vv)
+            self.assertIn("https://b.example/pricing", vv)
+
+            # Safety guard: verified_ids must reject historical (E02), unconfirmed (E03), unknown (E99), duplicate
+            for bad_ids in (["E02"], ["E03"], ["E99"], ["E01", "E01"]):
+                bad_v = work_dir / "bad_verdicts.json"
+                bad_v.write_text(json.dumps({"verified_ids": bad_ids, "verdicts": []}), encoding="utf-8")
+                with self.assertRaises(ValueError):
+                    merge_evidence.merge_verdicts(base_path, bad_v, tdir / "bad_ev.json")
+
+            # Valid shorthand + full verdicts -> evidence.json + digest
+            verdicts_path = work_dir / "verdicts.json"
+            verdicts_path.write_text(
+                json.dumps(
+                    {
+                        "verified_ids": ["E01"],
+                        "verdicts": [
+                            {
+                                "id": "E02",
+                                "verification_status": "verified",
+                                "confidence": "medium",
+                                "verifier_notes": "Historical background only (2026-01).",
+                            },
+                            {
+                                "id": "E03",
+                                "verification_status": "disputed",
+                                "confidence": "low",
+                                "verifier_notes": "Bot-blocked; unconfirmed quote.",
+                            },
+                        ],
+                        "conflicts": [
+                            {"topic": "Pricing opacity", "claim_ids": ["E01", "E03"], "explanation": "One public, one gated."}
+                        ],
+                        "evidence_gaps": [
+                            {"topic": "B enterprise", "queries_attempted": ["B enterprise price"], "recommended_manual_check": "Ask sales."}
+                        ],
+                    }
+                ),
+                encoding="utf-8",
+            )
+            ev_path = tdir / "evidence.json"
+            digest_path = work_dir / "evidence_digest.md"
+            rc = merge_evidence.main(
+                [
+                    "--base",
+                    str(base_path),
+                    "--verdicts",
+                    str(verdicts_path),
+                    "--digest",
+                    str(digest_path),
+                    "--output",
+                    str(ev_path),
+                ]
+            )
+            self.assertEqual(rc, 0)
+            ev = json.loads(ev_path.read_text(encoding="utf-8"))
+            self.assertEqual(ev["claims"][0]["verification_status"], "verified")
+            self.assertEqual(ev["claims"][0]["confidence"], "high")
+            digest = digest_path.read_text(encoding="utf-8")
+            self.assertIn("[E01]", digest)
+            self.assertIn("[Historical: 2026-01]", digest)
+            self.assertIn("Pricing opacity", digest)
+
+            # Retry delta merge: add E04, drop E03, update E02, keep E01 from --prior-verdicts
+            compact_claims["claims"] = [
+                compact_claims["claims"][0],
+                compact_claims["claims"][1],
+                {
+                    "category": "pricing",
+                    "claim": "Vendor C costs $25/seat/mo.",
+                    "source_url": "https://c.example/pricing",
+                    "source_title": "Pricing C",
+                    "source_type": "official",
+                    "source_tier": 1,
+                    "published_date": None,
+                    "excerpt": "Standard tier is $25 per seat monthly.",
+                },
+            ]
+            (work_dir / "claims_compact.json").write_text(json.dumps(compact_claims), encoding="utf-8")
+            retry_ledger = merge_evidence.ingest_claims(work_dir, base_path, "compact-run", "deep")
+            retry_ledger["claims"][0]["freshness_status"] = "current"
+            retry_ledger["claims"][0]["excerpt_match"] = "matched"
+            retry_ledger["claims"][1]["freshness_status"] = "historical"
+            retry_ledger["claims"][1]["excerpt_match"] = "matched"
+            retry_ledger["claims"][2]["freshness_status"] = "current"
+            retry_ledger["claims"][2]["excerpt_match"] = "matched"
+            base_path.write_text(json.dumps(retry_ledger), encoding="utf-8")
+
+            retry_verdicts = work_dir / "verdicts_retry.json"
+            retry_verdicts.write_text(
+                json.dumps(
+                    {
+                        "verified_ids": ["E04"],
+                        "verdicts": [
+                            {
+                                "id": "E02",
+                                "verification_status": "rejected",
+                                "confidence": "high",
+                                "verifier_notes": "Superseded by newer billing policy.",
+                            }
+                        ],
+                    }
+                ),
+                encoding="utf-8",
+            )
+            rc2 = merge_evidence.main(
+                [
+                    "--base",
+                    str(base_path),
+                    "--prior-verdicts",
+                    str(verdicts_path),
+                    "--verdicts",
+                    str(retry_verdicts),
+                    "--digest",
+                    str(digest_path),
+                    "--output",
+                    str(ev_path),
+                ]
+            )
+            self.assertEqual(rc2, 0)
+            ev2 = json.loads(ev_path.read_text(encoding="utf-8"))
+            by_id = {c["id"]: c for c in ev2["claims"]}
+            self.assertEqual(sorted(by_id), ["E01", "E02", "E04"])
+            self.assertEqual(by_id["E01"]["verification_status"], "verified")
+            self.assertEqual(by_id["E02"]["verification_status"], "rejected")
+            self.assertEqual(by_id["E04"]["verification_status"], "verified")
+            # Dropped conflict referencing E03 is filtered out cleanly; evidence_gaps inherited
+            self.assertEqual(ev2["conflicts"], [])
+            self.assertEqual(len(ev2["evidence_gaps"]), 1)
+            # Rejected E02 is excluded from evidence_digest.md
+            digest2 = digest_path.read_text(encoding="utf-8")
+            self.assertNotIn("[E02]", digest2)
+            self.assertIn("[E04]", digest2)
+
+            # Delta merge must still fail if a new claim ID is missing from both prior and retry verdicts
+            retry_missing = work_dir / "verdicts_retry_missing.json"
+            retry_missing.write_text(json.dumps({"verdicts": []}), encoding="utf-8")
+            with self.assertRaises(ValueError):
+                merge_evidence.merge_verdicts(
+                    base_path, retry_missing, ev_path, prior_verdicts_path=verdicts_path
+                )
 
 
 if __name__ == "__main__":

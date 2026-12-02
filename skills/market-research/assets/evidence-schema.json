@@ -66,7 +66,6 @@
     "role_claim": {
       "type": "object",
       "required": [
-        "role",
         "category",
         "claim",
         "source_url",
@@ -74,7 +73,6 @@
         "source_type",
         "source_tier",
         "published_date",
-        "accessed_date",
         "excerpt"
       ],
       "properties": {
@@ -105,6 +103,7 @@
       "required": ["role", "claims"],
       "properties": {
         "role": { "type": "string", "minLength": 1 },
+        "accessed_date": { "$ref": "#/$defs/iso_date" },
         "claims": {
           "type": "array",
           "items": { "$ref": "#/$defs/role_claim" }
@@ -151,8 +150,16 @@
     },
     "verdicts_file": {
       "type": "object",
-      "required": ["verdicts"],
+      "anyOf": [
+        { "required": ["verdicts"] },
+        { "required": ["verified_ids"] }
+      ],
       "properties": {
+        "verified_ids": {
+          "type": "array",
+          "items": { "type": "string", "pattern": "^E\\d+$" },
+          "default": []
+        },
         "verdicts": {
           "type": "array",
           "items": { "$ref": "#/$defs/verdict" }
@@ -181,6 +188,8 @@
           "type": "object",
           "required": [
             "id",
+            "role",
+            "accessed_date",
             "source_domain",
             "freshness_basis",
             "freshness_status",

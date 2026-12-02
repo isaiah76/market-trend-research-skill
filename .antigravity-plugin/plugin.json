@@ -2,6 +2,7 @@
   "name": "market-research",
   "displayName": "Market Research",
   "version": "0.1.0",
+  "logo": "assets/icon.png",
   "description": "Source-traceable multi-agent B2B/B2C software and tech market research skill with adversarial verification, SEO-mill denylist and citation-laundering checks, 3-tier recency enforcement, and deterministic TAM/SAM/SOM math.",
   "suggestedPrompts": [
     "/market-research Compare Datadog, Grafana Cloud, Honeycomb, Sentry, Better Stack, and SigNoz on pricing traps and switching complaints",

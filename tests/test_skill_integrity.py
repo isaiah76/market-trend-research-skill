@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 import re
+import struct
 import unittest
 
 
@@ -71,6 +72,8 @@ class TestSkillIntegrity(unittest.TestCase):
             "LICENSE",
             "CONTRIBUTING.md",
             ".gitignore",
+            ".env.example",
+            "assets/icon.png",
             ".github/workflows/ci.yml",
             "AGENTS.md",
             "CLAUDE.md",
@@ -103,6 +106,18 @@ class TestSkillIntegrity(unittest.TestCase):
         self.assertEqual(claude_plugin["version"], skill_version)
         self.assertEqual(claude_plugin["license"], "MIT")
         self.assertEqual(claude_plugin["repository"], expected_repo)
+        icon_rel = claude_plugin.get("icon", "")
+        self.assertTrue(icon_rel.endswith(".png"))
+        icon_path = (REPO_ROOT / icon_rel).resolve()
+        self.assertTrue(icon_path.is_file(), f"Missing plugin icon: {icon_rel}")
+        icon_bytes = icon_path.read_bytes()
+        self.assertEqual(icon_bytes[:8], b"\x89PNG\r\n\x1a\n")
+        self.assertEqual(icon_bytes[12:16], b"IHDR")
+        width, height = struct.unpack(">II", icon_bytes[16:24])
+        self.assertEqual(width, height)
+        self.assertGreaterEqual(width, 512)
+        self.assertLessEqual(width, 2048)
+        self.assertLess(len(icon_bytes), 2 * 1024 * 1024)
 
         self.assertEqual(marketplace["name"], "market-trend-research-skill")
         self.assertEqual(len(marketplace["plugins"]), 1)
@@ -119,18 +134,34 @@ class TestSkillIntegrity(unittest.TestCase):
         self.assertEqual(agy_plugin["repository"], expected_repo)
         self.assertTrue(agy_plugin.get("displayName"))
         self.assertTrue(agy_plugin.get("suggestedPrompts"))
+        logo_rel = agy_plugin.get("logo", "")
+        self.assertTrue(logo_rel)
+        self.assertTrue((REPO_ROOT / logo_rel).is_file(), f"Missing Antigravity plugin logo: {logo_rel}")
 
     def test_assets_json_validity_and_required_keys(self) -> None:
         denylist = json.loads((SKILL_DIR / "assets" / "source-denylist.json").read_text(encoding="utf-8"))
         for key in ("blocked_domains", "blocked_firm_names", "recency_tiers", "freshness_date_fields"):
             self.assertIn(key, denylist)
-        self.assertGreaterEqual(len(denylist["blocked_domains"]), 20)
+        domains = denylist["blocked_domains"]
+        firms = denylist["blocked_firm_names"]
+        self.assertGreaterEqual(len(domains), 20)
+        self.assertEqual(len(domains), len(firms))
+        self.assertTrue(all(isinstance(d, str) and d.strip() for d in domains))
+        self.assertTrue(all(isinstance(f, str) and f.strip() for f in firms))
+        self.assertEqual(len({d.strip().lower() for d in domains}), len(domains))
+        self.assertEqual(len({f.strip().lower() for f in firms}), len(firms))
         self.assertEqual(denylist["recency_tiers"]["current_max_days"], 30)
         self.assertEqual(denylist["recency_tiers"]["recent_max_days"], 90)
 
         schema = json.loads((SKILL_DIR / "assets" / "evidence-schema.json").read_text(encoding="utf-8"))
         self.assertIn("$defs", schema)
-        self.assertIn("evidence_ledger", schema["$defs"])
+        defs = schema["$defs"]
+        self.assertIn("evidence_ledger", defs)
+        self.assertIn("accessed_date", defs["role_claims_file"]["properties"])
+        self.assertIn("verified_ids", defs["verdicts_file"]["properties"])
+        ledger_req = defs["ledger_claim"]["allOf"][1]["required"]
+        self.assertIn("role", ledger_req)
+        self.assertIn("accessed_date", ledger_req)
 
 
 if __name__ == "__main__":
